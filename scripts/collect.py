@@ -2,7 +2,7 @@ import json, os, time, urllib.request, urllib.parse
 from datetime import date
 
 TOKEN = os.environ.get("TRAVELPAYOUTS_TOKEN", "")
-ORIGINS = ["YUL", "YQB", "YOW", "YND"]
+ORIGINS = ["YUL", "YQB", "YOW"]
 DESTINATIONS = ["PAR", "LON", "ROM", "LIS", "MAD", "BCN", "AMS",
                 "DUB", "ATH", "IST", "CUN", "PUJ", "MEX", "BKK", "TYO"]
 FILE = "data/prices.json"
