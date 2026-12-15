@@ -1,0 +1,292 @@
+[
+ {
+  "checked": "2026-12-15",
+  "origin": "YUL",
+  "destination": "PAR",
+  "price": 677,
+  "departure_at": "2027-01-22T21:40:00-05:00",
+  "return_at": "2027-01-31T17:55:00+01:00",
+  "transfers": 0,
+  "airline": "BF"
+ },
+ {
+  "checked": "2026-12-15",
+  "origin": "YUL",
+  "destination": "LON",
+  "price": 893,
+  "departure_at": "2027-01-07T17:10:00-05:00",
+  "return_at": "2027-01-14T07:10:00Z",
+  "transfers": 2,
+  "airline": "AC"
+ },
+ {
+  "checked": "2026-12-15",
+  "origin": "YUL",
+  "destination": "ROM",
+  "price": 771,
+  "departure_at": "2027-02-03T21:45:00-05:00",
+  "return_at": "2027-02-12T12:15:00+01:00",
+  "transfers": 1,
+  "airline": "TP"
+ },
+ {
+  "checked": "2026-12-15",
+  "origin": "YUL",
+  "destination": "LIS",
+  "price": 527,
+  "departure_at": "2027-01-25T20:15:00-05:00",
+  "return_at": "2027-02-09T09:25:00Z",
+  "transfers": 0,
+  "airline": "TS"
+ },
+ {
+  "checked": "2026-12-15",
+  "origin": "YUL",
+  "destination": "MAD",
+  "price": 662,
+  "departure_at": "2027-02-05T21:45:00-05:00",
+  "return_at": "2027-02-12T12:10:00+01:00",
+  "transfers": 1,
+  "airline": "TP"
+ },
+ {
+  "checked": "2026-12-15",
+  "origin": "YUL",
+  "destination": "BCN",
+  "price": 664,
+  "departure_at": "2027-01-16T18:30:00-05:00",
+  "return_at": "2027-01-31T09:30:00+01:00",
+  "transfers": 0,
+  "airline": "TS"
+ },
+ {
+  "checked": "2026-12-15",
+  "origin": "YUL",
+  "destination": "AMS",
+  "price": 968,
+  "departure_at": "2027-01-12T15:10:00-05:00",
+  "return_at": "2027-01-19T09:50:00+01:00",
+  "transfers": 1,
+  "airline": "AC"
+ },
+ {
+  "checked": "2026-12-15",
+  "origin": "YUL",
+  "destination": "DUB",
+  "price": 757,
+  "departure_at": "2027-02-08T20:15:00-05:00",
+  "return_at": "2027-02-15T18:45:00Z",
+  "transfers": 1,
+  "airline": "TS"
+ },
+ {
+  "checked": "2026-12-15",
+  "origin": "YUL",
+  "destination": "ATH",
+  "price": 1109,
+  "departure_at": "2027-02-01T20:10:00-05:00",
+  "return_at": "2027-02-04T12:10:00+02:00",
+  "transfers": 2,
+  "airline": "TS"
+ },
+ {
+  "checked": "2026-12-15",
+  "origin": "YUL",
+  "destination": "IST",
+  "price": 878,
+  "departure_at": "2027-01-21T20:50:00-05:00",
+  "return_at": "2027-01-28T16:25:00+03:00",
+  "transfers": 0,
+  "airline": "TS"
+ },
+ {
+  "checked": "2026-12-15",
+  "origin": "YUL",
+  "destination": "CUN",
+  "price": 424,
+  "departure_at": "2027-01-21T14:13:00-05:00",
+  "return_at": "2027-01-26T16:55:00-05:00",
+  "transfers": 1,
+  "airline": "UA"
+ },
+ {
+  "checked": "2026-12-15",
+  "origin": "YUL",
+  "destination": "PUJ",
+  "price": 460,
+  "departure_at": "2027-01-19T07:45:00-05:00",
+  "return_at": "2027-01-26T14:25:00-04:00",
+  "transfers": 0,
+  "airline": "F8"
+ },
+ {
+  "checked": "2026-12-15",
+  "origin": "YUL",
+  "destination": "MEX",
+  "price": 774,
+  "departure_at": "2027-01-09T15:00:00-05:00",
+  "return_at": "2027-01-16T05:40:00-06:00",
+  "transfers": 2,
+  "airline": "UA"
+ },
+ {
+  "checked": "2026-12-15",
+  "origin": "YUL",
+  "destination": "BKK",
+  "price": 1130,
+  "departure_at": "2027-02-10T18:15:00-05:00",
+  "return_at": "2027-03-10T09:10:00+07:00",
+  "transfers": 1,
+  "airline": "UA"
+ },
+ {
+  "checked": "2026-12-15",
+  "origin": "YUL",
+  "destination": "TYO",
+  "price": 1405,
+  "departure_at": "2027-02-15T07:30:00-05:00",
+  "return_at": "2027-02-22T22:55:00+09:00",
+  "transfers": 1,
+  "airline": "AC"
+ },
+ {
+  "checked": "2026-12-15",
+  "origin": "YQB",
+  "destination": "LON",
+  "price": 1333,
+  "departure_at": "2027-02-15T15:10:00-05:00",
+  "return_at": "2027-02-22T13:00:00Z",
+  "transfers": 1,
+  "airline": "RV"
+ },
+ {
+  "checked": "2026-12-15",
+  "origin": "YQB",
+  "destination": "LIS",
+  "price": 755,
+  "departure_at": "2027-01-13T11:50:00-05:00",
+  "return_at": "2027-02-17T05:00:00Z",
+  "transfers": 2,
+  "airline": "AC"
+ },
+ {
+  "checked": "2026-12-15",
+  "origin": "YQB",
+  "destination": "CUN",
+  "price": 390,
+  "departure_at": "2027-01-09T17:45:00-05:00",
+  "return_at": "2027-01-15T15:11:00-05:00",
+  "transfers": 2,
+  "airline": "UA"
+ },
+ {
+  "checked": "2026-12-15",
+  "origin": "YQB",
+  "destination": "PUJ",
+  "price": 1167,
+  "departure_at": "2026-12-24T16:55:00-05:00",
+  "return_at": "2027-01-02T12:30:00-04:00",
+  "transfers": 0,
+  "airline": "TS"
+ },
+ {
+  "checked": "2026-12-15",
+  "origin": "YQB",
+  "destination": "TYO",
+  "price": 2133,
+  "departure_at": "2027-10-05T19:30:00-04:00",
+  "return_at": "2027-10-21T14:25:00+09:00",
+  "transfers": 1,
+  "airline": "WS"
+ },
+ {
+  "checked": "2026-12-15",
+  "origin": "YOW",
+  "destination": "PAR",
+  "price": 859,
+  "departure_at": "2027-03-03T10:50:00-05:00",
+  "return_at": "2027-03-12T14:00:00+01:00",
+  "transfers": 1,
+  "airline": "AC"
+ },
+ {
+  "checked": "2026-12-15",
+  "origin": "YOW",
+  "destination": "LON",
+  "price": 2131,
+  "departure_at": "2026-12-17T15:15:00-05:00",
+  "return_at": "2027-01-12T21:30:00Z",
+  "transfers": 2,
+  "airline": "PD"
+ },
+ {
+  "checked": "2026-12-15",
+  "origin": "YOW",
+  "destination": "BCN",
+  "price": 810,
+  "departure_at": "2027-04-01T10:45:00-04:00",
+  "return_at": "2027-04-08T12:15:00+02:00",
+  "transfers": 1,
+  "airline": "AC"
+ },
+ {
+  "checked": "2026-12-15",
+  "origin": "YOW",
+  "destination": "AMS",
+  "price": 1385,
+  "departure_at": "2027-01-06T17:10:00-05:00",
+  "return_at": "2027-01-17T06:55:00+01:00",
+  "transfers": 1,
+  "airline": "AF"
+ },
+ {
+  "checked": "2026-12-15",
+  "origin": "YOW",
+  "destination": "DUB",
+  "price": 1509,
+  "departure_at": "2026-12-22T17:10:00-05:00",
+  "return_at": "2026-12-27T06:00:00Z",
+  "transfers": 1,
+  "airline": "AF"
+ },
+ {
+  "checked": "2026-12-15",
+  "origin": "YOW",
+  "destination": "CUN",
+  "price": 501,
+  "departure_at": "2027-01-18T14:10:00-05:00",
+  "return_at": "2027-01-26T16:55:00-05:00",
+  "transfers": 0,
+  "airline": "PD"
+ },
+ {
+  "checked": "2026-12-15",
+  "origin": "YOW",
+  "destination": "PUJ",
+  "price": 622,
+  "departure_at": "2027-02-19T19:50:00-05:00",
+  "return_at": "2027-02-26T19:45:00-04:00",
+  "transfers": 1,
+  "airline": "AC"
+ },
+ {
+  "checked": "2026-12-15",
+  "origin": "YOW",
+  "destination": "MEX",
+  "price": 690,
+  "departure_at": "2027-02-11T16:15:00-05:00",
+  "return_at": "2027-02-17T00:35:00-06:00",
+  "transfers": 1,
+  "airline": "WS"
+ },
+ {
+  "checked": "2026-12-15",
+  "origin": "YOW",
+  "destination": "BKK",
+  "price": 1808,
+  "departure_at": "2027-02-01T10:05:00-05:00",
+  "return_at": "2027-02-04T01:05:00+07:00",
+  "transfers": 2,
+  "airline": "AC"
+ }
+]
