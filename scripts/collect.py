@@ -6,6 +6,7 @@ ORIGINS = ["YUL", "YQB", "YOW"]
 DESTINATIONS = ["PAR", "LON", "ROM", "LIS", "MAD", "BCN", "AMS",
                 "DUB", "ATH", "IST", "CUN", "PUJ", "MEX", "BKK", "TYO"]
 FILE = "data/prices.json"
+DESTINATIONS += ["MIL", "BER", "MUC", "VIE", "PRG", "BUD", "CPH", "ZRH", "BRU", "EDI", "NCE", "OPO", "VCE", "NAP", "DXB", "DEL", "SEL", "SIN", "HKG", "MNL", "SGN", "SYD", "CMN", "RAK", "CAI", "HAV", "VRA", "SJO", "PTY", "BOG", "LIM", "SCL", "BUE", "SAO", "RIO", "SXM", "MBJ", "NAS", "PVR", "SJD"]
 
 
 def fetch(origin, dest):
