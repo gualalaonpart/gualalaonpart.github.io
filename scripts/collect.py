@@ -6,7 +6,7 @@ ORIGINS = ["YUL", "YQB", "YOW"]
 DESTINATIONS = ["PAR", "LON", "ROM", "LIS", "MAD", "BCN", "AMS",
                 "DUB", "ATH", "IST", "CUN", "PUJ", "MEX", "BKK", "TYO"]
 FILE = "data/prices.json"
-DESTINATIONS += ["DPS", "HKT", "CNX", "KBV", "USM", "KUL", "HAN", "DAD", "BJS", "SHA", "TPE", "OSA", "CMB", "MLE", "KTM", "BOM", "GOI", "REP", "JKT", "CEB", "AKL", "MEL", "PPT", "NAN", "JNB", "CPT", "NBO", "ZNZ", "DKR", "ABJ", "DLA", "TUN", "ALG", "ADD", "MRU", "RUN", "TNR", "HRG", "SSH", "AMM", "DOH", "AUH", "AGP", "PMI", "IBZ", "TFS", "LPA", "SVQ", "VLC", "FAO", "FLR", "WAW", "KRK", "HEL", "OSL", "STO", "KEF", "MAN", "LYS", "MRS", "GVA", "SPU", "DBV", "HER", "JTR", "MLA", "OTP", "SOF", "BEG", "LCA", "TLL", "NYC", "LAX", "MIA", "LAS", "SFO", "MCO", "FLL", "HNL", "BOS", "CHI", "SDQ", "POP", "SJU", "AUA", "CUR", "BGI", "UVF", "PTP", "FDF", "CZM", "MID", "GDL", "UIO", "CUZ", "MDE", "CTG", "SAL", "LIR", "GUA"]
+DESTINATIONS += ["DPS", "HKT", "CNX", "KBV", "USM", "KUL", "HAN", "DAD", "BJS", "SHA", "TPE", "OSA", "CMB", "MLE", "KTM", "BOM", "GOI", "JKT", "CEB", "AKL", "MEL", "PPT", "NAN", "JNB", "CPT", "NBO", "ZNZ", "DKR", "ABJ", "DLA", "TUN", "ALG", "ADD", "MRU", "RUN", "TNR", "HRG", "SSH", "AMM", "DOH", "AUH", "AGP", "PMI", "IBZ", "TFS", "LPA", "SVQ", "VLC", "FAO", "FLR", "WAW", "KRK", "HEL", "OSL", "STO", "KEF", "MAN", "LYS", "MRS", "GVA", "SPU", "DBV", "HER", "JTR", "MLA", "OTP", "SOF", "BEG", "LCA", "TLL", "NYC", "LAX", "MIA", "LAS", "SFO", "MCO", "FLL", "HNL", "BOS", "CHI", "SDQ", "POP", "SJU", "AUA", "CUR", "BGI", "UVF", "PTP", "FDF", "CZM", "MID", "GDL", "UIO", "CUZ", "MDE", "CTG", "SAL", "LIR", "GUA"]
 
 
 def fetch(origin, dest):
