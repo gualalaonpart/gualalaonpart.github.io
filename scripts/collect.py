@@ -98,6 +98,7 @@ def main():
                     "airline": o.get("airline"),
                 })
                 trouves += 1
+                print(f"{origine} -> {destination} : {o.get('price')} $ ({o.get('transfers')} escale(s), {o.get('airline')}) {str(o.get('departure_at') or '')[:10]} au {str(o.get('return_at') or '')[:10]}")
             time.sleep(PAUSE)
 
     FICHIER.parent.mkdir(parents=True, exist_ok=True)
