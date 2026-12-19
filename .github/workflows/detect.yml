@@ -1,0 +1,41 @@
+name: Detection des aubaines
+
+on:
+  workflow_run:
+    workflows: ["Collecte des prix"]
+    types: [completed]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  detect:
+    runs-on: ubuntu-latest
+    if: ${{ github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success' }}
+    steps:
+      - name: Recuperer le code
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Installer Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Chercher les aubaines
+        run: python scripts/detect.py
+
+      - name: Enregistrer l'apercu
+        run: |
+          git config user.name "bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add data/
+          if git diff --staged --quiet; then
+            echo "Rien de nouveau a enregistrer."
+          else
+            git commit -m "Apercu des aubaines"
+            git pull --rebase
+            git push
+          fi
