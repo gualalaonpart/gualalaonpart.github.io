@@ -1,0 +1,261 @@
+"""Génération des pages d'aubaines.
+
+Lit chaque fichier data/aubaines/<id>.json (les fichiers dont le nom commence
+par _ sont ignorés) et écrit :
+  - aubaines/<id>.html        : la page de détails (site GitHub Pages)
+  - data/courriels/<id>.html  : le bloc HTML de la fiche, à coller dans Kit
+Aucun prix n'est inventé : tout vient du fichier de l'aubaine.
+"""
+import base64
+import html
+import json
+from datetime import date
+from pathlib import Path
+from urllib.parse import quote
+
+RACINE = Path(__file__).resolve().parent.parent
+DOSSIER_SOURCES = RACINE / "data" / "aubaines"
+DOSSIER_PAGES = RACINE / "aubaines"
+DOSSIER_COURRIELS = RACINE / "data" / "courriels"
+SITE = "https://gualalaonpart.github.io"
+JOURS_AVANT_EXPIRATION = 3
+
+MOIS = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet",
+        "août", "septembre", "octobre", "novembre", "décembre"]
+MOIS_COURT = ["janv.", "févr.", "mars", "avr.", "mai", "juin", "juil.",
+              "août", "sept.", "oct.", "nov.", "déc."]
+
+
+def e(texte):
+    return html.escape(str(texte), quote=True)
+
+
+def d(iso):
+    return date.fromisoformat(iso[:10])
+
+
+def date_courte(iso):
+    x = d(iso)
+    return f"{x.day} {MOIS_COURT[x.month - 1]}"
+
+
+def date_longue(iso):
+    x = d(iso)
+    mois = MOIS[x.month - 1]
+    return f"{x.day} {mois} {x.year}" if x.day > 1 else f"1er {mois} {x.year}"
+
+
+def texte_escales(n):
+    n = int(n or 0)
+    return "Sans escale" if n == 0 else ("1 escale" if n == 1 else f"{n} escales")
+
+
+# --- Lien Google Flights prérempli (aller-retour, 1 adulte, en CAD) ---
+def _champ(tag, contenu):
+    return bytes([tag, len(contenu)]) + contenu
+
+
+def _etape(jour, depart, arrivee):
+    ap = lambda c: _champ(0x12, c.encode())
+    corps = (_champ(0x12, jour.encode()) + _champ(0x6A, ap(depart))
+             + _champ(0x72, ap(arrivee)))
+    return _champ(0x1A, corps)
+
+
+def lien_google_flights(origine, destination, depart, retour):
+    donnees = (_etape(depart, origine, destination)
+               + _etape(retour, destination, origine)
+               + bytes([0x40, 1, 0x48, 1, 0x98, 1, 1]))
+    tfs = quote(base64.b64encode(donnees).decode(), safe="")
+    return f"https://www.google.com/travel/flights?tfs={tfs}&hl=fr&curr=CAD"
+
+
+def regrouper_par_mois(sejours):
+    groupes = {}
+    for s in sorted(sejours, key=lambda s: (s["depart"], s["retour"])):
+        x = d(s["depart"])
+        groupes.setdefault((x.year, x.month), []).append(s)
+    return groupes
+
+
+def resume_dates(sejours):
+    cles = sorted(regrouper_par_mois(sejours))
+    n = len(sejours)
+    mots = "séjour repéré" if n == 1 else "séjours repérés"
+    (a1, m1), (a2, m2) = cles[0], cles[-1]
+    if (a1, m1) == (a2, m2):
+        periode = f"{MOIS[m1 - 1].capitalize()} {a1}"
+    elif a1 == a2:
+        periode = f"{MOIS[m1 - 1].capitalize()} à {MOIS[m2 - 1]} {a1}"
+    else:
+        periode = f"{MOIS[m1 - 1].capitalize()} {a1} à {MOIS[m2 - 1]} {a2}"
+    return f"{periode} ({n} {mots})"
+
+
+CSS_PAGE = """
+html{background:#faf5eb}
+body{font-family:"Instrument Sans",Arial,Helvetica,sans-serif;max-width:860px;margin:auto;padding:32px 24px 40px;background:#faf5eb;color:#2b2622;font-size:15px;line-height:1.45}
+a{color:#2b2622}
+.entete{text-align:center;margin-bottom:28px}
+.photo{display:block;width:96px;height:96px;border-radius:50%;object-fit:cover;margin:0 auto 14px}
+.marque{line-height:1.05;margin:0}
+.gualala{display:block;font-family:"Archivo Black",Arial Black,Impact,sans-serif;font-weight:400;font-size:clamp(2.6rem,12vw,4rem);letter-spacing:1px}
+.onpart{display:block;font-family:"Vollkorn",Georgia,serif;font-style:italic;font-size:clamp(1.2rem,5vw,1.6rem);letter-spacing:6px}
+.marque a{text-decoration:none;color:inherit}
+.vedette{display:flex;flex-wrap:wrap;gap:20px;margin-bottom:24px}
+.image{flex:1 1 280px;min-height:200px;border-radius:10px;background:#ecdfc3;object-fit:cover;width:100%}
+.infos{flex:1 1 320px;display:flex;flex-direction:column;justify-content:center;gap:8px}
+h1{margin:0;font-family:"Archivo Black",Arial Black,sans-serif;font-weight:400;font-size:28px;line-height:1.15}
+h2{margin:0 0 8px;font-family:"Archivo Black",Arial Black,sans-serif;font-weight:400;font-size:20px}
+.prix{font-size:34px;font-weight:700}.prix small{font-size:15px;font-weight:400}
+.gris{color:#5c5246}
+section{margin-bottom:24px}
+details{border:1px solid #d9ccb0;border-radius:10px;background:#fffaf0;overflow:hidden;margin-bottom:10px}
+summary{cursor:pointer;list-style:none;background:#2b2622;color:#faf5eb;padding:14px 16px;min-height:20px;display:flex;justify-content:space-between;gap:12px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-weight:700}
+details[open] summary::after{content:"−"}
+.ligne{display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px;padding:12px 16px;border-top:1px solid #eadfc6}
+.ligne .dates{flex:2 1 200px}.ligne .vu{flex:1 1 90px;font-size:13px;color:#5c5246}
+.ligne .p{font-weight:700;font-size:18px}
+.bouton{display:inline-block;background:#d9a521;color:#2b2622;font-weight:700;font-size:14px;text-decoration:none;border-radius:8px;padding:12px 16px}
+.bouton:hover{background:#c5951a}
+.avis{font-size:12.5px;color:#5c5246}
+.expire{display:none;background:#f1e7d0;border:1px solid #d9a521;border-radius:10px;padding:12px 16px;margin-bottom:20px;font-weight:700}
+.legal{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 8px;margin-top:24px;padding-top:16px;border-top:1px solid #d9ccb0;font-size:13px;text-align:center}
+"""
+
+
+def page_html(a):
+    o, dest = a["origine"], a["destination"]
+    titre = f"{o['ville']} → {dest['ville']}"
+    prix = f"{a['prix']} $"
+    nb_escales = a.get("escales", 0)
+    mois_html = []
+    for i, ((annee, mois), lst) in enumerate(sorted(regrouper_par_mois(a["sejours"]).items())):
+        n = len(lst)
+        lignes = []
+        for s in lst:
+            duree = (d(s["retour"]) - d(s["depart"])).days
+            lien = lien_google_flights(o["code"], dest["code"], s["depart"], s["retour"])
+            lignes.append(
+                '<div class="ligne"><div class="dates"><b>'
+                f'{e(date_courte(s["depart"]))} au {e(date_courte(s["retour"]))}</b>'
+                f'<div class="gris" style="font-size:13px">{duree} jours · {e(texte_escales(s.get("escales")))}</div></div>'
+                f'<div class="vu">Repéré le {e(date_courte(a["repere_le"]))}</div>'
+                f'<div class="p">{e(s["prix"])} $</div>'
+                f'<a class="bouton" href="{e(lien)}" target="_blank" rel="noopener">Voir le vol</a></div>')
+        ouvert = " open" if i == 0 else ""
+        mois_html.append(
+            f'<details{ouvert}><summary><span><b>{MOIS[mois - 1].capitalize()} {annee}</b> · '
+            f'{n} {"séjour" if n == 1 else "séjours"}</span></summary>{"".join(lignes)}</details>')
+    photo_src = "../" + e(a.get("photo") or "remplacement.jpg")
+    rabais = (f'<div>{e(a["rabais_pct"])} % sous le prix habituel repéré ({e(a["prix_habituel"])} $)</div>'
+              if a.get("rabais_pct") else "")
+    return f"""<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>{e(titre)} dès {e(prix)} | Gualala On Part</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Instrument+Sans:wght@400;700&family=Vollkorn:ital,wght@1,400&display=swap" rel="stylesheet">
+<style>{CSS_PAGE}</style>
+</head>
+<body>
+<div class="entete">
+<img class="photo" src="../om.jpg" alt="OM, fondateur de GUALALA ON PART" width="96" height="96">
+<h1 class="marque" style="font-size:inherit;font-weight:400;font-family:inherit"><a href="https://gualalaonpart.kit.com/"><span class="gualala">GUALALA</span><span class="onpart">ON PART</span></a></h1>
+</div>
+<div class="expire" id="expire" data-repere="{e(a['repere_le'])}">Ce prix a été repéré il y a plusieurs jours : il est probablement terminé. Vérifie le prix actuel avant de réserver.</div>
+<div class="vedette">
+<img class="image" src="{photo_src}" alt="{e(dest['ville'])}">
+<div class="infos">
+<h1>{e(titre)}</h1>
+<div class="prix">{e(prix)} <small>aller-retour, dès</small></div>
+{rabais}
+<div class="gris">{e(texte_escales(nb_escales))} · {e(a.get('compagnie', ''))} · Prix repéré le {e(date_longue(a['repere_le']))}</div>
+</div>
+</div>
+<section>
+<h2>À propos de la destination</h2>
+<div>{e(a.get('description', ''))}</div>
+</section>
+<section>
+<h2>Séjours repérés</h2>
+<div class="gris" style="margin-bottom:10px">Touche un mois pour voir les séjours repérés.</div>
+{"".join(mois_html)}
+</section>
+<p class="avis" style="text-align:center">Prix repérés à un moment donné et non garantis : il est recommandé de vérifier le prix, les dates et les conditions avant de réserver. Certains liens peuvent être des liens d'affiliation.</p>
+<div class="legal">
+<a href="https://gualalaonpart.kit.com/">GUALALA ON PART</a><span>|</span>
+<a href="{SITE}/confidentialite.html">Politique de confidentialité</a><span>|</span>
+<a href="{SITE}/termes.html">Conditions d'utilisation</a>
+</div>
+<script>
+(function(){{var b=document.getElementById("expire");var t=new Date(b.dataset.repere+"T00:00:00");
+if((Date.now()-t.getTime())/86400000>{JOURS_AVANT_EXPIRATION}){{b.style.display="block";}}}})();
+</script>
+</body>
+</html>
+"""
+
+
+def champ_courriel(libelle, valeur, gros=False, dernier=False):
+    taille = "22px;font-weight:bold" if gros else "16px"
+    pad = "" if dernier else ' style="padding-bottom:14px;"'
+    return (f'<tr><td{pad}><div style="font-size:12px;font-weight:bold;letter-spacing:1px;color:#7a5a00;">{libelle}</div>'
+            f'<div style="font-size:{taille};">{valeur}</div></td></tr>')
+
+
+def courriel_html(a):
+    o, dest = a["origine"], a["destination"]
+    url = f"{SITE}/aubaines/{a['id']}.html"
+    rabais = (f'{e(a["rabais_pct"])} % sous le prix habituel repéré ({e(a["prix_habituel"])} $)'
+              if a.get("rabais_pct") else "—")
+    champs = "\n".join([
+        champ_courriel("DÉPART", f'{e(o["ville"])} ({e(o["code"])})'),
+        champ_courriel("DESTINATION", f'{e(dest["ville"])}, {e(dest["pays"])} ({e(dest["code"])})'),
+        champ_courriel("PRIX ALLER-RETOUR", f'{e(a["prix"])} $', gros=True),
+        champ_courriel("RABAIS", rabais),
+        champ_courriel("DATES", e(resume_dates(a["sejours"]))),
+        champ_courriel("COMPAGNIE AÉRIENNE", f'{e(a.get("compagnie", ""))} ({e(texte_escales(a.get("escales", 0)).lower())})', dernier=True),
+    ])
+    return f"""<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:600px;margin:0 auto;font-family:Arial,Helvetica,sans-serif;color:#2b2622;">
+<tr><td style="background:#f1e7d0;border-radius:10px;padding:20px;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0">
+{champs}
+</table>
+</td></tr>
+<tr><td style="padding-top:20px;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td align="center" bgcolor="#d9a521" style="border-radius:8px;">
+<a href="{e(url)}" style="display:block;padding:16px 20px;font-size:16px;font-weight:bold;color:#2b2622;text-decoration:none;">Voir les détails de cette aubaine</a>
+</td></tr></table>
+</td></tr>
+<tr><td align="center" style="padding-top:16px;font-size:12px;line-height:1.5;color:#5c5246;text-align:center;">Prix repéré le {e(date_longue(a['repere_le']))}. Les prix changent rapidement et ne sont pas garantis : il est recommandé de vérifier le prix et les conditions avant de réserver. Certains liens peuvent être des liens d'affiliation.</td></tr>
+</table>
+"""
+
+
+def main():
+    DOSSIER_PAGES.mkdir(exist_ok=True)
+    DOSSIER_COURRIELS.mkdir(parents=True, exist_ok=True)
+    fichiers = sorted(p for p in DOSSIER_SOURCES.glob("*.json") if not p.name.startswith("_"))
+    if not fichiers:
+        print("Aucune aubaine à publier (fichiers data/aubaines/*.json).")
+        return
+    for p in fichiers:
+        a = json.loads(p.read_text(encoding="utf-8"))
+        a["id"] = p.stem
+        if not a.get("sejours"):
+            print(f"{p.name} : aucun séjour, ignoré.")
+            continue
+        (DOSSIER_PAGES / f"{p.stem}.html").write_text(page_html(a), encoding="utf-8")
+        (DOSSIER_COURRIELS / f"{p.stem}.html").write_text(courriel_html(a), encoding="utf-8")
+        print(f"OK : aubaines/{p.stem}.html et data/courriels/{p.stem}.html")
+
+
+if __name__ == "__main__":
+    main()

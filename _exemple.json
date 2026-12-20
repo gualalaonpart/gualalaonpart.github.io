@@ -1,0 +1,17 @@
+{
+  "origine": {"code": "YUL", "ville": "Montréal"},
+  "destination": {"code": "CUN", "ville": "Cancún", "pays": "Mexique"},
+  "prix": 449,
+  "prix_habituel": 720,
+  "rabais_pct": 38,
+  "compagnie": "Compagnie exemple",
+  "escales": 0,
+  "repere_le": "2026-12-19",
+  "description": "Texte d'exemple sur la destination.",
+  "sejours": [
+    {"depart": "2027-01-15", "retour": "2027-01-25", "prix": 449, "escales": 0},
+    {"depart": "2027-01-22", "retour": "2027-02-05", "prix": 489, "escales": 1},
+    {"depart": "2027-02-05", "retour": "2027-02-19", "prix": 497, "escales": 0},
+    {"depart": "2027-04-10", "retour": "2027-04-24", "prix": 501, "escales": 0}
+  ]
+}
