@@ -239,6 +239,19 @@ def courriel_html(a):
 """
 
 
+def a_completer(a):
+    """Retourne la raison pour laquelle l'aubaine ne doit pas être publiée."""
+    if a.get("verifie") is not True:
+        return 'prix non vérifié : "verifie" doit être true'
+    if not a.get("photo"):
+        return "photo manquante"
+    champs = [a.get("description", ""), a.get("compagnie", ""),
+              a["destination"].get("ville", ""), a["destination"].get("pays", "")]
+    if any((not c) or "[" in str(c) for c in champs):
+        return "texte ou nom à compléter (il reste un [ ])"
+    return ""
+
+
 def main():
     DOSSIER_PAGES.mkdir(exist_ok=True)
     DOSSIER_COURRIELS.mkdir(parents=True, exist_ok=True)
@@ -251,6 +264,10 @@ def main():
         a["id"] = p.stem
         if not a.get("sejours"):
             print(f"{p.name} : aucun séjour, ignoré.")
+            continue
+        raison = a_completer(a)
+        if raison:
+            print(f"{p.name} : NON publié ({raison}).")
             continue
         (DOSSIER_PAGES / f"{p.stem}.html").write_text(page_html(a), encoding="utf-8")
         (DOSSIER_COURRIELS / f"{p.stem}.html").write_text(courriel_html(a), encoding="utf-8")

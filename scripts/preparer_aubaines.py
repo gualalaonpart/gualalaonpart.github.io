@@ -1,0 +1,188 @@
+"""Préparation des brouillons d'aubaines.
+
+Pour chaque aubaine possible trouvée par detect.py (data/candidats.json),
+cherche plusieurs séjours de cette route (prochains mois), garde ceux dont le
+prix est nettement sous la normale, et écrit un BROUILLON dans
+data/brouillons/<id>.json.
+
+Rien n'est publié : un brouillon doit être vérifié dans Google Flights, puis
+complété (texte, photo, "verifie": true) avant d'être déplacé dans
+data/aubaines/. Les prix viennent du cache de Travelpayouts : ils ne sont pas
+garantis.
+"""
+import json
+import os
+import sys
+import time
+import urllib.error
+import urllib.parse
+import urllib.request
+from datetime import date, datetime
+from pathlib import Path
+
+URL = "https://api.travelpayouts.com/aviasales/v3/prices_for_dates"
+RACINE = Path(__file__).resolve().parent.parent
+FICHIER_CANDIDATS = RACINE / "data" / "candidats.json"
+DOSSIER_BROUILLONS = RACINE / "data" / "brouillons"
+
+MOIS_A_CHERCHER = 9        # nombre de mois de départ à explorer
+DUREE_MIN, DUREE_MAX = 7, 30   # durée des séjours gardés (jours)
+SEUIL_SOUS_NORMALE = 0.15  # un séjour est gardé s'il est 15 % sous la normale
+MAX_SEJOURS = 24
+MAX_BROUILLONS = 3         # nombre de brouillons préparés par jour (les plus gros rabais)
+GARDER_JOURS = 14          # les brouillons plus vieux sont effacés
+PAUSE = 0.5
+
+VILLES = {"YUL": "Montréal", "YQB": "Québec", "YOW": "Ottawa-Gatineau"}
+COMPAGNIES = {"AC": "Air Canada", "TS": "Air Transat", "WS": "WestJet",
+              "F8": "Flair Airlines", "AF": "Air France", "BA": "British Airways",
+              "LH": "Lufthansa", "KL": "KLM", "TP": "TAP Air Portugal",
+              "IB": "Iberia", "UX": "Air Europa", "EI": "Aer Lingus",
+              "TK": "Turkish Airlines", "EK": "Emirates", "QR": "Qatar Airways",
+              "DL": "Delta", "UA": "United", "AA": "American Airlines",
+              "AM": "Aeromexico", "PD": "Porter Airlines", "SQ": "Singapore Airlines"}
+
+
+def charger_noms(token):
+    """Noms des villes et pays en français (données publiques de Travelpayouts).
+    En cas de problème, on laisse [à remplir] : le brouillon ne sera pas publié."""
+    villes, pays = {}, {}
+    try:
+        base = "https://api.travelpayouts.com/data/fr/"
+        with urllib.request.urlopen(base + "countries.json", timeout=30) as r:
+            pays = {p["code"]: p["name"] for p in json.loads(r.read().decode())}
+        with urllib.request.urlopen(base + "cities.json", timeout=30) as r:
+            for v in json.loads(r.read().decode()):
+                villes[v["code"]] = (v["name"], v.get("country_code"))
+    except Exception as err:  # noqa: BLE001
+        print(f"Noms des villes indisponibles ({err}) : à remplir à la main.")
+    return villes, pays
+
+
+def fetch_mois(token, origine, destination, mois):
+    params = urllib.parse.urlencode({
+        "origin": origine, "destination": destination, "one_way": "false",
+        "currency": "cad", "sorting": "price", "limit": 100,
+        "departure_at": mois,
+    })
+    requete = urllib.request.Request(
+        f"{URL}?{params}", headers={"X-Access-Token": token})
+    with urllib.request.urlopen(requete, timeout=30) as reponse:
+        return json.loads(reponse.read().decode("utf-8")).get("data", [])
+
+
+def mois_suivants(n, depuis=None):
+    depuis = depuis or date.today()
+    a, m = depuis.year, depuis.month
+    for _ in range(n):
+        yield f"{a:04d}-{m:02d}"
+        m += 1
+        if m == 13:
+            a, m = a + 1, 1
+
+
+def chercher_sejours(token, cand, vers_fetch=fetch_mois):
+    origine, dest = cand["origine"], cand["destination"]
+    limite = cand["mediane"] * (1 - SEUIL_SOUS_NORMALE)
+    trouves = {}
+    for mois in mois_suivants(MOIS_A_CHERCHER):
+        try:
+            offres = vers_fetch(token, origine, dest, mois)
+        except urllib.error.HTTPError as err:
+            print(f"Erreur HTTP {err.code} : {origine}-{dest} {mois}")
+            offres = []
+        for o in offres:
+            dep, ret = (o.get("departure_at") or "")[:10], (o.get("return_at") or "")[:10]
+            prix = o.get("price")
+            if not (dep and ret and prix):
+                continue
+            duree = (date.fromisoformat(ret) - date.fromisoformat(dep)).days
+            if date.fromisoformat(dep) < date.today():
+                continue
+            if not DUREE_MIN <= duree <= DUREE_MAX or prix > limite:
+                continue
+            cle = (dep, ret)
+            if cle not in trouves or prix < trouves[cle]["prix"]:
+                trouves[cle] = {"depart": dep, "retour": ret, "prix": prix,
+                                "escales": o.get("transfers", 0),
+                                "compagnie": o.get("airline", "")}
+        time.sleep(PAUSE)
+    # Le séjour de la détection est toujours inclus (il vient du même cache)
+    if cand.get("depart") and cand.get("retour"):
+        cle = (cand["depart"], cand["retour"])
+        trouves.setdefault(cle, {"depart": cand["depart"], "retour": cand["retour"],
+                                 "prix": cand["prix"], "escales": cand.get("escales", 0),
+                                 "compagnie": cand.get("compagnie", "")})
+    sejours = sorted(trouves.values(), key=lambda s: (s["depart"], s["retour"]))
+    if len(sejours) > MAX_SEJOURS:
+        garder = sorted(sejours, key=lambda s: s["prix"])[:MAX_SEJOURS]
+        sejours = sorted(garder, key=lambda s: (s["depart"], s["retour"]))
+    return sejours
+
+
+def brouillon(cand, sejours, jour, villes, pays):
+    moins_cher = min(sejours, key=lambda s: s["prix"])
+    nom_ville, code_pays = villes.get(cand["destination"], ("[à remplir]", None))
+    nom_pays = pays.get(code_pays, "[à remplir]") if code_pays else "[à remplir]"
+    code_cie = moins_cher.get("compagnie") or ""
+    return {
+        "origine": {"code": cand["origine"], "ville": VILLES.get(cand["origine"], cand["origine"])},
+        "destination": {"code": cand["destination"], "ville": nom_ville, "pays": nom_pays},
+        "prix": moins_cher["prix"],
+        "prix_habituel": cand["mediane"],
+        "rabais_pct": round((1 - moins_cher["prix"] / cand["mediane"]) * 100),
+        "compagnie": COMPAGNIES.get(code_cie, code_cie or "[à remplir]"),
+        "escales": moins_cher.get("escales", 0),
+        "repere_le": jour,
+        "description": "[À écrire]",
+        "photo": "",
+        "verifie": False,
+        "sejours": [{k: s[k] for k in ("depart", "retour", "prix", "escales")} for s in sejours],
+    }
+
+
+def nettoyer_vieux_brouillons():
+    """Efface les brouillons dont la date (dans le nom) a plus de GARDER_JOURS jours."""
+    if not DOSSIER_BROUILLONS.exists():
+        return
+    for p in DOSSIER_BROUILLONS.glob("*.json"):
+        try:
+            jour = date.fromisoformat(p.stem[-10:])
+        except ValueError:
+            continue
+        if (date.today() - jour).days > GARDER_JOURS:
+            p.unlink()
+            print(f"Ancien brouillon effacé : {p.name}")
+
+
+def main():
+    token = os.environ.get("TRAVELPAYOUTS_TOKEN", "").strip()
+    if not token:
+        print("Jeton absent (TRAVELPAYOUTS_TOKEN).")
+        sys.exit(1)
+    if not FICHIER_CANDIDATS.exists():
+        print("Aucun fichier de candidats.")
+        return
+    nettoyer_vieux_brouillons()
+    data = json.loads(FICHIER_CANDIDATS.read_text(encoding="utf-8"))
+    candidats = data.get("candidats", [])[:MAX_BROUILLONS]
+    if not candidats:
+        print("Aucune aubaine possible aujourd'hui : rien à préparer.")
+        return
+    villes, pays = charger_noms(token)
+    DOSSIER_BROUILLONS.mkdir(parents=True, exist_ok=True)
+    for cand in candidats:
+        sejours = chercher_sejours(token, cand)
+        if not sejours:
+            print(f"{cand['origine']}-{cand['destination']} : aucun séjour retenu.")
+            continue
+        b = brouillon(cand, sejours, data["jour"], villes, pays)
+        nom = f"{cand['origine']}-{cand['destination']}-{data['jour']}".lower()
+        (DOSSIER_BROUILLONS / f"{nom}.json").write_text(
+            json.dumps(b, ensure_ascii=False, indent=2), encoding="utf-8")
+        print(f"Brouillon : data/brouillons/{nom}.json "
+              f"({len(sejours)} séjours, dès {b['prix']} $, -{b['rabais_pct']} %)")
+
+
+if __name__ == "__main__":
+    main()
