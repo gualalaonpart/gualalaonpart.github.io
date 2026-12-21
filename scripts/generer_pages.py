@@ -122,6 +122,7 @@ details[open] summary::after{content:"−"}
 .bouton:hover{background:#c5951a}
 .avis{font-size:12.5px;color:#5c5246}
 .expire{display:none;background:#f1e7d0;border:1px solid #d9a521;border-radius:10px;padding:12px 16px;margin-bottom:20px;font-weight:700}
+.copy{text-align:center;font-size:12px;color:#5c5246;margin:12px 0 0}
 .legal{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 8px;margin-top:24px;padding-top:16px;border-top:1px solid #d9ccb0;font-size:13px;text-align:center}
 """
 
@@ -194,6 +195,7 @@ def page_html(a):
 <a href="{SITE}/confidentialite.html">Politique de confidentialité</a><span>|</span>
 <a href="{SITE}/termes.html">Conditions d'utilisation</a>
 </div>
+<p class="copy">© 2026 GUALALA ON PART</p>
 <script>
 (function(){{var b=document.getElementById("expire");var t=new Date(b.dataset.repere+"T00:00:00");
 if((Date.now()-t.getTime())/86400000>{JOURS_AVANT_EXPIRATION}){{b.style.display="block";}}}})();
