@@ -191,11 +191,11 @@ def page_html(a):
 </section>
 <p class="avis" style="text-align:center">Prix repérés à un moment donné et non garantis : il est recommandé de vérifier le prix, les dates et les conditions avant de réserver. Certains liens peuvent être des liens d'affiliation.</p>
 <div class="legal">
-<a href="https://gualalaonpart.kit.com/">GUALALA ON PART</a><span>|</span>
+<a href="https://gualalaonpart.kit.com/">Accueil</a><span>|</span>
 <a href="{SITE}/confidentialite.html">Politique de confidentialité</a><span>|</span>
 <a href="{SITE}/termes.html">Conditions d'utilisation</a>
 </div>
-<p class="copy">© 2026 GUALALA ON PART</p>
+<p class="copy">© 2026 GUALALA ON PART, une marque de SALIQA Créations</p>
 <script>
 (function(){{var b=document.getElementById("expire");var t=new Date(b.dataset.repere+"T00:00:00");
 if((Date.now()-t.getTime())/86400000>{JOURS_AVANT_EXPIRATION}){{b.style.display="block";}}}})();
