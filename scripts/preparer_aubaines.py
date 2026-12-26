@@ -33,7 +33,7 @@ MAX_BROUILLONS = 3         # nombre de brouillons préparés par jour (les plus 
 GARDER_JOURS = 14          # les brouillons plus vieux sont effacés
 PAUSE = 0.5
 
-VILLES = {"YUL": "Montréal", "YQB": "Québec", "YOW": "Ottawa-Gatineau"}
+VILLES = {"YUL": "Montréal", "YQB": "Québec", "YOW": "Gatineau-Ottawa"}
 COMPAGNIES = {"AC": "Air Canada", "TS": "Air Transat", "WS": "WestJet",
               "F8": "Flair Airlines", "AF": "Air France", "BA": "British Airways",
               "LH": "Lufthansa", "KL": "KLM", "TP": "TAP Air Portugal",
