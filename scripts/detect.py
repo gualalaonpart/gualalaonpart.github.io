@@ -13,7 +13,7 @@ from collections import defaultdict
 from pathlib import Path
 
 MIN_JOURS = 14      # jours d'historique requis par route
-BAISSE_MIN = 0.25   # 25 % sous la médiane de la route
+BAISSE_MIN = 0.20   # 20 % sous la médiane de la route
 PRIX_MIN = 50       # ignore les prix invraisemblables (en CAD)
 
 RACINE = Path(__file__).resolve().parent.parent
@@ -49,6 +49,7 @@ def main():
             par_route[cle][j] = d
 
     candidats = []
+    toutes = []  # (baisse, route, prix, médiane) pour l'aperçu des plus proches
     routes_pretes = 0
     for (origine, dest), jours in par_route.items():
         if aujourdhui not in jours:
@@ -60,6 +61,7 @@ def main():
         mediane = statistics.median(historique)
         actuel = jours[aujourdhui]
         baisse = 1 - actuel["price"] / mediane
+        toutes.append((baisse, f"{origine} → {dest}", actuel["price"], round(mediane)))
         # Fourchette habituelle : du 25e au 75e centile (on ignore les extrêmes)
         fourchette = statistics.quantiles(historique, n=4)
         if baisse >= BAISSE_MIN:
@@ -95,7 +97,12 @@ def main():
             "Le programme reste silencieux. Aucune aubaine à vérifier.",
         ]
     elif not candidats:
-        lignes += [f"{routes_pretes} routes analysées. Aucune aubaine aujourd'hui."]
+        lignes += [f"{routes_pretes} routes analysées. Aucune aubaine aujourd'hui "
+                   f"(seuil : {round(BAISSE_MIN * 100)} %).", "",
+                   "Les plus proches :", "",
+                   "| Route | Prix | Normale | Baisse |", "|---|---|---|---|"]
+        for b, route, prix, med in sorted(toutes, reverse=True)[:5]:
+            lignes.append(f"| {route} | {prix} $ | {med} $ | -{round(b * 100)} % |")
     else:
         lignes += [
             f"{len(candidats)} aubaine(s) possible(s) sur {routes_pretes} routes analysées.",
@@ -111,6 +118,10 @@ def main():
                 f"{c['mediane']} $ | -{c['baisse_pct']} %{note} | "
                 f"{c['depart']} au {c['retour']} | {c['escales']} | {c['compagnie']} |")
         lignes += ["", "⭐ = plus bas prix de tout l'historique de cette route."]
+        autres = [t for t in sorted(toutes, reverse=True) if t[0] < BAISSE_MIN][:3]
+        if autres:
+            lignes += ["", "Juste sous le seuil :", ""]
+            lignes += [f"- {r} : {p} $ (normale {m} $), -{round(b * 100)} %" for b, r, p, m in autres]
     SORTIE_MD.write_text("\n".join(lignes) + "\n", encoding="utf-8")
     print("\n".join(lignes))
 
