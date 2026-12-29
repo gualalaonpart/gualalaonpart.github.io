@@ -2,7 +2,7 @@
 
 Lit chaque fichier data/fiches-kit/<id>.json (les fichiers dont le nom commence
 par _ sont ignorés) et écrit :
-  - page-aubaines/<id>.html   : la page de détails (site GitHub Pages)
+  - data/page-bouton-aubaine/<id>.html : la page de détails (site GitHub Pages)
   - data/fiches-kit/<id>.html : le bloc HTML de la fiche, à coller dans Kit
 Aucun prix n'est inventé : tout vient du fichier de l'aubaine.
 """
@@ -15,7 +15,7 @@ from urllib.parse import quote
 
 RACINE = Path(__file__).resolve().parent.parent
 DOSSIER_SOURCES = RACINE / "data" / "fiches-kit"
-DOSSIER_PAGES = RACINE / "page-aubaines"
+DOSSIER_PAGES = RACINE / "data" / "page-bouton-aubaine"
 DOSSIER_COURRIELS = RACINE / "data" / "fiches-kit"
 SITE = "https://gualalaonpart.github.io"
 JOURS_AVANT_EXPIRATION = 3
@@ -168,7 +168,7 @@ def page_html(a):
         mois_html.append(
             f'<details{ouvert}><summary><span><b>{MOIS[mois - 1].capitalize()} {annee}</b> · '
             f'{n} {"séjour" if n == 1 else "séjours"}</span></summary>{"".join(lignes)}</details>')
-    photo_src = "../" + e(a.get("photo") or "remplacement.jpg")
+    photo_src = "../../" + e(a.get("photo") or "remplacement.jpg")
     rabais = (f'<div>{e(a["rabais_pct"])} % sous le prix habituel repéré ({fmt(a["prix_habituel"])}\u00a0$)</div>'
               if a.get("rabais_pct") else "")
     rabais += "".join(f'<div style="margin-top:8px;font-size:14px;">{l}</div>' for l in detail_prix(a))
@@ -186,7 +186,7 @@ def page_html(a):
 </head>
 <body>
 <div class="entete">
-<img class="photo" src="../om.jpg" alt="OM, fondateur de GUALALA ON PART" width="96" height="96">
+<img class="photo" src="../../om.jpg" alt="OM, fondateur de GUALALA ON PART" width="96" height="96">
 <h1 class="marque" style="font-size:inherit;font-weight:400;font-family:inherit"><a href="https://gualalaonpart.kit.com/"><span class="gualala">GUALALA</span><span class="onpart">ON PART</span></a></h1>
 </div>
 <div class="expire" id="expire" data-repere="{e(a['repere_le'])}">Ce prix a été repéré il y a plusieurs jours : il est probablement terminé. Vérifie le prix actuel avant de réserver.</div>
@@ -234,7 +234,7 @@ def champ_courriel(libelle, valeur, gros=False, dernier=False):
 
 def courriel_html(a, avertissement=""):
     o, dest = a["origine"], a["destination"]
-    url = f"{SITE}/page-aubaines/{a['id']}.html"
+    url = f"{SITE}/data/page-bouton-aubaine/{a['id']}.html"
     rabais = (f'{e(a["rabais_pct"])} % sous le prix habituel repéré ({fmt(a["prix_habituel"])}\u00a0$)'
               if a.get("rabais_pct") else "—")
     rabais += "".join(f'<div style="margin-top:8px;font-size:13px;line-height:19px;">{l}</div>' for l in detail_prix(a))
@@ -317,7 +317,7 @@ def main():
         else:
             (DOSSIER_PAGES / f"{p.stem}.html").write_text(page_html(a), encoding="utf-8")
             (DOSSIER_COURRIELS / f"{p.stem}.html").write_text(courriel_html(a), encoding="utf-8")
-            print(f"OK : page-aubaines/{p.stem}.html et data/fiches-kit/{p.stem}.html")
+            print(f"OK : data/page-bouton-aubaine/{p.stem}.html et data/fiches-kit/{p.stem}.html")
         if (date.today() - date.fromisoformat(a["repere_le"])).days <= 3:
             fiches.append({"id": p.stem, "raison": raison,
                            "titre": f'{a["origine"]["ville"]} → {a["destination"]["ville"]}, {fmt(a["prix"])}\u00a0$ (-{a.get("rabais_pct", 0)} %)'})
