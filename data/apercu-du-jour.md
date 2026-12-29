@@ -15,3 +15,8 @@ Juste sous le seuil :
 - YUL → TFS : 841 $ (normale 1048 $), -20 %
 - YUL → MCO : 516 $ (normale 623 $), -17 %
 - YOW → PUJ : 528 $ (normale 630 $), -16 %
+
+## Tes fiches pour Kit
+
+- Montréal → Oranjestad, 343 $ (-22 %) : [fiche](https://github.com/gualalaonpart/gualalaonpart.github.io/blob/main/data/fiches-kit/yul-aua-2026-12-29.html) · prix à vérifier dans Google Flights
+- Montréal → Shanghaï, 1 508 $ (-24 %) : [fiche](https://github.com/gualalaonpart/gualalaonpart.github.io/blob/main/data/fiches-kit/yul-sha-2026-12-29.html) · prêt
