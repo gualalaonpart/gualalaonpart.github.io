@@ -30,17 +30,22 @@ def e(texte):
     return html.escape(str(texte), quote=True)
 
 
+def fmt(n):
+    """1508 -> « 1 508 » (espace insécable, comme au Québec)."""
+    return f"{int(round(float(n))):,}".replace(",", "\u00a0")
+
+
 def detail_prix(a):
-    """Lignes honnêtes sous le rabais : fourchette habituelle (du 25e au 75e centile
-    des prix relevés) et « plus bas prix relevé » seulement si c'est vrai."""
-    lignes = []
+    """Une seule ligne honnête sous le rabais : fourchette habituelle (du 25e au 75e
+    centile des prix relevés) puis « plus bas prix relevé », seulement si c'est vrai."""
+    phrases = []
     bas, haut = a.get("fourchette_basse"), a.get("fourchette_haute")
     if bas and haut:
-        lignes.append(f"Habituellement entre {e(bas)} $ et {e(haut)} $ sur cette route")
+        phrases.append(f"Habituellement entre {fmt(bas)}\u00a0$ et {fmt(haut)}\u00a0$ sur cette route.")
     if a.get("plus_bas_jamais_vu") and a.get("suivi_depuis"):
         d = date.fromisoformat(a["suivi_depuis"])
-        lignes.append(f"Le plus bas prix relevé sur cette route depuis le {d.day} {MOIS[d.month - 1]} {d.year}")
-    return lignes
+        phrases.append(f"Le plus bas prix relevé sur cette route depuis le {d.day} {MOIS[d.month - 1]} {d.year}.")
+    return [" ".join(phrases)] if phrases else []
 
 
 def d(iso):
@@ -143,7 +148,7 @@ details[open] summary::after{content:"−"}
 def page_html(a):
     o, dest = a["origine"], a["destination"]
     titre = f"{o['ville']} → {dest['ville']}"
-    prix = f"{a['prix']} $"
+    prix = f"{fmt(a['prix'])}\u00a0$"
     nb_escales = a.get("escales", 0)
     mois_html = []
     for i, ((annee, mois), lst) in enumerate(sorted(regrouper_par_mois(a["sejours"]).items())):
@@ -157,16 +162,16 @@ def page_html(a):
                 f'{e(date_courte(s["depart"]))} au {e(date_courte(s["retour"]))}</b>'
                 f'<div class="gris" style="font-size:13px">{duree} jours · {e(texte_escales(s.get("escales")))}</div></div>'
                 f'<div class="vu">Repéré le {e(date_courte(a["repere_le"]))}</div>'
-                f'<div class="p">{e(s["prix"])} $</div>'
+                f'<div class="p">{fmt(s["prix"])}\u00a0$</div>'
                 f'<a class="bouton" href="{e(lien)}" target="_blank" rel="noopener">Voir le vol</a></div>')
         ouvert = " open" if i == 0 else ""
         mois_html.append(
             f'<details{ouvert}><summary><span><b>{MOIS[mois - 1].capitalize()} {annee}</b> · '
             f'{n} {"séjour" if n == 1 else "séjours"}</span></summary>{"".join(lignes)}</details>')
     photo_src = "../" + e(a.get("photo") or "remplacement.jpg")
-    rabais = (f'<div>{e(a["rabais_pct"])} % sous le prix habituel repéré ({e(a["prix_habituel"])} $)</div>'
+    rabais = (f'<div>{e(a["rabais_pct"])} % sous le prix habituel repéré ({fmt(a["prix_habituel"])}\u00a0$)</div>'
               if a.get("rabais_pct") else "")
-    rabais += "".join(f"<div>{l}</div>" for l in detail_prix(a))
+    rabais += "".join(f'<div style="margin-top:8px;font-size:14px;">{l}</div>' for l in detail_prix(a))
     return f"""<!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -220,28 +225,29 @@ if((Date.now()-t.getTime())/86400000>{JOURS_AVANT_EXPIRATION}){{b.style.display=
 
 
 def champ_courriel(libelle, valeur, gros=False, dernier=False):
-    taille = "22px;font-weight:bold" if gros else "16px"
+    taille = "22px;font-weight:bold" if gros else "15px"
+    police = "font-family:Georgia,'Times New Roman',serif;" if gros else ""
     pad = "" if dernier else ' style="padding-bottom:14px;"'
-    return (f'<tr><td{pad}><div style="font-size:12px;font-weight:bold;letter-spacing:1px;color:#7a5a00;">{libelle}</div>'
-            f'<div style="font-size:{taille};">{valeur}</div></td></tr>')
+    return (f'<tr><td{pad}><div style="font-family:Georgia,\'Times New Roman\',serif;font-size:13px;font-weight:bold;letter-spacing:1px;color:#7a5a00;">{libelle}</div>'
+            f'<div style="{police}font-size:{taille};">{valeur}</div></td></tr>')
 
 
 def courriel_html(a):
     o, dest = a["origine"], a["destination"]
     url = f"{SITE}/aubaines/{a['id']}.html"
-    rabais = (f'{e(a["rabais_pct"])} % sous le prix habituel repéré ({e(a["prix_habituel"])} $)'
+    rabais = (f'{e(a["rabais_pct"])} % sous le prix habituel repéré ({fmt(a["prix_habituel"])}\u00a0$)'
               if a.get("rabais_pct") else "—")
-    rabais += "".join(f'<br><span style="font-size:14px;">{l}</span>' for l in detail_prix(a))
+    rabais += "".join(f'<div style="margin-top:8px;font-size:13px;line-height:19px;">{l}</div>' for l in detail_prix(a))
     champs = "\n".join([
         champ_courriel("DÉPART", f'{e(o["ville"])} ({e(o["code"])})'),
         champ_courriel("DESTINATION", f'{e(dest["ville"])}, {e(dest["pays"])} ({e(dest["code"])})'),
-        champ_courriel("PRIX ALLER-RETOUR", f'{e(a["prix"])} $', gros=True),
+        champ_courriel("PRIX ALLER-RETOUR", f'{fmt(a["prix"])}\u00a0$', gros=True),
         champ_courriel("RABAIS", rabais),
         champ_courriel("DATES", e(resume_dates(a["sejours"]))),
         champ_courriel("COMPAGNIE AÉRIENNE", f'{e(a.get("compagnie", ""))} ({e(texte_escales(a.get("escales", 0)).lower())})', dernier=True),
     ])
-    return f"""<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:600px;margin:0 auto;font-family:Arial,Helvetica,sans-serif;color:#2b2622;">
-<tr><td style="background:#f1e7d0;border-radius:10px;padding:20px;">
+    return f"""<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:600px;margin:0 auto;font-family:Arial,Helvetica,sans-serif;color:#2b2622;-webkit-text-size-adjust:100%;text-size-adjust:100%;">
+<tr><td style="background:#f1e7d0;border-radius:10px;padding:20px;font-family:Arial,Helvetica,sans-serif;">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0">
 {champs}
 </table>
