@@ -2,6 +2,23 @@
   "jour": "2026-12-29",
   "candidats": [
     {
+      "origine": "YOW",
+      "destination": "LAS",
+      "prix": 417,
+      "mediane": 660,
+      "baisse_pct": 37,
+      "plus_bas_jamais_vu": true,
+      "plus_bas_historique": 428,
+      "fourchette_basse": 428,
+      "fourchette_haute": 660,
+      "historique_depuis": "2026-12-15",
+      "depart": "2027-04-28",
+      "retour": "2027-05-02",
+      "escales": 2,
+      "compagnie": "WS",
+      "jours_historique": 14
+    },
+    {
       "origine": "YUL",
       "destination": "SHA",
       "prix": 1508,
@@ -16,6 +33,23 @@
       "retour": "2027-02-27",
       "escales": 1,
       "compagnie": "TK",
+      "jours_historique": 14
+    },
+    {
+      "origine": "YUL",
+      "destination": "LAS",
+      "prix": 466,
+      "mediane": 614,
+      "baisse_pct": 24,
+      "plus_bas_jamais_vu": true,
+      "plus_bas_historique": 563,
+      "fourchette_basse": 563,
+      "fourchette_haute": 615,
+      "historique_depuis": "2026-12-15",
+      "depart": "2027-04-28",
+      "retour": "2027-05-02",
+      "escales": 2,
+      "compagnie": "WS",
       "jours_historique": 14
     },
     {
