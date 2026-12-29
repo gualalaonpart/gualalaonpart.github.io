@@ -1,18 +1,18 @@
-name: Pages des aubaines
+name: 2 - Reperer les aubaines
 
 on:
-  push:
-    paths:
-      - "data/aubaines/**"
-      - "scripts/generer_pages.py"
+  workflow_run:
+    workflows: ["1 - Collecter les prix"]
+    types: [completed]
   workflow_dispatch:
 
 permissions:
   contents: write
 
 jobs:
-  pages:
+  detect:
     runs-on: ubuntu-latest
+    if: ${{ github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success' }}
     steps:
       - name: Recuperer le code
         uses: actions/checkout@v4
@@ -24,18 +24,18 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Creer les pages
-        run: python scripts/generer_pages.py
+      - name: Chercher les aubaines
+        run: python scripts/reperer-aubaines.py
 
-      - name: Enregistrer les pages
+      - name: Enregistrer l'apercu
         run: |
           git config user.name "bot"
           git config user.email "bot@users.noreply.github.com"
-          git add aubaines data/courriels
+          git add data/
           if git diff --staged --quiet; then
             echo "Rien de nouveau a enregistrer."
           else
-            git commit -m "Pages des aubaines"
+            git commit -m "Apercu du jour"
             git pull --rebase
             git push
           fi

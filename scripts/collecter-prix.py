@@ -2,7 +2,7 @@
 
 Pour chaque ville de départ et chaque destination, demande à Travelpayouts
 (Aviasales) le prix aller-retour le plus bas repéré récemment, puis ajoute
-le résultat à data/prices.json (historique).
+le résultat à data/memoire-prix.json (historique).
 Ces prix viennent du cache : ce ne sont pas des prix garantis.
 """
 import json
@@ -31,7 +31,15 @@ DESTINATIONS = list(dict.fromkeys(DESTINATIONS))
 
 URL = "https://api.travelpayouts.com/aviasales/v3/prices_for_dates"
 PAUSE = 0.5
-FICHIER = Path(__file__).resolve().parent.parent / "data" / "prices.json"
+FICHIER = Path(__file__).resolve().parent.parent / "data" / "memoire-prix.json"
+ANCIEN_FICHIER = Path(__file__).resolve().parent.parent / "data" / "prices.json"
+
+
+def migrer_memoire():
+    """Sécurité : si la mémoire porte encore son ancien nom, on la déplace (jamais de mémoire vide)."""
+    if not FICHIER.exists() and ANCIEN_FICHIER.exists():
+        ANCIEN_FICHIER.rename(FICHIER)
+        print("Mémoire des prix déplacée : prices.json -> memoire-prix.json")
 
 
 def fetch(token, origine, destination):
@@ -55,10 +63,11 @@ def main():
         print("Jeton absent (TRAVELPAYOUTS_TOKEN).")
         sys.exit(1)
 
+    migrer_memoire()
     if FICHIER.exists():
         historique = json.loads(FICHIER.read_text(encoding="utf-8"))
         if not isinstance(historique, list):
-            print("Format inattendu dans prices.json : arrêt sans rien écrire.")
+            print("Format inattendu dans memoire-prix.json : arrêt sans rien écrire.")
             sys.exit(1)
     else:
         historique = []

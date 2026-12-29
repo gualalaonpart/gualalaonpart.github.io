@@ -1,8 +1,8 @@
-name: Preparation des brouillons
+name: 3 - Preparer les aubaines
 
 on:
   workflow_run:
-    workflows: ["Detection des aubaines"]
+    workflows: ["2 - Reperer les aubaines"]
     types: [completed]
   workflow_dispatch:
 
@@ -24,21 +24,23 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Preparer les brouillons
-        run: python scripts/preparer_aubaines.py
+      - name: Preparer les aubaines du jour
+        run: python scripts/preparer-aubaines.py
         env:
           TRAVELPAYOUTS_TOKEN: ${{ secrets.TRAVELPAYOUTS_TOKEN }}
 
-      - name: Enregistrer les brouillons
+      - name: Creer les fiches pour Kit
+        run: python scripts/generer-fiches.py
+
+      - name: Enregistrer les aubaines
         run: |
           git config user.name "bot"
           git config user.email "bot@users.noreply.github.com"
-          mkdir -p data/brouillons
-          git add -A data/brouillons
+          git add -A data page-aubaines
           if git diff --staged --quiet; then
             echo "Rien de nouveau a enregistrer."
           else
-            git commit -m "Brouillons d'aubaines"
+            git commit -m "Aubaines du jour et fiches"
             git pull --rebase
             git push
           fi

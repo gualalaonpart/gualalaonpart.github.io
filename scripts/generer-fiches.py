@@ -1,9 +1,9 @@
 """Génération des pages d'aubaines.
 
-Lit chaque fichier data/aubaines/<id>.json (les fichiers dont le nom commence
+Lit chaque fichier data/fiches-kit/<id>.json (les fichiers dont le nom commence
 par _ sont ignorés) et écrit :
-  - aubaines/<id>.html        : la page de détails (site GitHub Pages)
-  - data/courriels/<id>.html  : le bloc HTML de la fiche, à coller dans Kit
+  - page-aubaines/<id>.html   : la page de détails (site GitHub Pages)
+  - data/fiches-kit/<id>.html : le bloc HTML de la fiche, à coller dans Kit
 Aucun prix n'est inventé : tout vient du fichier de l'aubaine.
 """
 import base64
@@ -14,9 +14,9 @@ from pathlib import Path
 from urllib.parse import quote
 
 RACINE = Path(__file__).resolve().parent.parent
-DOSSIER_SOURCES = RACINE / "data" / "aubaines"
-DOSSIER_PAGES = RACINE / "aubaines"
-DOSSIER_COURRIELS = RACINE / "data" / "courriels"
+DOSSIER_SOURCES = RACINE / "data" / "fiches-kit"
+DOSSIER_PAGES = RACINE / "page-aubaines"
+DOSSIER_COURRIELS = RACINE / "data" / "fiches-kit"
 SITE = "https://gualalaonpart.github.io"
 JOURS_AVANT_EXPIRATION = 3
 
@@ -232,9 +232,9 @@ def champ_courriel(libelle, valeur, gros=False, dernier=False):
             f'<div style="{police}font-size:{taille};">{valeur}</div></td></tr>')
 
 
-def courriel_html(a):
+def courriel_html(a, avertissement=""):
     o, dest = a["origine"], a["destination"]
-    url = f"{SITE}/aubaines/{a['id']}.html"
+    url = f"{SITE}/page-aubaines/{a['id']}.html"
     rabais = (f'{e(a["rabais_pct"])} % sous le prix habituel repéré ({fmt(a["prix_habituel"])}\u00a0$)'
               if a.get("rabais_pct") else "—")
     rabais += "".join(f'<div style="margin-top:8px;font-size:13px;line-height:19px;">{l}</div>' for l in detail_prix(a))
@@ -246,8 +246,10 @@ def courriel_html(a):
         champ_courriel("DATES", e(resume_dates(a["sejours"]))),
         champ_courriel("COMPAGNIE AÉRIENNE", f'{e(a.get("compagnie", ""))} ({e(texte_escales(a.get("escales", 0)).lower())})', dernier=True),
     ])
+    bandeau = (f'<tr><td style="background:#c0392b;color:#ffffff;font-weight:bold;font-size:14px;padding:10px 14px;border-radius:8px;">'
+               f'⚠ NE PAS ENVOYER : {e(avertissement)}</td></tr>\n<tr><td style="height:12px;"></td></tr>\n') if avertissement else ""
     return f"""<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:600px;margin:0 auto;font-family:Arial,Helvetica,sans-serif;color:#2b2622;-webkit-text-size-adjust:100%;text-size-adjust:100%;">
-<tr><td style="background:#f1e7d0;border-radius:10px;padding:20px;font-family:Arial,Helvetica,sans-serif;">
+{bandeau}<tr><td style="background:#f1e7d0;border-radius:10px;padding:20px;font-family:Arial,Helvetica,sans-serif;">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0">
 {champs}
 </table>
@@ -265,14 +267,32 @@ def courriel_html(a):
 def a_completer(a):
     """Retourne la raison pour laquelle l'aubaine ne doit pas être publiée."""
     if a.get("verifie") is not True:
-        return 'prix non vérifié : "verifie" doit être true'
+        return "prix à vérifier dans Google Flights"
     if not a.get("photo"):
-        return "photo manquante"
+        return "photo à ajouter"
     champs = [a.get("description", ""), a.get("compagnie", ""),
               a["destination"].get("ville", ""), a["destination"].get("pays", "")]
     if any((not c) or "[" in str(c) for c in champs):
-        return "texte ou nom à compléter (il reste un [ ])"
+        return "texte à écrire"
     return ""
+
+
+LIEN_FICHES = "https://github.com/gualalaonpart/gualalaonpart.github.io/blob/main/data/fiches-kit/"
+FICHIER_APERCU = RACINE / "data" / "apercu-du-jour.md"
+MARQUEUR = "## Tes fiches pour Kit"
+
+
+def maj_apercu(fiches):
+    """Ajoute (ou remplace) sous l'aperçu du jour la liste des fiches récentes."""
+    if not FICHIER_APERCU.exists() or not fiches:
+        return
+    texte = FICHIER_APERCU.read_text(encoding="utf-8")
+    texte = texte.split(MARQUEUR)[0].rstrip() + "\n"
+    lignes = ["", MARQUEUR, ""]
+    for f in fiches:
+        etat = "prêt" if not f["raison"] else f["raison"]
+        lignes.append(f"- {f['titre']} : [fiche]({LIEN_FICHES}{f['id']}.html) · {etat}")
+    FICHIER_APERCU.write_text(texte + "\n".join(lignes) + "\n", encoding="utf-8")
 
 
 def main():
@@ -280,8 +300,9 @@ def main():
     DOSSIER_COURRIELS.mkdir(parents=True, exist_ok=True)
     fichiers = sorted(p for p in DOSSIER_SOURCES.glob("*.json") if not p.name.startswith("_"))
     if not fichiers:
-        print("Aucune aubaine à publier (fichiers data/aubaines/*.json).")
+        print("Aucune aubaine (fichiers data/fiches-kit/*.json).")
         return
+    fiches = []
     for p in fichiers:
         a = json.loads(p.read_text(encoding="utf-8"))
         a["id"] = p.stem
@@ -290,11 +311,17 @@ def main():
             continue
         raison = a_completer(a)
         if raison:
-            print(f"{p.name} : NON publié ({raison}).")
-            continue
-        (DOSSIER_PAGES / f"{p.stem}.html").write_text(page_html(a), encoding="utf-8")
-        (DOSSIER_COURRIELS / f"{p.stem}.html").write_text(courriel_html(a), encoding="utf-8")
-        print(f"OK : aubaines/{p.stem}.html et data/courriels/{p.stem}.html")
+            # Fiche avec avertissement rouge : jamais de page publique tant que ce n'est pas complet
+            (DOSSIER_COURRIELS / f"{p.stem}.html").write_text(courriel_html(a, raison), encoding="utf-8")
+            print(f"{p.name} : fiche avec avertissement ({raison}), pas de page.")
+        else:
+            (DOSSIER_PAGES / f"{p.stem}.html").write_text(page_html(a), encoding="utf-8")
+            (DOSSIER_COURRIELS / f"{p.stem}.html").write_text(courriel_html(a), encoding="utf-8")
+            print(f"OK : page-aubaines/{p.stem}.html et data/fiches-kit/{p.stem}.html")
+        if (date.today() - date.fromisoformat(a["repere_le"])).days <= 3:
+            fiches.append({"id": p.stem, "raison": raison,
+                           "titre": f'{a["origine"]["ville"]} → {a["destination"]["ville"]}, {fmt(a["prix"])}\u00a0$ (-{a.get("rabais_pct", 0)} %)'})
+    maj_apercu(fiches)
 
 
 if __name__ == "__main__":

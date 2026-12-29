@@ -1,14 +1,15 @@
-"""Préparation des brouillons d'aubaines.
+"""Préparation des aubaines du jour (les 3 meilleures).
 
-Pour chaque aubaine possible trouvée par detect.py (data/candidats.json),
+Pour chaque aubaine possible trouvée par reperer-aubaines.py (data/memoire-aubaines.json),
 cherche plusieurs séjours de cette route (prochains mois), garde ceux dont le
-prix est nettement sous la normale, et écrit un BROUILLON dans
-data/brouillons/<id>.json.
+prix est nettement sous la normale, et écrit un fichier "à vérifier"
+("verifie": false) dans data/fiches-kit/<id>.json. Ensuite, generer-fiches.py en
+fait une fiche prête à coller dans Kit (avec un avertissement tant que le prix
+n'est pas vérifié).
 
-Rien n'est publié : un brouillon doit être vérifié dans Google Flights, puis
-complété (texte, photo, "verifie": true) avant d'être déplacé dans
-data/aubaines/. Les prix viennent du cache de Travelpayouts : ils ne sont pas
-garantis.
+Rien n'est publié : l'aubaine doit être vérifiée dans Google Flights, puis
+complétée (texte, photo, "verifie": true). Un fichier déjà présent n'est jamais
+écrasé. Les prix viennent du cache de Travelpayouts : ils ne sont pas garantis.
 """
 import json
 import os
@@ -22,15 +23,15 @@ from pathlib import Path
 
 URL = "https://api.travelpayouts.com/aviasales/v3/prices_for_dates"
 RACINE = Path(__file__).resolve().parent.parent
-FICHIER_CANDIDATS = RACINE / "data" / "candidats.json"
-DOSSIER_BROUILLONS = RACINE / "data" / "brouillons"
+FICHIER_CANDIDATS = RACINE / "data" / "memoire-aubaines.json"
+DOSSIER_AUBAINES = RACINE / "data" / "fiches-kit"
 
 MOIS_A_CHERCHER = 9        # nombre de mois de départ à explorer
 DUREE_MIN, DUREE_MAX = 7, 30   # durée des séjours gardés (jours)
 SEUIL_SOUS_NORMALE = 0.15  # un séjour est gardé s'il est 15 % sous la normale
 MAX_SEJOURS = 24
 MAX_BROUILLONS = 3         # nombre de brouillons préparés par jour (les plus gros rabais)
-GARDER_JOURS = 14          # les brouillons plus vieux sont effacés
+GARDER_JOURS = 14          # les aubaines NON vérifiées plus vieilles sont effacées
 PAUSE = 0.5
 
 VILLES = {"YUL": "Montréal", "YQB": "Québec", "YOW": "Gatineau-Ottawa"}
@@ -147,17 +148,21 @@ def brouillon(cand, sejours, jour, villes, pays):
 
 
 def nettoyer_vieux_brouillons():
-    """Efface les brouillons dont la date (dans le nom) a plus de GARDER_JOURS jours."""
-    if not DOSSIER_BROUILLONS.exists():
+    """Efface les aubaines non vérifiées dont la date (dans le nom) a plus de GARDER_JOURS jours.
+    Une aubaine vérifiée n'est jamais effacée."""
+    if not DOSSIER_AUBAINES.exists():
         return
-    for p in DOSSIER_BROUILLONS.glob("*.json"):
+    for p in DOSSIER_AUBAINES.glob("*.json"):
+        if p.name.startswith("_"):
+            continue
         try:
             jour = date.fromisoformat(p.stem[-10:])
-        except ValueError:
+            verifie = json.loads(p.read_text(encoding="utf-8")).get("verifie") is True
+        except (ValueError, json.JSONDecodeError):
             continue
-        if (date.today() - jour).days > GARDER_JOURS:
+        if not verifie and (date.today() - jour).days > GARDER_JOURS:
             p.unlink()
-            print(f"Ancien brouillon effacé : {p.name}")
+            print(f"Ancienne aubaine non vérifiée effacée : {p.name}")
 
 
 def main():
@@ -175,17 +180,20 @@ def main():
         print("Aucune aubaine possible aujourd'hui : rien à préparer.")
         return
     villes, pays = charger_noms(token)
-    DOSSIER_BROUILLONS.mkdir(parents=True, exist_ok=True)
+    DOSSIER_AUBAINES.mkdir(parents=True, exist_ok=True)
     for cand in candidats:
+        nom = f"{cand['origine']}-{cand['destination']}-{data['jour']}".lower()
+        if (DOSSIER_AUBAINES / f"{nom}.json").exists():
+            print(f"{nom} : déjà présent, laissé tel quel.")
+            continue
         sejours = chercher_sejours(token, cand)
         if not sejours:
             print(f"{cand['origine']}-{cand['destination']} : aucun séjour retenu.")
             continue
         b = brouillon(cand, sejours, data["jour"], villes, pays)
-        nom = f"{cand['origine']}-{cand['destination']}-{data['jour']}".lower()
-        (DOSSIER_BROUILLONS / f"{nom}.json").write_text(
+        (DOSSIER_AUBAINES / f"{nom}.json").write_text(
             json.dumps(b, ensure_ascii=False, indent=2), encoding="utf-8")
-        print(f"Brouillon : data/brouillons/{nom}.json "
+        print(f"À vérifier : data/fiches-kit/{nom}.json "
               f"({len(sejours)} séjours, dès {b['prix']} $, -{b['rabais_pct']} %)")
 
 

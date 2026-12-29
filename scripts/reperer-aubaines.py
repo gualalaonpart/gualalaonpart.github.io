@@ -1,11 +1,11 @@
 """Détection des aubaines.
 
-Lit data/prices.json (historique des prix repérés chaque jour) et cherche les
+Lit data/memoire-prix.json (historique des prix repérés chaque jour) et cherche les
 routes dont le prix du jour est nettement sous la normale de cette route.
 
 Règle : il faut au moins MIN_JOURS jours d'historique pour une route, sinon
 le programme reste silencieux pour cette route.
-Résultat : data/candidats.json et data/apercu.md
+Résultat : data/memoire-aubaines.json et data/apercu-du-jour.md
 """
 import json
 import statistics
@@ -17,9 +17,10 @@ BAISSE_MIN = 0.20   # 20 % sous la médiane de la route
 PRIX_MIN = 50       # ignore les prix invraisemblables (en CAD)
 
 RACINE = Path(__file__).resolve().parent.parent
-FICHIER_PRIX = RACINE / "data" / "prices.json"
-SORTIE_JSON = RACINE / "data" / "candidats.json"
-SORTIE_MD = RACINE / "data" / "apercu.md"
+FICHIER_PRIX = RACINE / "data" / "memoire-prix.json"
+ANCIEN_PRIX = RACINE / "data" / "prices.json"
+SORTIE_JSON = RACINE / "data" / "memoire-aubaines.json"
+SORTIE_MD = RACINE / "data" / "apercu-du-jour.md"
 
 
 def jour(entree):
@@ -27,6 +28,8 @@ def jour(entree):
 
 
 def main():
+    if not FICHIER_PRIX.exists() and ANCIEN_PRIX.exists():
+        ANCIEN_PRIX.rename(FICHIER_PRIX)
     if not FICHIER_PRIX.exists():
         print("Aucun fichier de prix.")
         return
