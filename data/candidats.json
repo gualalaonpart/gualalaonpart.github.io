@@ -1,4 +1,39 @@
 {
   "jour": "2026-12-29",
-  "candidats": []
+  "candidats": [
+    {
+      "origine": "YUL",
+      "destination": "SHA",
+      "prix": 1508,
+      "mediane": 1986,
+      "baisse_pct": 24,
+      "plus_bas_jamais_vu": true,
+      "plus_bas_historique": 1508,
+      "fourchette_basse": 1639,
+      "fourchette_haute": 2301,
+      "historique_depuis": "2026-12-15",
+      "depart": "2026-12-31",
+      "retour": "2027-02-27",
+      "escales": 1,
+      "compagnie": "TK",
+      "jours_historique": 14
+    },
+    {
+      "origine": "YUL",
+      "destination": "AUA",
+      "prix": 343,
+      "mediane": 440,
+      "baisse_pct": 22,
+      "plus_bas_jamais_vu": true,
+      "plus_bas_historique": 357,
+      "fourchette_basse": 371,
+      "fourchette_haute": 457,
+      "historique_depuis": "2026-12-15",
+      "depart": "2027-01-10",
+      "retour": "2027-01-20",
+      "escales": 1,
+      "compagnie": "UA",
+      "jours_historique": 14
+    }
+  ]
 }

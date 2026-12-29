@@ -1,3 +1,17 @@
 # Aperçu des aubaines : 2026-12-29
 
-60 routes analysées. Aucune aubaine aujourd'hui.
+2 aubaine(s) possible(s) sur 60 routes analysées.
+**À vérifier à la main (Google Flights / ITA Matrix) avant d'envoyer.**
+
+| Route | Prix | Normale | Baisse | Dates | Escales | Cie |
+|---|---|---|---|---|---|---|
+| YUL → SHA | 1508 $ | 1986 $ | -24 % ⭐ | 2026-12-31 au 2027-02-27 | 1 | TK |
+| YUL → AUA | 343 $ | 440 $ | -22 % ⭐ | 2027-01-10 au 2027-01-20 | 1 | UA |
+
+⭐ = plus bas prix de tout l'historique de cette route.
+
+Juste sous le seuil :
+
+- YUL → TFS : 841 $ (normale 1048 $), -20 %
+- YUL → MCO : 516 $ (normale 623 $), -17 %
+- YOW → PUJ : 528 $ (normale 630 $), -16 %
