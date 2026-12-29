@@ -30,6 +30,19 @@ def e(texte):
     return html.escape(str(texte), quote=True)
 
 
+def detail_prix(a):
+    """Lignes honnêtes sous le rabais : fourchette habituelle (du 25e au 75e centile
+    des prix relevés) et « plus bas prix relevé » seulement si c'est vrai."""
+    lignes = []
+    bas, haut = a.get("fourchette_basse"), a.get("fourchette_haute")
+    if bas and haut:
+        lignes.append(f"Habituellement entre {e(bas)} $ et {e(haut)} $ sur cette route")
+    if a.get("plus_bas_jamais_vu") and a.get("suivi_depuis"):
+        d = date.fromisoformat(a["suivi_depuis"])
+        lignes.append(f"Le plus bas prix relevé sur cette route depuis le {d.day} {MOIS[d.month - 1]} {d.year}")
+    return lignes
+
+
 def d(iso):
     return date.fromisoformat(iso[:10])
 
@@ -153,6 +166,7 @@ def page_html(a):
     photo_src = "../" + e(a.get("photo") or "remplacement.jpg")
     rabais = (f'<div>{e(a["rabais_pct"])} % sous le prix habituel repéré ({e(a["prix_habituel"])} $)</div>'
               if a.get("rabais_pct") else "")
+    rabais += "".join(f"<div>{l}</div>" for l in detail_prix(a))
     return f"""<!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -217,6 +231,7 @@ def courriel_html(a):
     url = f"{SITE}/aubaines/{a['id']}.html"
     rabais = (f'{e(a["rabais_pct"])} % sous le prix habituel repéré ({e(a["prix_habituel"])} $)'
               if a.get("rabais_pct") else "—")
+    rabais += "".join(f'<br><span style="font-size:14px;">{l}</span>' for l in detail_prix(a))
     champs = "\n".join([
         champ_courriel("DÉPART", f'{e(o["ville"])} ({e(o["code"])})'),
         champ_courriel("DESTINATION", f'{e(dest["ville"])}, {e(dest["pays"])} ({e(dest["code"])})'),

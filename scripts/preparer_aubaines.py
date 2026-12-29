@@ -131,6 +131,11 @@ def brouillon(cand, sejours, jour, villes, pays):
         "prix": moins_cher["prix"],
         "prix_habituel": cand["mediane"],
         "rabais_pct": round((1 - moins_cher["prix"] / cand["mediane"]) * 100),
+        "fourchette_basse": cand.get("fourchette_basse"),
+        "fourchette_haute": cand.get("fourchette_haute"),
+        "plus_bas_jamais_vu": bool(cand.get("plus_bas_historique") is not None
+                                   and moins_cher["prix"] <= cand["plus_bas_historique"]),
+        "suivi_depuis": cand.get("historique_depuis"),
         "compagnie": COMPAGNIES.get(code_cie, code_cie or "[à remplir]"),
         "escales": moins_cher.get("escales", 0),
         "repere_le": jour,

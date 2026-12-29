@@ -60,6 +60,8 @@ def main():
         mediane = statistics.median(historique)
         actuel = jours[aujourdhui]
         baisse = 1 - actuel["price"] / mediane
+        # Fourchette habituelle : du 25e au 75e centile (on ignore les extrêmes)
+        fourchette = statistics.quantiles(historique, n=4)
         if baisse >= BAISSE_MIN:
             candidats.append({
                 "origine": origine,
@@ -68,6 +70,10 @@ def main():
                 "mediane": round(mediane),
                 "baisse_pct": round(baisse * 100),
                 "plus_bas_jamais_vu": actuel["price"] <= min(historique),
+                "plus_bas_historique": min(historique),
+                "fourchette_basse": round(fourchette[0]),
+                "fourchette_haute": round(fourchette[2]),
+                "historique_depuis": min(j for j in jours if j < aujourdhui),
                 "depart": (actuel.get("departure_at") or "")[:10],
                 "retour": (actuel.get("return_at") or "")[:10],
                 "escales": actuel.get("transfers"),
