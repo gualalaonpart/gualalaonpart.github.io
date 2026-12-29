@@ -1,0 +1,32 @@
+{
+  "origine": {
+    "code": "YUL",
+    "ville": "Montréal"
+  },
+  "destination": {
+    "code": "AUA",
+    "ville": "Oranjestad",
+    "pays": "Aruba"
+  },
+  "prix": 343,
+  "prix_habituel": 440,
+  "rabais_pct": 22,
+  "fourchette_basse": 371,
+  "fourchette_haute": 457,
+  "plus_bas_jamais_vu": true,
+  "suivi_depuis": "2026-12-15",
+  "compagnie": "United",
+  "escales": 1,
+  "repere_le": "2026-12-29",
+  "description": "[À écrire]",
+  "photo": "",
+  "verifie": false,
+  "sejours": [
+    {
+      "depart": "2027-01-10",
+      "retour": "2027-01-20",
+      "prix": 343,
+      "escales": 1
+    }
+  ]
+}
