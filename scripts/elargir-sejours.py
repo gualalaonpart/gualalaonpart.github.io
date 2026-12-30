@@ -1,7 +1,7 @@
-"""Élargit les séjours d'UNE aubaine choisie : 7, 14, 21, 28 et 35 jours (Google Flights via SerpApi).
+"""Élargit les séjours d'UNE aubaine choisie : 7, 10, 14, 18, 22, 26 et 30 jours (Google Flights via SerpApi).
 
 Usage : python scripts/elargir-sejours.py <id>      (ex. yul-las-2026-12-29)
-Coût : jusqu'à 6 recherches SerpApi (une par durée). À lancer seulement pour l'aubaine qu'on envoie.
+Coût : jusqu'à 8 recherches SerpApi (une par durée). À lancer seulement pour l'aubaine qu'on envoie.
 Ne garde que les séjours sous la normale (15 %), jamais plus d'escales que l'aubaine,
 et les 4 meilleurs mois de départ.
 """
