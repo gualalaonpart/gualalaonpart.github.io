@@ -41,6 +41,12 @@ def aubaines_google(cle):
         return json.loads(r.read().decode("utf-8")).get("deals") or []
 
 
+def pct_courant(c):
+    """Rabais sous le prix courant (75e centile de notre historique), pour l'aperçu."""
+    ref = c.get("fourchette_haute") or c["mediane"]
+    return f"-{max(0, round((1 - c['prix'] / ref) * 100))} %"
+
+
 def jour(entree):
     return str(entree.get("checked", ""))[:10]
 
@@ -199,17 +205,18 @@ def main():
             "**Étape 1 : clique sur « Vérifier » pour voir le vrai prix dans Google Flights (gratuit).**",
             "**Étape 2 : dis-moi les numéros que tu prends** (ex. « je prends la 3 et la 10 »). Chaque aubaine choisie coûte environ 8 jetons.",
             "",
-            "| # | Route | Prix | Normale | Baisse | Dates | Escales | Source | Vérifier |",
-            "|---|---|---|---|---|---|---|---|---|",
+            "| # | Route | Prix | Normale (médiane) | Baisse | Sous le prix courant | Dates | Escales | Source | Vérifier |",
+            "|---|---|---|---|---|---|---|---|---|---|",
         ]
         for c in candidats:
             note = " ⭐" if c["plus_bas_jamais_vu"] else ""
             verif = f"[Google Flights]({c['lien_google']})" if c["lien_google"] else ""
             lignes.append(
                 f"| {c['numero']} | {c['origine']} → {c['destination']} | {c['prix']} $ | "
-                f"{c['mediane']} $ | -{c['baisse_pct']} %{note} | "
+                f"{c['mediane']} $ | -{c['baisse_pct']} %{note} | {pct_courant(c)} | "
                 f"{c['depart']} au {c['retour']} | {c['escales']} | {c.get('source', 'Travelpayouts')} | {verif} |")
         lignes += ["", "⭐ = plus bas prix de tout l'historique de cette route.",
+                   "« Baisse » (sous la médiane) sert à trouver les aubaines. « Sous le prix courant » (75e centile de notre historique) est le rabais que la fiche affichera ; avec l'historique de Google, il sera calculé de nouveau.",
                    "Les prix de Travelpayouts viennent d'une mémoire un peu ancienne : celui de Google Flights fait foi."]
         if sous_seuil:
             lignes += ["", "À regarder aussi (juste sous le seuil de 20 %, tu peux aussi les choisir) :", "",
