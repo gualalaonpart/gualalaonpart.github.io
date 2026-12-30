@@ -13,5 +13,5 @@ def resume(nom, rep):
     print(nom, "| erreur:", rep.get("error"), "| dates:", len(pr), "| prix:", (min(x['price'] for x in pr), max(x['price'] for x in pr)) if pr else None)
     return pr
 base = dict(engine="google_flights_calendar", departure_id="YUL", date_range_start="2027-02-01", date_range_end="2027-05-31", round_trip_days=7, type=1, currency="CAD", gl="ca", hl="fr")
-resume("Paris avec CDG,ORY (au plus 1 escale)", get(arrival_id="CDG,ORY", stops=2, **base))
-resume("Las Vegas, sans escale seulement", get(arrival_id="LAS", stops=1, **base))
+resume("Paris : CDG seul (au plus 1 escale)", get(arrival_id="CDG", stops=2, **base))
+resume("Paris : code de ville PAR (au plus 1 escale)", get(arrival_id="PAR", stops=2, **base))
