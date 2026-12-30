@@ -15,7 +15,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 RACINE = Path(__file__).resolve().parent.parent
 DOSSIER = RACINE / "data" / "fiches-kit"
-DUREES = [7, 14, 21, 28, 35]
+DUREES = [7, 10, 14, 18, 22, 26, 30]
 
 spec = importlib.util.spec_from_file_location("prep", Path(__file__).with_name("preparer-aubaines.py"))
 prep = importlib.util.module_from_spec(spec)
