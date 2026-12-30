@@ -4,8 +4,7 @@ Usage : python scripts/choisir-aubaines.py "3,10"      (numéros de data/apercu-
 
 Pour chaque numéro :
   1) séjours du cache gratuit de Travelpayouts (aucun jeton)
-  2) séjours de Google Flights, 7 durées : 7, 10, 14, 18, 22, 26, 30 jours (+ la durée de l'aubaine
-     si elle n'y est pas) = 7 à 8 jetons SerpApi
+  2) séjours de Google Flights, 7 durées : 7, 10, 14, 18, 22, 26, 30 jours = 7 jetons SerpApi
   3) historique de prix de Google Flights pour cette route (1 jeton) : le « prix courant » est le
      75e centile de cet historique (sinon, le 75e centile de NOTRE historique, depuis le 15 déc. 2026)
 Écrit data/fiches-kit/<id>.json (« verifie »: false). Une aubaine déjà vérifiée n'est jamais touchée.
@@ -68,11 +67,6 @@ def preparer(cand, jour, token, cle, villes, pays):
     limite = cand["mediane"] * (1 - prep.SEUIL_SOUS_NORMALE)
     trouves = {(s["depart"], s["retour"]): s for s in prep.chercher_sejours(token, cand, avec_google=False)}
     durees = list(DUREES)
-    if cand.get("depart") and cand.get("retour"):
-        d = (date.fromisoformat(cand["retour"]) - date.fromisoformat(cand["depart"])).days
-        d = max(prep.DUREE_MIN, min(prep.DUREE_MAX, d))
-        if d not in durees:
-            durees.append(d)
     for duree in durees:
         try:
             lignes = prep.fetch_calendrier_google(cle, origine, dest, duree, cand.get("escales"))
