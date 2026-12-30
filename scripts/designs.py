@@ -91,7 +91,6 @@ def fiche_A1(c):
              _rang(prix, "18px 18px 0") + _rang(cases, "18px 18px 0") + _rang(_desc(c), "18px 18px 0") +
              _rang(_bouton(c, "Voir les séjours et les prix", DORE, BRUN), "18px 18px 0") + _rang(_pied(c), "16px 18px 18px"))
     return _table(
-        f'<tr><td bgcolor="{CHARBON}" style="padding:12px 18px;font-family:{ARIAL};font-size:12px;letter-spacing:2px;font-weight:bold;color:{BEIGE};">AUBAINE DU JOUR · GUALALA ON PART</td></tr>'
         f'<tr><td>{_photo(c)}</td></tr>' + corps,
         f"max-width:600px;margin:0 auto;background:#ffffff;border:1px solid {SABLE};border-radius:14px;overflow:hidden;color:{BRUN};")
 
@@ -339,7 +338,7 @@ def page_B1(c):
             f'<div class="serif" style="font-size:50px;line-height:1.05;margin-top:4px">{c["d_ville"]}</div></div></div>'
             + _bandeau_expire(c) +
             f'<div style="margin:-30px 18px 0;position:relative;background:#fff;border:1px solid #d8c9a6;border-radius:16px;padding:18px;display:flex;align-items:center;justify-content:space-between;gap:10px">'
-            f'<div><div class="gris" style="font-size:12px;letter-spacing:1px">ALLER-RETOUR</div><div class="serif" style="font-size:46px;line-height:1.05">{c["prix"]}</div></div>'
+            f'<div><div class="gris" style="font-size:12px;letter-spacing:1px">ALLER-RETOUR</div><div style="font-family:Georgia,serif;font-weight:bold;font-size:46px;line-height:1.05">{c["prix"]}</div></div>'
             f'<div style="text-align:right"><span class="pastille">{c["rabais"]} % de rabais</span><div class="gris" style="font-size:13px;margin-top:6px">{c["escales"]}</div></div></div>'
             f'<div class="corps" style="padding-top:26px"><div>{c["desc"]}</div>'
             f'<div class="serif" style="font-size:26px;margin:26px 0 4px">Choisis ton mois</div><div class="gris" style="font-size:14px">{c["nb_sejours"]}</div>'
