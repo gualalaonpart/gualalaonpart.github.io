@@ -1,10 +1,11 @@
-name: 3 - Preparer les aubaines
+name: 3 - Preparer les aubaines choisies
 
 on:
-  workflow_run:
-    workflows: ["2 - Reperer les aubaines"]
-    types: [completed]
   workflow_dispatch:
+    inputs:
+      numeros:
+        description: "Numeros choisis dans l'apercu du jour (ex. 3,10)"
+        required: true
 
 permissions:
   contents: write
@@ -12,7 +13,6 @@ permissions:
 jobs:
   preparer:
     runs-on: ubuntu-latest
-    if: ${{ github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success' }}
     steps:
       - name: Recuperer le code
         uses: actions/checkout@v4
@@ -24,8 +24,8 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Preparer les aubaines du jour
-        run: python scripts/preparer-aubaines.py
+      - name: Preparer les aubaines choisies (sejours de 7 a 30 jours, prix courant)
+        run: python scripts/choisir-aubaines.py "${{ inputs.numeros }}"
         env:
           TRAVELPAYOUTS_TOKEN: ${{ secrets.TRAVELPAYOUTS_TOKEN }}
           SERPAPI_KEY: ${{ secrets.SERPAPI_KEY }}
@@ -41,7 +41,7 @@ jobs:
           if git diff --staged --quiet; then
             echo "Rien de nouveau a enregistrer."
           else
-            git commit -m "Aubaines du jour et fiches"
+            git commit -m "Aubaines choisies et fiches"
             git pull --rebase
             git push
           fi

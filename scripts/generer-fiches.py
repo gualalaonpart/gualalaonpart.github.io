@@ -95,24 +95,14 @@ def texte_escales(n):
     return "Sans escale" if n == 0 else ("1 escale" if n == 1 else f"{n} escales")
 
 
-# --- Lien Google Flights prérempli (aller-retour, 1 adulte, en CAD) ---
-def _champ(tag, contenu):
-    return bytes([tag, len(contenu)]) + contenu
+from liens import lien_google_flights  # noqa: E402
 
 
-def _etape(jour, depart, arrivee):
-    ap = lambda c: _champ(0x12, c.encode())
-    corps = (_champ(0x12, jour.encode()) + _champ(0x6A, ap(depart))
-             + _champ(0x72, ap(arrivee)))
-    return _champ(0x1A, corps)
-
-
-def lien_google_flights(origine, destination, depart, retour):
-    donnees = (_etape(depart, origine, destination)
-               + _etape(retour, destination, origine)
-               + bytes([0x40, 1, 0x48, 1, 0x98, 1, 1]))
-    tfs = quote(base64.b64encode(donnees).decode(), safe="")
-    return f"https://www.google.com/travel/flights?tfs={tfs}&hl=fr&curr=CAD"
+def texte_rabais(a):
+    """« 43 % sous le prix courant (1 000 $) ». Le prix courant est le 75e centile de l'historique
+    (Google Flights si disponible, sinon le nôtre). Pour les anciens fichiers : le prix habituel."""
+    ref = a.get("prix_courant") or a.get("prix_habituel")
+    return f'{a["rabais_pct"]} % sous le prix courant ({px(ref)})'
 
 
 def regrouper_par_mois(sejours):
@@ -208,8 +198,7 @@ def page_html(a):
             f'<details{ouvert}><summary><span><b>{MOIS[mois - 1].capitalize()} {annee}</b>{SEP}'
             f'{n} {"séjour" if n == 1 else "séjours"}</span></summary>{"".join(lignes)}</details>')
     photo_src = "../" + e(a.get("photo") or "remplacement.jpg")
-    rabais = (f'<div>{e(a["rabais_pct"])} % sous le prix habituel repéré ({px(a["prix_habituel"])})</div>'
-              if a.get("rabais_pct") else "")
+    rabais = (f'<div>{e(texte_rabais(a))}</div>' if a.get("rabais_pct") else "")
     return f"""<!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -274,8 +263,7 @@ def champ_courriel(libelle, valeur, gros=False, dernier=False):
 def courriel_html(a, avertissement=""):
     o, dest = a["origine"], a["destination"]
     url = f"{SITE}/aubaines/{a['id']}.html"
-    rabais = (f'{e(a["rabais_pct"])} % sous le prix habituel repéré ({px(a["prix_habituel"])})'
-              if a.get("rabais_pct") else "—")
+    rabais = e(texte_rabais(a)) if a.get("rabais_pct") else "—"
     cie, esc_txt = compagnie_connue(a), escales_aubaine(a)
     lignes = [
         ("DÉPART", f'{e(o["ville"])} ({e(o["code"])})', False),

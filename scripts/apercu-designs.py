@@ -54,6 +54,7 @@ def contexte(a, photo_courriel, photo_page):
         "o_code": gf.e(o["code"]), "o_ville": gf.e(o["ville"]),
         "d_code": gf.e(dest["code"]), "d_ville": gf.e(dest["ville"]), "d_pays": gf.e(dest["pays"]),
         "prix": gf.px(a["prix"]), "rabais": gf.e(a.get("rabais_pct", 0)),
+        "rabais_txt": gf.e(gf.texte_rabais(a)),
         "repere": gf.e(gf.date_longue(a["repere_le"])), "repere_iso": gf.e(a["repere_le"]),
         "repere_num": gf.e(a["repere_le"]),
         "dates": gf.e(resume_mois(a["sejours"])),

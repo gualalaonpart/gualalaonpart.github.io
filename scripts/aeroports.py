@@ -48,3 +48,14 @@ AEROPORTS = {
 }
 # Sens inverse : aéroport -> code de ville
 VILLE_DE = {a: v for v, liste in AEROPORTS.items() for a in liste.split(",") if a != v}
+
+
+# Destinations lointaines (Asie, Océanie, Afrique, Moyen-Orient, océan Indien, Hawaï) :
+# 2 escales y sont normales, donc le classement ne retire pas de points pour 2 escales.
+LOINTAINES = {
+    "BKK", "TYO", "DXB", "DEL", "SEL", "SIN", "HKG", "MNL", "SGN", "SYD", "CMN", "RAK", "CAI",
+    "DPS", "HKT", "CNX", "KBV", "USM", "KUL", "HAN", "DAD", "BJS", "SHA", "TPE", "OSA", "CMB",
+    "MLE", "KTM", "BOM", "GOI", "JKT", "CEB", "AKL", "MEL", "PPT", "NAN", "JNB", "CPT", "NBO",
+    "ZNZ", "DKR", "ABJ", "DLA", "TUN", "ALG", "ADD", "MRU", "RUN", "TNR", "HRG", "SSH", "AMM",
+    "DOH", "AUH", "HNL", "BNE", "PER", "AGA",
+}

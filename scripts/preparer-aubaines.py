@@ -104,7 +104,7 @@ def mois_suivants(n, depuis=None):
             a, m = a + 1, 1
 
 
-def chercher_sejours(token, cand, vers_fetch=fetch_mois):
+def chercher_sejours(token, cand, vers_fetch=fetch_mois, avec_google=True):
     origine, dest = cand["origine"], cand["destination"]
     limite = cand["mediane"] * (1 - SEUIL_SOUS_NORMALE)
     trouves = {}
@@ -140,7 +140,7 @@ def chercher_sejours(token, cand, vers_fetch=fetch_mois):
                                  "compagnie": cand.get("compagnie", "")})
     # Séjours de Google Flights (SerpApi) : beaucoup plus de dates que la mémoire gratuite
     cle = os.environ.get("SERPAPI_KEY", "").strip()
-    if cle and cand.get("depart") and cand.get("retour"):
+    if cle and avec_google and cand.get("depart") and cand.get("retour"):
         duree = (date.fromisoformat(cand["retour"]) - date.fromisoformat(cand["depart"])).days
         duree = max(DUREE_MIN, min(DUREE_MAX, duree))
         try:

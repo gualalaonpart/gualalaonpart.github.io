@@ -15,11 +15,13 @@ import urllib.request
 from collections import defaultdict
 from pathlib import Path
 
-from aeroports import VILLE_DE
+from aeroports import LOINTAINES, VILLE_DE
+from liens import lien_google_flights
 
 MIN_JOURS = 14      # jours d'historique requis par route
 BAISSE_MIN = 0.20   # 20 % sous la médiane de la route
 PRIX_MIN = 50       # ignore les prix invraisemblables (en CAD)
+NB_TOP = 10         # nombre d'aubaines montrées chaque matin (le choix se fait ensuite, à la main)
 
 RACINE = Path(__file__).resolve().parent.parent
 FICHIER_PRIX = RACINE / "data" / "memoire-prix.json"
@@ -153,10 +155,21 @@ def main():
                 })
     # Classement : le rabais compte d'abord. Un vol avec 2 escales ou plus perd 5 points par escale
     # au-delà de la première : il passe devant seulement si son rabais est nettement meilleur.
+    # Pour les destinations lointaines (Asie, Océanie, Afrique...), 2 escales sont normales :
+    # la pénalité commence à la 3e escale.
     def score(c):
         e = c.get("escales")
-        return c["baisse_pct"] - 5 * max(0, (e if isinstance(e, int) else 0) - 1)
+        e = e if isinstance(e, int) else 0
+        gratuites = 2 if c["destination"] in LOINTAINES else 1
+        return c["baisse_pct"] - 5 * max(0, e - gratuites)
     candidats.sort(key=score, reverse=True)
+    total_candidats = len(candidats)
+    candidats = candidats[:NB_TOP]
+    for i, c in enumerate(candidats, 1):
+        c["numero"] = i
+        c["id"] = f"{c['origine']}-{c['destination']}-{aujourdhui}".lower()
+        c["lien_google"] = (lien_google_flights(c["origine"], c["destination"], c["depart"], c["retour"])
+                            if c.get("depart") and c.get("retour") else "")
 
     SORTIE_JSON.write_text(
         json.dumps({"jour": aujourdhui, "candidats": candidats},
@@ -179,23 +192,26 @@ def main():
             lignes.append(f"| {route} | {prix} $ | {med} $ | -{round(b * 100)} % |")
     else:
         lignes += [
-            f"{len(candidats)} aubaine(s) possible(s) sur {routes_pretes} routes analysées.",
-            "**À vérifier à la main (Google Flights / ITA Matrix) avant d'envoyer.** Les 5 premières ont une fiche.",
+            f"{total_candidats} aubaine(s) possible(s) sur {routes_pretes} routes analysées. Voici les {len(candidats)} meilleures.",
+            "**Étape 1 : clique sur « Vérifier » pour voir le vrai prix dans Google Flights (gratuit).**",
+            "**Étape 2 : dis-moi les numéros que tu prends** (ex. « je prends la 3 et la 10 »). Chaque aubaine choisie coûte environ 8 jetons.",
             "",
-            "| Route | Prix | Normale | Baisse | Dates | Escales | Source |",
-            "|---|---|---|---|---|---|---|",
+            "| # | Route | Prix | Normale | Baisse | Dates | Escales | Source | Vérifier |",
+            "|---|---|---|---|---|---|---|---|---|",
         ]
         for c in candidats:
             note = " ⭐" if c["plus_bas_jamais_vu"] else ""
+            verif = f"[Google Flights]({c['lien_google']})" if c["lien_google"] else ""
             lignes.append(
-                f"| {c['origine']} → {c['destination']} | {c['prix']} $ | "
+                f"| {c['numero']} | {c['origine']} → {c['destination']} | {c['prix']} $ | "
                 f"{c['mediane']} $ | -{c['baisse_pct']} %{note} | "
-                f"{c['depart']} au {c['retour']} | {c['escales']} | {c.get('source', 'Travelpayouts')} |")
-        lignes += ["", "⭐ = plus bas prix de tout l'historique de cette route."]
+                f"{c['depart']} au {c['retour']} | {c['escales']} | {c.get('source', 'Travelpayouts')} | {verif} |")
+        lignes += ["", "⭐ = plus bas prix de tout l'historique de cette route.",
+                   "Les prix de Travelpayouts viennent d'une mémoire un peu ancienne : celui de Google Flights fait foi."]
         deja_vues = {f"{c['origine']} → {c['destination']}" for c in candidats}
         autres = [t for t in sorted(toutes, reverse=True) if t[0] < BAISSE_MIN and t[1] not in deja_vues][:5]
         if autres:
-            lignes += ["", "À regarder aussi (juste sous le seuil, sans fiche) :", ""]
+            lignes += ["", "À regarder aussi (juste sous le seuil) :", ""]
             lignes += [f"- {r} : {p} $ (normale {m} $), -{round(b * 100)} %" for b, r, p, m in autres]
     SORTIE_MD.write_text("\n".join(lignes) + "\n", encoding="utf-8")
     print("\n".join(lignes))

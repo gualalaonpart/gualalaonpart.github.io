@@ -82,7 +82,7 @@ def fiche_A1(c):
     prix = (_etiq("PRIX ALLER-RETOUR", taille=13) +
             f'<div style="margin-top:4px;"><span style="font-family:{GEORGIA};font-weight:bold;font-size:52px;line-height:1;color:{BRUN};">{c["prix"]}</span>'
             f'&nbsp;&nbsp;<span style="display:inline-block;font-family:{ARIAL};background:{DORE};color:{BRUN};font-weight:bold;font-size:14px;padding:6px 12px;border-radius:20px;">{c["rabais"]} % de rabais</span></div>'
-            f'<div style="font-family:{ARIAL};font-size:14px;color:{GRIS};margin-top:6px;">{c["rabais"]} % sous le prix habituel repéré.</div>')
+            f'<div style="font-family:{ARIAL};font-size:14px;color:{GRIS};margin-top:6px;">{c["rabais_txt"]}.</div>')
     cases = _deux_colonnes(_etiq("ESCALES") + _val(_escales_val(c)), _etiq("DATES") + _val(c["dates"]))
     corps = (_rang(codes, "20px 18px 6px") +
              f'<tr><td style="padding:14px 0 0;"><div style="border-top:2px dashed #cdbf9e;font-size:1px;line-height:1px;">&nbsp;</div></td></tr>' +
@@ -108,7 +108,7 @@ def fiche_A2(c):
     talon = _table(
         f'<tr><td valign="middle"><div style="font-family:{ARIAL};font-size:12px;letter-spacing:2px;font-weight:bold;color:{BEIGE};">PRIX ALLER-RETOUR</div>'
         f'<div style="font-family:{GEORGIA};font-weight:bold;font-size:50px;line-height:1.05;color:{DORE};">{c["prix"]}</div></td>'
-        f'<td align="right" valign="middle" style="font-family:{ARIAL};font-size:13px;line-height:1.5;color:{BEIGE};">{c["rabais"]} % sous le prix<br>habituel repéré</td></tr>')
+        f'<td align="right" valign="middle" style="font-family:{ARIAL};font-size:13px;line-height:1.5;color:{BEIGE};">{c["rabais_txt"]}</td></tr>')
     ligne = lambda l, v, bord=True: (f'<div style="padding:12px 0;{"border-bottom:1px solid " + SABLE + ";" if bord else ""}">{_etiq(l)}{_val(v)}</div>')
     details = ligne("DATES", c["dates"]) + ligne("ESCALES", _escales_val(c))
     return _table(
@@ -148,7 +148,7 @@ def fiche_A3(c):
     fond = ("<tr><td style=\"padding:16px;\">" + entete +
             f'<div style="height:14px;font-size:1px;">&nbsp;</div>{_photo(c)}'
             f'<div style="height:14px;font-size:1px;">&nbsp;</div>{codes}{trait}{prix}'
-            f'<div style="font-family:{ARIAL};font-size:13px;color:{GRIS};margin-top:4px;">{c["rabais"]} % sous le prix habituel repéré.</div>{trait}'
+            f'<div style="font-family:{ARIAL};font-size:13px;color:{GRIS};margin-top:4px;">{c["rabais_txt"]}.</div>{trait}'
             f'{petit("DATES")}{_val(c["dates"])}<div style="height:12px;font-size:1px;">&nbsp;</div>{petit("ESCALES")}{_val(_escales_val(c))}'
             f'<div style="height:14px;font-size:1px;">&nbsp;</div>{_desc(c)}<div style="height:16px;font-size:1px;">&nbsp;</div>{_code_barres()}'
             f'<div style="height:16px;font-size:1px;">&nbsp;</div>'
@@ -173,7 +173,7 @@ def fiche_B1(c):
         f'<td align="right" valign="middle" width="92"><table role="presentation" cellpadding="0" cellspacing="0"><tr><td align="center" valign="middle" width="88" height="88" bgcolor="{DORE}" '
         f'style="width:88px;height:88px;border-radius:44px;font-family:{GEORGIA};font-weight:bold;font-size:26px;line-height:1.1;color:{BRUN};">&minus;{c["rabais"]}&nbsp;%'
         f'<div style="font-family:{ARIAL};font-size:11px;">de rabais</div></td></tr></table></td></tr>')
-    infos = _table(_rangee_info("RABAIS", f'{c["rabais"]} % sous le prix habituel repéré') + _rangee_info("DATES", c["dates"]) + _rangee_info("ESCALES", _escales_val(c), True))
+    infos = _table(_rangee_info("RABAIS", f'{c["rabais_txt"]}') + _rangee_info("DATES", c["dates"]) + _rangee_info("ESCALES", _escales_val(c), True))
     return _table(
         f'<tr><td>{_photo(c)}</td></tr>{bande}<tr><td bgcolor="{BEIGE}" style="padding:20px 18px;">{prix}</td></tr>' +
         _rang(infos, "6px 18px 0") + _rang(_desc(c), "16px 18px 0") +
@@ -188,7 +188,7 @@ def fiche_B2(c):
     prix = (f'<tr><td bgcolor="{CHARBON}" align="center" style="padding:22px 18px;"><div style="font-family:{ARIAL};font-size:12px;letter-spacing:3px;font-weight:bold;color:{BEIGE};">ALLER-RETOUR</div>'
             f'<div style="font-family:{GEORGIA};font-weight:bold;font-size:80px;line-height:1.05;color:{DORE};">{c["prix"]}</div>'
             f'<div style="margin-top:6px;"><span style="display:inline-block;font-family:{GEORGIA};font-weight:bold;font-size:20px;background:{DORE};color:{BRUN};padding:4px 14px;border-radius:20px;">&minus;{c["rabais"]}&nbsp;%</span></div>'
-            f'<div style="font-family:{ARIAL};font-size:14px;color:{BEIGE};margin-top:8px;">{c["rabais"]} % sous le prix habituel repéré</div></td></tr>')
+            f'<div style="font-family:{ARIAL};font-size:14px;color:{BEIGE};margin-top:8px;">{c["rabais_txt"]}</div></td></tr>')
     ligne = lambda l, v: (f'<tr><td style="padding:14px 0;border-bottom:1px solid {SABLE};"><table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr>'
                           f'<td width="80" valign="top">{_etiq(l)}</td><td valign="top" style="font-family:{ARIAL};font-size:15px;color:{BRUN};">{v}</td></tr></table></td></tr>')
     infos = _table(ligne("DATES", c["dates"]) + ligne("ESCALES", _escales_val(c)))
@@ -211,7 +211,7 @@ def fiche_B3(c):
     col = lambda l, v: f'<td valign="top" style="border-top:2px solid {BRUN};padding-top:8px;">{_etiq(l)}{_val(v)}</td>'
     deux = _table(f'<tr>{col("DATES", c["dates"])}<td width="12" style="font-size:1px;">&nbsp;</td>{col("ESCALES", _escales_val(c))}</tr>')
     contenu = (polaroid + f'<div style="height:20px;font-size:1px;">&nbsp;</div>{tag}'
-               f'<div style="font-family:{ARIAL};font-size:14px;color:{GRIS};margin-top:8px;">{c["rabais"]} % sous le prix habituel repéré.</div>'
+               f'<div style="font-family:{ARIAL};font-size:14px;color:{GRIS};margin-top:8px;">{c["rabais_txt"]}.</div>'
                f'<div style="height:16px;font-size:1px;">&nbsp;</div>{deux}<div style="height:18px;font-size:1px;">&nbsp;</div>{_desc(c)}'
                f'<div style="height:18px;font-size:1px;">&nbsp;</div>' + _bouton(c, "Voir les séjours et les prix", CHARBON, "#ffffff", "4px") +
                f'<div style="height:16px;font-size:1px;">&nbsp;</div>{_pied(c)}')
