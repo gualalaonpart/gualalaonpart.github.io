@@ -13,6 +13,7 @@ import statistics
 import urllib.parse
 import urllib.request
 from collections import defaultdict
+from datetime import date
 from pathlib import Path
 
 from aeroports import LOINTAINES, VILLE_DE
@@ -67,6 +68,21 @@ def trajet(c):
 def px(n):
     """1500 -> « 1 500 $ » (espace insécable, comme au Québec)."""
     return f"{int(round(float(n))):,}".replace(",", "\u00a0") + "\u00a0$"
+
+
+MOIS_COURT = ["janv.", "févr.", "mars", "avr.", "mai", "juin", "juil.", "août", "sept.", "oct.", "nov.", "déc."]
+
+
+def dates_fr(depart, retour):
+    """« 2027-03-26 », « 2027-04-04 » -> « 26 mars au 4 avr. 2027 » (l'année une seule fois si elle est la même)."""
+    try:
+        a, b = date.fromisoformat(depart), date.fromisoformat(retour)
+    except (TypeError, ValueError):
+        return "à confirmer"
+    court = lambda x: f"{'1er' if x.day == 1 else x.day}\u00a0{MOIS_COURT[x.month - 1]}"
+    if a.year == b.year:
+        return f"{court(a)} au {court(b)} {b.year}"
+    return f"{court(a)} {a.year} au {court(b)} {b.year}"
 
 
 def pct_courant(c):
@@ -243,7 +259,7 @@ def main():
             lignes.append(
                 f"| {c['numero']} | {trajet(c)} | {px(c['prix'])} | "
                 f"{px(c['mediane'])} | -{c['baisse_pct']} %{note} | {pct_courant(c)} | "
-                f"{c['depart']} au {c['retour']} | {c['escales']} | {c.get('source', 'Travelpayouts')} | {verif} |")
+                f"{dates_fr(c['depart'], c['retour'])} | {c['escales']} | {c.get('source', 'Travelpayouts')} | {verif} |")
         lignes += ["", "⭐ = plus bas prix de tout l'historique de cette route.",
                    "« Baisse » (sous la médiane) sert à trouver les aubaines. « Sous le prix courant » (75e centile de notre historique) est le rabais que la fiche affichera ; avec l'historique de Google, il sera calculé de nouveau.",
                    "Les prix de Travelpayouts viennent d'une mémoire un peu ancienne : celui de Google Flights fait foi."]
@@ -254,7 +270,7 @@ def main():
             for c in sous_seuil:
                 verif = f"[Google Flights]({c['lien_google']})" if c["lien_google"] else ""
                 lignes.append(f"| {c['numero']} | {trajet(c)} | {px(c['prix'])} | "
-                              f"{px(c['mediane'])} | -{c['baisse_pct']} % | {c['depart']} au {c['retour']} | "
+                              f"{px(c['mediane'])} | -{c['baisse_pct']} % | {dates_fr(c['depart'], c['retour'])} | "
                               f"{c['escales']} | {verif} |")
     SORTIE_MD.write_text("\n".join(lignes) + "\n", encoding="utf-8")
     print("\n".join(lignes))
