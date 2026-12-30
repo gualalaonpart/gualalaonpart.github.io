@@ -27,10 +27,11 @@ FICHIER_CANDIDATS = RACINE / "data" / "memoire-aubaines.json"
 DOSSIER_AUBAINES = RACINE / "data" / "fiches-kit"
 
 MOIS_A_CHERCHER = 9        # nombre de mois de départ à explorer
-DUREE_MIN, DUREE_MAX = 3, 30   # durée des séjours gardés (jours)
+DUREE_MIN, DUREE_MAX = 7, 30   # durée des séjours gardés (jours)
 SEUIL_SOUS_NORMALE = 0.15  # un séjour est gardé s'il est 15 % sous la normale
 MAX_SEJOURS = 30
-MAX_BROUILLONS = 3         # nombre de brouillons préparés par jour (les plus gros rabais)
+MAX_PAR_MOIS = 10          # pour varier les mois de départ (avril ET mai, par exemple)
+MAX_BROUILLONS = 5         # nombre de brouillons préparés par jour (les plus gros rabais)
 GARDER_JOURS = 14          # les aubaines NON vérifiées plus vieilles sont effacées
 PAUSE = 0.5
 
@@ -156,7 +157,17 @@ def chercher_sejours(token, cand, vers_fetch=fetch_mois):
                                   "escales": None, "compagnie": "", "source": "google"}
     sejours = sorted(trouves.values(), key=lambda s: (s["depart"], s["retour"]))
     if len(sejours) > MAX_SEJOURS:
-        garder = sorted(sejours, key=lambda s: s["prix"])[:MAX_SEJOURS]
+        par_prix = sorted(sejours, key=lambda s: s["prix"])
+        garder, compte = [], {}
+        for s in par_prix:   # d'abord les moins chers de chaque mois de départ
+            m = s["depart"][:7]
+            if compte.get(m, 0) < MAX_PAR_MOIS and len(garder) < MAX_SEJOURS:
+                garder.append(s); compte[m] = compte.get(m, 0) + 1
+        for s in par_prix:   # puis on complète avec les moins chers qui restent
+            if len(garder) >= MAX_SEJOURS:
+                break
+            if s not in garder:
+                garder.append(s)
         sejours = sorted(garder, key=lambda s: (s["depart"], s["retour"]))
     return sejours
 
@@ -177,7 +188,7 @@ def brouillon(cand, sejours, jour, villes, pays):
         "plus_bas_jamais_vu": bool(cand.get("plus_bas_historique") is not None
                                    and moins_cher["prix"] <= cand["plus_bas_historique"]),
         "suivi_depuis": cand.get("historique_depuis"),
-        "compagnie": COMPAGNIES.get(code_cie, code_cie or "À confirmer dans Google Flights"),
+        "compagnie": COMPAGNIES.get(code_cie, code_cie or ""),
         "escales": moins_cher.get("escales", 0),
         "prix_google_detection": cand.get("prix_google_detection"),
         "repere_le": jour,

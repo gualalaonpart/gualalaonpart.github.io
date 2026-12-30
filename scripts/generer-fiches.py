@@ -68,6 +68,11 @@ def date_longue(iso):
     return f"{x.day} {mois} {x.year}" if x.day > 1 else f"1er {mois} {x.year}"
 
 
+def compagnie_connue(a):
+    c = str(a.get("compagnie", "") or "")
+    return "" if ("confirmer" in c or "[" in c) else c
+
+
 def texte_escales(n):
     if n is None:
         return "Escales à confirmer"
@@ -168,7 +173,7 @@ def page_html(a):
             lignes.append(
                 '<div class="ligne"><div class="dates"><b>'
                 f'{e(date_courte(s["depart"]))} au {e(date_courte(s["retour"]))}</b>'
-                f'<div class="gris" style="font-size:13px">{duree} jours · {e(texte_escales(s.get("escales")))}</div></div>'
+                f'<div class="gris" style="font-size:13px">{duree} jours{(" · " + e(texte_escales(s.get("escales")))) if s.get("escales") is not None else ""}</div></div>'
                 f'<div class="vu">Repéré le {e(date_courte(a["repere_le"]))}</div>'
                 f'<div class="p">{px(s["prix"])}</div>'
                 f'<a class="bouton" href="{e(lien)}" target="_blank" rel="noopener">Voir le vol</a></div>')
@@ -204,7 +209,7 @@ def page_html(a):
 <h1>{e(titre)}</h1>
 <div class="prix">{e(prix)} <small>aller-retour</small></div>
 {rabais}
-<div class="gris">{e(texte_escales(nb_escales))} · {e(a.get('compagnie', ''))} · Prix repéré le {e(date_longue(a['repere_le']))}</div>
+<div class="gris">{e(" · ".join(x for x in [texte_escales(nb_escales) if nb_escales is not None else "", compagnie_connue(a), "Prix repéré le " + date_longue(a['repere_le'])] if x))}</div>
 </div>
 </div>
 <section>
@@ -247,14 +252,19 @@ def courriel_html(a, avertissement=""):
     rabais = (f'{e(a["rabais_pct"])} % sous le prix habituel repéré ({px(a["prix_habituel"])})'
               if a.get("rabais_pct") else "—")
     rabais += "".join(f'<div style="margin-top:8px;font-size:13px;line-height:19px;color:#2b2622;">{l}</div>' for l in detail_prix(a))
-    champs = "\n".join([
-        champ_courriel("DÉPART", f'{e(o["ville"])} ({e(o["code"])})'),
-        champ_courriel("DESTINATION", f'{e(dest["ville"])}, {e(dest["pays"])} ({e(dest["code"])})'),
-        champ_courriel("PRIX ALLER-RETOUR", f'{px(a["prix"])}', gros=True),
-        champ_courriel("RABAIS", rabais),
-        champ_courriel("DATES", e(resume_dates(a["sejours"]))),
-        champ_courriel("COMPAGNIE AÉRIENNE", f'{e(a.get("compagnie", ""))} ({e(texte_escales(a.get("escales", 0)).lower())})', dernier=True),
-    ])
+    cie, esc = compagnie_connue(a), a.get("escales")
+    lignes = [
+        ("DÉPART", f'{e(o["ville"])} ({e(o["code"])})', False),
+        ("DESTINATION", f'{e(dest["ville"])}, {e(dest["pays"])} ({e(dest["code"])})', False),
+        ("PRIX ALLER-RETOUR", f'{px(a["prix"])}', True),
+        ("RABAIS", rabais, False),
+        ("DATES", e(resume_dates(a["sejours"])), False),
+    ]
+    if cie or esc is not None:   # compagnie et escales : affichées seulement si on les connaît
+        valeur = cie + (f" ({texte_escales(esc).lower()})" if esc is not None else "")
+        lignes.append(("COMPAGNIE AÉRIENNE", e(valeur.strip()), False))
+    champs = "\n".join(champ_courriel(l, v, gros=g, dernier=(i == len(lignes) - 1))
+                       for i, (l, v, g) in enumerate(lignes))
     bandeau = (f'<tr><td style="background:#c0392b;color:#ffffff;font-weight:bold;font-size:14px;padding:10px 14px;border-radius:8px;">'
                f'⚠ NE PAS ENVOYER : {e(avertissement)}</td></tr>\n<tr><td style="height:12px;"></td></tr>\n') if avertissement else ""
     return f"""<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:600px;margin:0 auto;font-family:Arial,Helvetica,sans-serif;color:#2b2622;-webkit-text-size-adjust:100%;text-size-adjust:100%;">
@@ -279,9 +289,7 @@ def a_completer(a):
         return "prix à vérifier dans Google Flights"
     if not a.get("photo"):
         return "photo à ajouter"
-    if "confirmer" in str(a.get("compagnie", "")):
-        return "compagnie à confirmer"
-    champs = [a.get("description", ""), a.get("compagnie", ""),
+    champs = [a.get("description", ""),
               a["destination"].get("ville", ""), a["destination"].get("pays", "")]
     if any((not c) or "[" in str(c) for c in champs):
         return "texte à écrire"
