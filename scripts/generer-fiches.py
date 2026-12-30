@@ -73,6 +73,17 @@ def compagnie_connue(a):
     return "" if ("confirmer" in c or "[" in c) else c
 
 
+def escales_aubaine(a):
+    """Escales de l'aubaine : « 2 escales ou moins » quand les séjours viennent de Google
+    (le calendrier de Google filtre « au plus N escales »)."""
+    n = a.get("escales")
+    if n is None:
+        return ""
+    if a.get("escales_max") and n > 0:
+        return f"{n} escale{'s' if n > 1 else ''} ou moins"
+    return texte_escales(n)
+
+
 def texte_escales(n):
     if n is None:
         return "Escales à confirmer"
@@ -209,7 +220,7 @@ def page_html(a):
 <h1>{e(titre)}</h1>
 <div class="prix">{e(prix)} <small>aller-retour</small></div>
 {rabais}
-<div class="gris">{e(" · ".join(x for x in [texte_escales(nb_escales) if nb_escales is not None else "", compagnie_connue(a), "Prix repéré le " + date_longue(a['repere_le'])] if x))}</div>
+<div class="gris">{e(" · ".join(x for x in [escales_aubaine(a), compagnie_connue(a), "Prix repéré le " + date_longue(a['repere_le'])] if x))}</div>
 </div>
 </div>
 <section>
@@ -252,7 +263,7 @@ def courriel_html(a, avertissement=""):
     rabais = (f'{e(a["rabais_pct"])} % sous le prix habituel repéré ({px(a["prix_habituel"])})'
               if a.get("rabais_pct") else "—")
     rabais += "".join(f'<div style="margin-top:8px;font-size:13px;line-height:19px;color:#2b2622;">{l}</div>' for l in detail_prix(a))
-    cie, esc = compagnie_connue(a), a.get("escales")
+    cie, esc_txt = compagnie_connue(a), escales_aubaine(a)
     lignes = [
         ("DÉPART", f'{e(o["ville"])} ({e(o["code"])})', False),
         ("DESTINATION", f'{e(dest["ville"])}, {e(dest["pays"])} ({e(dest["code"])})', False),
@@ -260,9 +271,10 @@ def courriel_html(a, avertissement=""):
         ("RABAIS", rabais, False),
         ("DATES", e(resume_dates(a["sejours"])), False),
     ]
-    if cie or esc is not None:   # compagnie et escales : affichées seulement si on les connaît
-        valeur = cie + (f" ({texte_escales(esc).lower()})" if esc is not None else "")
-        lignes.append(("COMPAGNIE AÉRIENNE", e(valeur.strip()), False))
+    if cie:
+        lignes.append(("COMPAGNIE AÉRIENNE", e(cie + (f" ({esc_txt.lower()})" if esc_txt else "")), False))
+    elif esc_txt:
+        lignes.append(("ESCALES", e(esc_txt), False))
     champs = "\n".join(champ_courriel(l, v, gros=g, dernier=(i == len(lignes) - 1))
                        for i, (l, v, g) in enumerate(lignes))
     bandeau = (f'<tr><td style="background:#c0392b;color:#ffffff;font-weight:bold;font-size:14px;padding:10px 14px;border-radius:8px;">'

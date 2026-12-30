@@ -29,8 +29,8 @@ DOSSIER_AUBAINES = RACINE / "data" / "fiches-kit"
 MOIS_A_CHERCHER = 9        # nombre de mois de départ à explorer
 DUREE_MIN, DUREE_MAX = 7, 30   # durée des séjours gardés (jours)
 SEUIL_SOUS_NORMALE = 0.15  # un séjour est gardé s'il est 15 % sous la normale
-MAX_SEJOURS = 30
-MAX_PAR_MOIS = 10          # pour varier les mois de départ (avril ET mai, par exemple)
+MAX_SEJOURS = 200
+MAX_PAR_MOIS = 200         # pour varier les mois de départ (avril ET mai, par exemple)
 MAX_BROUILLONS = 5         # nombre de brouillons préparés par jour (les plus gros rabais)
 GARDER_JOURS = 14          # les aubaines NON vérifiées plus vieilles sont effacées
 PAUSE = 0.5
@@ -73,7 +73,14 @@ def fetch_mois(token, origine, destination, mois):
         return json.loads(reponse.read().decode("utf-8")).get("data", [])
 
 
-def fetch_calendrier_google(cle, origine, dest, duree):
+def filtre_escales(escales):
+    """Google : 1 = sans escale seulement, 2 = 1 escale ou moins, 3 = 2 escales ou moins.
+    Ainsi, jamais plus d'escales que l'aubaine repérée."""
+    code = {0: 1, 1: 2, 2: 3}.get(escales)
+    return {"stops": code} if code else {}
+
+
+def fetch_calendrier_google(cle, origine, dest, duree, escales=None):
     """Prix par date de départ (séjour de `duree` jours) selon Google Flights, via SerpApi.
     Une demande = une recherche du forfait gratuit (250 par mois)."""
     params = urllib.parse.urlencode({
@@ -81,7 +88,7 @@ def fetch_calendrier_google(cle, origine, dest, duree):
         "date_range_start": date.today().isoformat(),
         "date_range_end": (date.today() + timedelta(days=199)).isoformat(),
         "round_trip_days": duree, "type": 1, "currency": "CAD", "gl": "ca", "hl": "fr",
-        "api_key": cle})
+        "api_key": cle, **filtre_escales(escales)})
     with urllib.request.urlopen(f"https://serpapi.com/search.json?{params}", timeout=90) as r:
         return json.loads(r.read().decode("utf-8")).get("prices") or []
 
@@ -136,7 +143,7 @@ def chercher_sejours(token, cand, vers_fetch=fetch_mois):
         duree = (date.fromisoformat(cand["retour"]) - date.fromisoformat(cand["depart"])).days
         duree = max(DUREE_MIN, min(DUREE_MAX, duree))
         try:
-            lignes = fetch_calendrier_google(cle, origine, dest, duree)
+            lignes = fetch_calendrier_google(cle, origine, dest, duree, cand.get("escales"))
         except Exception as err:
             print(f"  Google Flights (SerpApi) indisponible : {type(err).__name__}")
             lignes = []
@@ -189,7 +196,8 @@ def brouillon(cand, sejours, jour, villes, pays):
                                    and moins_cher["prix"] <= cand["plus_bas_historique"]),
         "suivi_depuis": cand.get("historique_depuis"),
         "compagnie": COMPAGNIES.get(code_cie, code_cie or ""),
-        "escales": moins_cher.get("escales", 0),
+        "escales": (cand.get("escales") if moins_cher.get("source") == "google" else moins_cher.get("escales", 0)),
+        "escales_max": moins_cher.get("source") == "google",
         "prix_google_detection": cand.get("prix_google_detection"),
         "repere_le": jour,
         "description": "[À écrire]",
