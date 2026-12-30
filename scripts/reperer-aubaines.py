@@ -70,6 +70,7 @@ def main():
             par_route[cle][j] = d
 
     candidats = []
+    sous_seuil = []  # juste sous le seuil : montrées aussi (« À regarder aussi »), et choisissables
     toutes = []  # (baisse, route, prix, médiane) pour l'aperçu des plus proches
     routes_pretes = 0
     for (origine, dest), jours in par_route.items():
@@ -85,26 +86,25 @@ def main():
         toutes.append((baisse, f"{origine} → {dest}", actuel["price"], round(mediane)))
         # Fourchette habituelle : du 25e au 75e centile (on ignore les extrêmes)
         fourchette = statistics.quantiles(historique, n=4)
-        if baisse >= BAISSE_MIN:
-            candidats.append({
-                "origine": origine,
-                "destination": dest,
-                "prix": actuel["price"],
-                "mediane": round(mediane),
-                "baisse_pct": round(baisse * 100),
-                "plus_bas_jamais_vu": actuel["price"] <= min(historique),
-                "plus_bas_historique": min(historique),
-                "fourchette_basse": round(fourchette[0]),
-                "fourchette_haute": round(fourchette[2]),
-                "historique_depuis": min(j for j in jours if j < aujourdhui),
-                "depart": (actuel.get("departure_at") or "")[:10],
-                "retour": (actuel.get("return_at") or "")[:10],
-                "escales": actuel.get("transfers"),
-                "compagnie": actuel.get("airline"),
-                "jours_historique": len(historique),
-            })
-    for c in candidats:
-        c["source"] = "Travelpayouts"
+        c = {
+            "origine": origine,
+            "destination": dest,
+            "prix": actuel["price"],
+            "mediane": round(mediane),
+            "baisse_pct": round(baisse * 100),
+            "plus_bas_jamais_vu": actuel["price"] <= min(historique),
+            "plus_bas_historique": min(historique),
+            "fourchette_basse": round(fourchette[0]),
+            "fourchette_haute": round(fourchette[2]),
+            "historique_depuis": min(j for j in jours if j < aujourdhui),
+            "depart": (actuel.get("departure_at") or "")[:10],
+            "retour": (actuel.get("return_at") or "")[:10],
+            "escales": actuel.get("transfers"),
+            "compagnie": actuel.get("airline"),
+            "jours_historique": len(historique),
+            "source": "Travelpayouts",
+        }
+        (candidats if baisse >= BAISSE_MIN else sous_seuil).append(c)
 
     # Deuxième source : les aubaines de Google Flights, comparées à la normale de NOTRE historique
     cle = os.environ.get("SERPAPI_KEY", "").strip()
@@ -140,19 +140,19 @@ def main():
             mediane = statistics.median(historique)
             baisse = 1 - prix / mediane
             toutes.append((baisse, f"{origine} → {dest}", prix, round(mediane)))
-            if baisse >= BAISSE_MIN:
-                fourchette = statistics.quantiles(historique, n=4)
-                candidats.append({
-                    "origine": origine, "destination": dest, "prix": prix,
-                    "mediane": round(mediane), "baisse_pct": round(baisse * 100),
-                    "plus_bas_jamais_vu": prix <= min(historique),
-                    "plus_bas_historique": min(historique),
-                    "fourchette_basse": round(fourchette[0]), "fourchette_haute": round(fourchette[2]),
-                    "historique_depuis": min(j for j in jours if j < aujourdhui),
-                    "depart": (dl.get("outbound_date") or "")[:10], "retour": (dl.get("return_date") or "")[:10],
-                    "escales": dl.get("stops"), "compagnie": dl.get("airline_code") or dl.get("airline"),
-                    "jours_historique": len(historique), "source": "Google Flights",
-                })
+            fourchette = statistics.quantiles(historique, n=4)
+            c = {
+                "origine": origine, "destination": dest, "prix": prix,
+                "mediane": round(mediane), "baisse_pct": round(baisse * 100),
+                "plus_bas_jamais_vu": prix <= min(historique),
+                "plus_bas_historique": min(historique),
+                "fourchette_basse": round(fourchette[0]), "fourchette_haute": round(fourchette[2]),
+                "historique_depuis": min(j for j in jours if j < aujourdhui),
+                "depart": (dl.get("outbound_date") or "")[:10], "retour": (dl.get("return_date") or "")[:10],
+                "escales": dl.get("stops"), "compagnie": dl.get("airline_code") or dl.get("airline"),
+                "jours_historique": len(historique), "source": "Google Flights",
+            }
+            (candidats if baisse >= BAISSE_MIN else sous_seuil).append(c)
     # Classement : le rabais compte d'abord. Un vol avec 2 escales ou plus perd 5 points par escale
     # au-delà de la première : il passe devant seulement si son rabais est nettement meilleur.
     # Pour les destinations lointaines (Asie, Océanie, Afrique...), 2 escales sont normales :
@@ -165,14 +165,17 @@ def main():
     candidats.sort(key=score, reverse=True)
     total_candidats = len(candidats)
     candidats = candidats[:NB_TOP]
-    for i, c in enumerate(candidats, 1):
+    deja_vues = {(c["origine"], c["destination"]) for c in candidats}
+    sous_seuil = [c for c in sorted(sous_seuil, key=lambda c: c["baisse_pct"], reverse=True)
+                  if (c["origine"], c["destination"]) not in deja_vues][:5]
+    for i, c in enumerate(candidats + sous_seuil, 1):
         c["numero"] = i
         c["id"] = f"{c['origine']}-{c['destination']}-{aujourdhui}".lower()
         c["lien_google"] = (lien_google_flights(c["origine"], c["destination"], c["depart"], c["retour"])
                             if c.get("depart") and c.get("retour") else "")
 
     SORTIE_JSON.write_text(
-        json.dumps({"jour": aujourdhui, "candidats": candidats},
+        json.dumps({"jour": aujourdhui, "candidats": candidats, "autres": sous_seuil},
                    ensure_ascii=False, indent=2), encoding="utf-8")
 
     lignes = [f"# Aperçu des aubaines : {aujourdhui}", ""]
@@ -208,11 +211,15 @@ def main():
                 f"{c['depart']} au {c['retour']} | {c['escales']} | {c.get('source', 'Travelpayouts')} | {verif} |")
         lignes += ["", "⭐ = plus bas prix de tout l'historique de cette route.",
                    "Les prix de Travelpayouts viennent d'une mémoire un peu ancienne : celui de Google Flights fait foi."]
-        deja_vues = {f"{c['origine']} → {c['destination']}" for c in candidats}
-        autres = [t for t in sorted(toutes, reverse=True) if t[0] < BAISSE_MIN and t[1] not in deja_vues][:5]
-        if autres:
-            lignes += ["", "À regarder aussi (juste sous le seuil) :", ""]
-            lignes += [f"- {r} : {p} $ (normale {m} $), -{round(b * 100)} %" for b, r, p, m in autres]
+        if sous_seuil:
+            lignes += ["", "À regarder aussi (juste sous le seuil de 20 %, tu peux aussi les choisir) :", "",
+                       "| # | Route | Prix | Normale | Baisse | Dates | Escales | Vérifier |",
+                       "|---|---|---|---|---|---|---|---|"]
+            for c in sous_seuil:
+                verif = f"[Google Flights]({c['lien_google']})" if c["lien_google"] else ""
+                lignes.append(f"| {c['numero']} | {c['origine']} → {c['destination']} | {c['prix']} $ | "
+                              f"{c['mediane']} $ | -{c['baisse_pct']} % | {c['depart']} au {c['retour']} | "
+                              f"{c['escales']} | {verif} |")
     SORTIE_MD.write_text("\n".join(lignes) + "\n", encoding="utf-8")
     print("\n".join(lignes))
 

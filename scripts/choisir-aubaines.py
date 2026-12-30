@@ -125,7 +125,7 @@ def main():
     villes, pays = prep.charger_noms(token)
     DOSSIER.mkdir(parents=True, exist_ok=True)
     for n in numeros:
-        cand = next((c for c in data["candidats"] if c.get("numero") == n), None)
+        cand = next((c for c in data["candidats"] + data.get("autres", []) if c.get("numero") == n), None)
         if not cand:
             print(f"Numéro {n} : introuvable dans l'aperçu du jour.")
             continue
