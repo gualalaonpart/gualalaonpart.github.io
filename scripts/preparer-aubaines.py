@@ -156,7 +156,7 @@ def nettoyer_vieux_brouillons():
         if p.name.startswith("_"):
             continue
         try:
-            jour = date.fromisoformat(p.stem[-10:])
+            jour = date.fromisoformat(p.stem.replace("-verifie", "")[-10:])
             verifie = json.loads(p.read_text(encoding="utf-8")).get("verifie") is True
         except (ValueError, json.JSONDecodeError):
             continue
@@ -183,7 +183,7 @@ def main():
     DOSSIER_AUBAINES.mkdir(parents=True, exist_ok=True)
     for cand in candidats:
         nom = f"{cand['origine']}-{cand['destination']}-{data['jour']}".lower()
-        if (DOSSIER_AUBAINES / f"{nom}.json").exists():
+        if (DOSSIER_AUBAINES / f"{nom}.json").exists() or (DOSSIER_AUBAINES / f"{nom}-verifie.json").exists():
             print(f"{nom} : déjà présent, laissé tel quel.")
             continue
         sejours = chercher_sejours(token, cand)

@@ -36,8 +36,8 @@ def fmt(n):
 
 
 def px(n):
-    """Prix approximatif : « ≈ 1 508 $ » (espaces insécables)."""
-    return f"\u2248\u00a0{fmt(n)}\u00a0$"
+    """Prix : « 1 508 $ » (espaces insécables)."""
+    return f"{fmt(n)}\u00a0$"
 
 
 def detail_prix(a):
@@ -130,7 +130,7 @@ a{color:#2b2622}
 .infos{flex:1 1 320px;display:flex;flex-direction:column;justify-content:center;gap:8px}
 h1{margin:0;font-family:"Archivo Black",Arial Black,sans-serif;font-weight:400;font-size:28px;line-height:1.15}
 h2{margin:0 0 8px;font-family:"Archivo Black",Arial Black,sans-serif;font-weight:400;font-size:20px}
-.prix{font-size:34px;font-weight:700}.prix small{font-size:15px;font-weight:400}
+.prix{font-family:Georgia,'Times New Roman',serif;font-size:34px;font-weight:700}.prix small{font-family:"Instrument Sans",Arial,sans-serif;font-size:15px;font-weight:400}
 .gris{color:#5c5246}
 section{margin-bottom:24px}
 details{border:1px solid #d9ccb0;border-radius:10px;background:#fffaf0;overflow:hidden;margin-bottom:10px}
@@ -140,7 +140,7 @@ summary::after{content:"+";font-weight:700}
 details[open] summary::after{content:"−"}
 .ligne{display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px;padding:12px 16px;border-top:1px solid #eadfc6}
 .ligne .dates{flex:2 1 200px}.ligne .vu{flex:1 1 90px;font-size:13px;color:#5c5246}
-.ligne .p{font-weight:700;font-size:18px}
+.ligne .p{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:18px}
 .bouton{display:inline-block;background:#d9a521;color:#2b2622;font-weight:700;font-size:14px;text-decoration:none;border-radius:8px;padding:12px 16px}
 .bouton:hover{background:#c5951a}
 .avis{font-size:12.5px;color:#5c5246}
@@ -231,10 +231,10 @@ if((Date.now()-t.getTime())/86400000>{JOURS_AVANT_EXPIRATION}){{b.style.display=
 
 def champ_courriel(libelle, valeur, gros=False, dernier=False):
     taille = "22px;font-weight:bold" if gros else "15px"
-    police = ""
+    police = "font-family:Georgia,'Times New Roman',serif;" if gros else ""
     pad = "" if dernier else ' style="padding-bottom:14px;"'
     return (f'<tr><td{pad}><div style="font-family:Georgia,\'Times New Roman\',serif;font-size:13px;font-weight:bold;letter-spacing:1px;color:#7a5a00;">{libelle}</div>'
-            f'<div style="{police}font-size:{taille};">{valeur}</div></td></tr>')
+            f'<div style="{police}font-size:{taille};color:#2b2622;">{valeur}</div></td></tr>')
 
 
 def courriel_html(a, avertissement=""):
@@ -242,7 +242,7 @@ def courriel_html(a, avertissement=""):
     url = f"{SITE}/aubaines/{a['id']}.html"
     rabais = (f'{e(a["rabais_pct"])} % sous le prix habituel repéré ({px(a["prix_habituel"])})'
               if a.get("rabais_pct") else "—")
-    rabais += "".join(f'<div style="margin-top:8px;font-size:13px;line-height:19px;">{l}</div>' for l in detail_prix(a))
+    rabais += "".join(f'<div style="margin-top:8px;font-size:13px;line-height:19px;color:#2b2622;">{l}</div>' for l in detail_prix(a))
     champs = "\n".join([
         champ_courriel("DÉPART", f'{e(o["ville"])} ({e(o["code"])})'),
         champ_courriel("DESTINATION", f'{e(dest["ville"])}, {e(dest["pays"])} ({e(dest["code"])})'),
@@ -285,6 +285,7 @@ def a_completer(a):
 LIEN_FICHES = "https://github.com/gualalaonpart/gualalaonpart.github.io/blob/main/data/fiches-kit/"
 FICHIER_APERCU = RACINE / "data" / "apercu-du-jour.md"
 MARQUEUR = "## Tes fiches pour Kit"
+SUFFIXE = "-verifie"
 
 
 def maj_apercu(fiches):
@@ -310,7 +311,11 @@ def main():
     fiches = []
     for p in fichiers:
         a = json.loads(p.read_text(encoding="utf-8"))
-        a["id"] = p.stem
+        base = p.stem[:-len(SUFFIXE)] if p.stem.endswith(SUFFIXE) else p.stem
+        a["id"] = base
+        if p.stem != base:  # version vérifiée : on retire les anciens fichiers non vérifiés du même nom
+            for vieux in (DOSSIER_SOURCES / f"{base}.json", DOSSIER_COURRIELS / f"{base}.html"):
+                vieux.unlink(missing_ok=True)
         if not a.get("sejours"):
             print(f"{p.name} : aucun séjour, ignoré.")
             continue
@@ -320,9 +325,9 @@ def main():
             (DOSSIER_COURRIELS / f"{p.stem}.html").write_text(courriel_html(a, raison), encoding="utf-8")
             print(f"{p.name} : fiche avec avertissement ({raison}), pas de page.")
         else:
-            (DOSSIER_PAGES / f"{p.stem}.html").write_text(page_html(a), encoding="utf-8")
+            (DOSSIER_PAGES / f"{base}.html").write_text(page_html(a), encoding="utf-8")
             (DOSSIER_COURRIELS / f"{p.stem}.html").write_text(courriel_html(a), encoding="utf-8")
-            print(f"OK : aubaines/{p.stem}.html et data/fiches-kit/{p.stem}.html")
+            print(f"OK : aubaines/{base}.html et data/fiches-kit/{p.stem}.html")
         if (date.today() - date.fromisoformat(a["repere_le"])).days <= 3:
             fiches.append({"id": p.stem, "raison": raison,
                            "titre": f'{a["origine"]["ville"]} → {a["destination"]["ville"]}, {px(a["prix"])} (-{a.get("rabais_pct", 0)} %)'})
