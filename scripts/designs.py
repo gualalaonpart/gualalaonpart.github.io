@@ -79,9 +79,11 @@ def fiche_A1(c):
         f'<td align="center" style="font-family:{ARIAL};font-size:26px;color:{DORE};">&rarr;</td>'
         f'<td align="right" valign="top"><div style="font-family:{GEORGIA};font-weight:bold;font-size:44px;line-height:1;color:{BRUN};">{c["d_code"]}</div>'
         f'<div style="font-family:{ARIAL};font-size:13px;color:{GRIS};margin-top:4px;">{c["d_ville"]}, {c["d_pays"]}</div></td></tr>')
-    prix = (_etiq("PRIX ALLER-RETOUR", taille=13) +
-            f'<div style="margin-top:4px;"><span style="font-family:{GEORGIA};font-weight:bold;font-size:52px;line-height:1;color:{BRUN};">{c["prix"]}</span>'
-            f'&nbsp;&nbsp;<span style="display:inline-block;font-family:{ARIAL};background:{DORE};color:{BRUN};font-weight:bold;font-size:14px;padding:6px 12px;border-radius:20px;">{c["rabais"]} % de rabais</span></div>'
+    prix = (_etiq("PRIX ALLER-RETOUR", taille=13) + _table(
+        f'<tr><td valign="middle"><div style="font-family:{GEORGIA};font-weight:bold;font-size:52px;line-height:1;color:{BRUN};">{c["prix"]}</div></td>'
+        f'<td align="right" valign="middle" width="92"><table role="presentation" cellpadding="0" cellspacing="0"><tr><td align="center" valign="middle" width="88" height="88" bgcolor="{DORE}" '
+        f'style="width:88px;height:88px;border-radius:44px;font-family:{ARIAL};font-weight:bold;font-size:26px;line-height:1.1;color:{BRUN};">&minus;{c["rabais"]}&nbsp;%'
+        f'<div style="font-family:{ARIAL};font-weight:normal;font-size:11px;">de rabais</div></td></tr></table></td></tr>') +
             f'<div style="font-family:{ARIAL};font-size:14px;color:{GRIS};margin-top:6px;">{c["rabais_txt"]}.</div>')
     cases = _deux_colonnes(_etiq("ESCALES") + _val(_escales_val(c)), _etiq("DATES") + _val(c["dates"]))
     corps = (_rang(codes, "20px 18px 6px") +
