@@ -15,6 +15,8 @@ import urllib.request
 from collections import defaultdict
 from pathlib import Path
 
+from aeroports import VILLE_DE
+
 MIN_JOURS = 14      # jours d'historique requis par route
 BAISSE_MIN = 0.20   # 20 % sous la médiane de la route
 PRIX_MIN = 50       # ignore les prix invraisemblables (en CAD)
@@ -113,6 +115,7 @@ def main():
         deja = {(c["origine"], c["destination"]) for c in candidats}
         for dl in deals:
             origine, dest, prix = dl.get("departure_airport_code"), dl.get("arrival_airport_code"), dl.get("price")
+            dest = dest if (origine, dest) in par_route else VILLE_DE.get(dest, dest)
             jours = par_route.get((origine, dest))
             if not (jours and prix and prix >= PRIX_MIN) or (origine, dest) in deja:
                 continue

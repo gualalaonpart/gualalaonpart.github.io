@@ -19,6 +19,7 @@ import urllib.error
 import urllib.parse
 import urllib.request
 from datetime import date, datetime, timedelta
+from aeroports import AEROPORTS
 from pathlib import Path
 
 URL = "https://api.travelpayouts.com/aviasales/v3/prices_for_dates"
@@ -84,7 +85,7 @@ def fetch_calendrier_google(cle, origine, dest, duree, escales=None):
     """Prix par date de départ (séjour de `duree` jours) selon Google Flights, via SerpApi.
     Une demande = une recherche du forfait gratuit (250 par mois)."""
     params = urllib.parse.urlencode({
-        "engine": "google_flights_calendar", "departure_id": origine, "arrival_id": dest,
+        "engine": "google_flights_calendar", "departure_id": origine, "arrival_id": AEROPORTS.get(dest, dest),
         "date_range_start": date.today().isoformat(),
         "date_range_end": (date.today() + timedelta(days=199)).isoformat(),
         "round_trip_days": duree, "type": 1, "currency": "CAD", "gl": "ca", "hl": "fr",

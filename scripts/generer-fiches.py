@@ -195,7 +195,6 @@ def page_html(a):
     photo_src = "../" + e(a.get("photo") or "remplacement.jpg")
     rabais = (f'<div>{e(a["rabais_pct"])} % sous le prix habituel repéré ({px(a["prix_habituel"])})</div>'
               if a.get("rabais_pct") else "")
-    rabais += "".join(f'<div style="margin-top:8px;font-size:14px;">{l}</div>' for l in detail_prix(a))
     return f"""<!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -262,7 +261,6 @@ def courriel_html(a, avertissement=""):
     url = f"{SITE}/aubaines/{a['id']}.html"
     rabais = (f'{e(a["rabais_pct"])} % sous le prix habituel repéré ({px(a["prix_habituel"])})'
               if a.get("rabais_pct") else "—")
-    rabais += "".join(f'<div style="margin-top:8px;font-size:13px;line-height:19px;color:#2b2622;">{l}</div>' for l in detail_prix(a))
     cie, esc_txt = compagnie_connue(a), escales_aubaine(a)
     lignes = [
         ("DÉPART", f'{e(o["ville"])} ({e(o["code"])})', False),
