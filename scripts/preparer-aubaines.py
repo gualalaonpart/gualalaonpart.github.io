@@ -28,7 +28,7 @@ FICHIER_CANDIDATS = RACINE / "data" / "memoire-aubaines.json"
 DOSSIER_AUBAINES = RACINE / "data" / "fiches-kit"
 
 MOIS_A_CHERCHER = 9        # nombre de mois de départ à explorer
-DUREE_MIN, DUREE_MAX = 7, 30   # durée des séjours gardés (jours)
+DUREE_MIN, DUREE_MAX = 7, 35   # durée des séjours gardés (jours)
 SEUIL_SOUS_NORMALE = 0.15  # un séjour est gardé s'il est 15 % sous la normale
 MAX_SEJOURS = 200
 MAX_MOIS = 4               # on montre les 4 meilleurs mois de départ, pas tous         # pour varier les mois de départ (avril ET mai, par exemple)

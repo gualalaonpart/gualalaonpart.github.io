@@ -26,6 +26,7 @@ FICHIER_PRIX = RACINE / "data" / "memoire-prix.json"
 ANCIEN_PRIX = RACINE / "data" / "prices.json"
 SORTIE_JSON = RACINE / "data" / "memoire-aubaines.json"
 SORTIE_MD = RACINE / "data" / "apercu-du-jour.md"
+MEMOIRE_GOOGLE = RACINE / "data" / "memoire-google.json"   # prix des aubaines de Google, notés chaque jour (pas encore utilisés)
 
 
 def aubaines_google(cle):
@@ -112,6 +113,18 @@ def main():
             print(f"Google Flights (SerpApi) indisponible : {type(err).__name__}")
             deals = []
         print(f"Google Flights : {len(deals)} aubaines reçues")
+        if deals:   # on garde une trace de chaque jour, pour l'analyser plus tard
+            try:
+                ancien = json.loads(MEMOIRE_GOOGLE.read_text(encoding="utf-8")) if MEMOIRE_GOOGLE.exists() else []
+            except json.JSONDecodeError:
+                ancien = []
+            ancien = [x for x in ancien if x.get("checked") != aujourdhui]
+            ancien += [{"checked": aujourdhui, "origin": d.get("departure_airport_code"),
+                        "destination": d.get("arrival_airport_code"), "price": d.get("price"),
+                        "departure_at": d.get("outbound_date"), "return_at": d.get("return_date"),
+                        "transfers": d.get("stops"), "airline": d.get("airline_code") or d.get("airline")}
+                       for d in deals]
+            MEMOIRE_GOOGLE.write_text(json.dumps(ancien, ensure_ascii=False), encoding="utf-8")
         deja = {(c["origine"], c["destination"]) for c in candidats}
         for dl in deals:
             origine, dest, prix = dl.get("departure_airport_code"), dl.get("arrival_airport_code"), dl.get("price")
