@@ -8,7 +8,10 @@ le programme reste silencieux pour cette route.
 Résultat : data/memoire-aubaines.json et data/apercu-du-jour.md
 """
 import json
+import os
 import statistics
+import urllib.parse
+import urllib.request
 from collections import defaultdict
 from pathlib import Path
 
@@ -21,6 +24,16 @@ FICHIER_PRIX = RACINE / "data" / "memoire-prix.json"
 ANCIEN_PRIX = RACINE / "data" / "prices.json"
 SORTIE_JSON = RACINE / "data" / "memoire-aubaines.json"
 SORTIE_MD = RACINE / "data" / "apercu-du-jour.md"
+
+
+def aubaines_google(cle):
+    """Aubaines affichées par Google Flights (via SerpApi) pour nos 3 aéroports de départ.
+    Une seule demande par jour (1 recherche du forfait gratuit de 250 par mois)."""
+    params = urllib.parse.urlencode({
+        "engine": "google_flights_deals", "departure_id": "YUL,YQB,YOW", "currency": "CAD",
+        "gl": "ca", "hl": "fr", "type": 1, "trip_length": "7,21", "api_key": cle})
+    with urllib.request.urlopen(f"https://serpapi.com/search.json?{params}", timeout=90) as r:
+        return json.loads(r.read().decode("utf-8")).get("deals") or []
 
 
 def jour(entree):
@@ -85,6 +98,43 @@ def main():
                 "compagnie": actuel.get("airline"),
                 "jours_historique": len(historique),
             })
+    for c in candidats:
+        c["source"] = "Travelpayouts"
+
+    # Deuxième source : les aubaines de Google Flights, comparées à la normale de NOTRE historique
+    cle = os.environ.get("SERPAPI_KEY", "").strip()
+    if cle:
+        try:
+            deals = aubaines_google(cle)
+        except Exception as err:
+            print(f"Google Flights (SerpApi) indisponible : {type(err).__name__}")
+            deals = []
+        print(f"Google Flights : {len(deals)} aubaines reçues")
+        deja = {(c["origine"], c["destination"]) for c in candidats}
+        for dl in deals:
+            origine, dest, prix = dl.get("departure_airport_code"), dl.get("arrival_airport_code"), dl.get("price")
+            jours = par_route.get((origine, dest))
+            if not (jours and prix and prix >= PRIX_MIN) or (origine, dest) in deja:
+                continue
+            historique = [e["price"] for j, e in jours.items() if j < aujourdhui]
+            if len(historique) < MIN_JOURS:
+                continue
+            mediane = statistics.median(historique)
+            baisse = 1 - prix / mediane
+            toutes.append((baisse, f"{origine} → {dest}", prix, round(mediane)))
+            if baisse >= BAISSE_MIN:
+                fourchette = statistics.quantiles(historique, n=4)
+                candidats.append({
+                    "origine": origine, "destination": dest, "prix": prix,
+                    "mediane": round(mediane), "baisse_pct": round(baisse * 100),
+                    "plus_bas_jamais_vu": prix <= min(historique),
+                    "plus_bas_historique": min(historique),
+                    "fourchette_basse": round(fourchette[0]), "fourchette_haute": round(fourchette[2]),
+                    "historique_depuis": min(j for j in jours if j < aujourdhui),
+                    "depart": (dl.get("outbound_date") or "")[:10], "retour": (dl.get("return_date") or "")[:10],
+                    "escales": dl.get("stops"), "compagnie": dl.get("airline_code") or dl.get("airline"),
+                    "jours_historique": len(historique), "source": "Google Flights",
+                })
     candidats.sort(key=lambda c: c["baisse_pct"], reverse=True)
 
     SORTIE_JSON.write_text(
@@ -109,9 +159,9 @@ def main():
     else:
         lignes += [
             f"{len(candidats)} aubaine(s) possible(s) sur {routes_pretes} routes analysées.",
-            "**À vérifier à la main (Google Flights / ITA Matrix) avant d'envoyer.**",
+            "**À vérifier à la main (Google Flights / ITA Matrix) avant d'envoyer.** Les 5 premières ont une fiche.",
             "",
-            "| Route | Prix | Normale | Baisse | Dates | Escales | Cie |",
+            "| Route | Prix | Normale | Baisse | Dates | Escales | Source |",
             "|---|---|---|---|---|---|---|",
         ]
         for c in candidats:
@@ -119,11 +169,12 @@ def main():
             lignes.append(
                 f"| {c['origine']} → {c['destination']} | {c['prix']} $ | "
                 f"{c['mediane']} $ | -{c['baisse_pct']} %{note} | "
-                f"{c['depart']} au {c['retour']} | {c['escales']} | {c['compagnie']} |")
+                f"{c['depart']} au {c['retour']} | {c['escales']} | {c.get('source', 'Travelpayouts')} |")
         lignes += ["", "⭐ = plus bas prix de tout l'historique de cette route."]
-        autres = [t for t in sorted(toutes, reverse=True) if t[0] < BAISSE_MIN][:3]
+        deja_vues = {f"{c['origine']} → {c['destination']}" for c in candidats}
+        autres = [t for t in sorted(toutes, reverse=True) if t[0] < BAISSE_MIN and t[1] not in deja_vues][:5]
         if autres:
-            lignes += ["", "Juste sous le seuil :", ""]
+            lignes += ["", "À regarder aussi (juste sous le seuil, sans fiche) :", ""]
             lignes += [f"- {r} : {p} $ (normale {m} $), -{round(b * 100)} %" for b, r, p, m in autres]
     SORTIE_MD.write_text("\n".join(lignes) + "\n", encoding="utf-8")
     print("\n".join(lignes))
