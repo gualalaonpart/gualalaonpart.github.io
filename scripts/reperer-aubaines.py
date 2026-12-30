@@ -47,14 +47,17 @@ NOMS_VILLES = {}
 
 
 def charger_noms_villes():
-    """Noms des villes en français (données publiques de Travelpayouts, sans clé). Sinon, on garde les codes."""
-    try:
-        with urllib.request.urlopen("https://api.travelpayouts.com/data/fr/cities.json", timeout=30) as r:
-            for v in json.loads(r.read().decode("utf-8")):
-                if v.get("code") and v.get("name"):
-                    NOMS_VILLES[v["code"]] = v["name"]
-    except Exception as err:  # noqa: BLE001
-        print(f"Noms des villes indisponibles ({type(err).__name__}) : on affiche les codes.")
+    """Noms des villes (données publiques de Travelpayouts, sans clé) : français d'abord,
+    puis anglais pour les codes qui n'ont pas de nom français. Sinon, on garde les codes."""
+    for langue in ("fr", "en"):
+        try:
+            with urllib.request.urlopen(f"https://api.travelpayouts.com/data/{langue}/cities.json", timeout=30) as r:
+                for v in json.loads(r.read().decode("utf-8")):
+                    nom = v.get("name") or (v.get("name_translations") or {}).get("en")
+                    if v.get("code") and nom and v["code"] not in NOMS_VILLES:
+                        NOMS_VILLES[v["code"]] = nom
+        except Exception as err:  # noqa: BLE001
+            print(f"Noms des villes ({langue}) indisponibles ({type(err).__name__}).")
 
 
 def trajet(c):
@@ -279,6 +282,8 @@ def main():
                               f"{c['escales']} | {verif} |")
     SORTIE_MD.write_text("\n".join(lignes) + "\n", encoding="utf-8")
     print("\n".join(lignes))
+    import jetons  # met à jour le compteur de jetons (ne plante jamais)
+    jetons.mettre_a_jour()
 
 
 if __name__ == "__main__":

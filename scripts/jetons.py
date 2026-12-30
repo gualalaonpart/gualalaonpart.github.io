@@ -31,9 +31,10 @@ def mettre_a_jour(cle=None):
     except Exception as e:  # jamais de texte d'erreur complet : il pourrait contenir la clé
         print(f"Compteur de jetons : indisponible ({type(e).__name__}).")
         return None
+    renouv = next((str(v)[:10] for k, v in c.items() if "renew" in k.lower() and v), "")
     jour = datetime.now(timezone.utc).strftime("%Y-%m-%d")
     FICHIER.parent.mkdir(parents=True, exist_ok=True)
-    FICHIER.write_text(json.dumps({"date": jour, "restants": restants, "par_mois": par_mois},
+    FICHIER.write_text(json.dumps({"date": jour, "restants": restants, "par_mois": par_mois, "renouvellement": renouv},
                                   ensure_ascii=False, indent=2), encoding="utf-8")
     if APERCU.exists():
         texte = APERCU.read_text(encoding="utf-8")
@@ -43,7 +44,7 @@ def mettre_a_jour(cle=None):
             i = apres.find("\n## ")
             suite = apres[i:] if i != -1 else ""
         reste = avant.rstrip() + suite
-        bloc = f"{TITRE}\n\nIl te reste {restants} jetons sur {par_mois} ce mois-ci (au {jour}).\n"
+        bloc = f"{TITRE}\n\nIl te reste {restants} jetons sur {par_mois} ce mois-ci (au {jour})." + (f" Les jetons reviennent à 250 le {renouv}." if renouv else "") + "\n"
         # place la section AVANT « Tes fiches pour Kit » (générer-fiches ne touche pas ce qui précède)
         j = reste.find("\n## Tes fiches pour Kit")
         reste = (reste[:j].rstrip() + "\n\n" + bloc + reste[j:]) if j != -1 else (reste.rstrip() + "\n\n" + bloc)
