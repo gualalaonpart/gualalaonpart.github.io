@@ -25,7 +25,7 @@
 
 ## Jetons SerpApi
 
-Il te reste 234 jetons sur 250 ce mois-ci (au 2026-12-30).
+Il te reste 233 jetons sur 250 ce mois-ci (au 2026-12-30).
 
 ## Tes fiches pour Kit
 
