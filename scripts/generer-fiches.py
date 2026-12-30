@@ -298,6 +298,8 @@ def courriel_html(a, avertissement=""):
 
 def a_completer(a):
     """Retourne la raison pour laquelle l'aubaine ne doit pas être publiée."""
+    if a.get("rabais_pct") is not None and a["rabais_pct"] < 20 and not a.get("forcer"):
+        return f"rabais de seulement {a['rabais_pct']} % sous le prix courant, sous notre seuil de 20 %"
     if a.get("verifie") is not True:
         return "prix à vérifier dans Google Flights"
     if not a.get("photo"):

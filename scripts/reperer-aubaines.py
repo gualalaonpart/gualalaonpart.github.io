@@ -43,7 +43,7 @@ def aubaines_google(cle):
 
 
 VILLES_DEPART = {"YUL": "Montréal", "YQB": "Québec", "YOW": "Gatineau-Ottawa"}
-NOMS_VILLES = {}
+NOMS_VILLES = {"TFS": "Tenerife", "MCO": "Orlando"}  # codes absents de la liste publique
 
 
 def charger_noms_villes():

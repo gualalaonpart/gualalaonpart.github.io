@@ -132,6 +132,8 @@ def main():
             (DOSSIER / f"{cand['id']}.json").write_text(json.dumps(b, ensure_ascii=False, indent=2), encoding="utf-8")
             print(f"À vérifier : {cand['id']} ({len(b['sejours'])} séjours, dès {b['prix']} $, "
                   f"-{b['rabais_pct']} % sous {b['prix_courant']} $)")
+            if b["rabais_pct"] < 20:
+                print(f"  ATTENTION : rabais sous 20 % : la fiche portera un avertissement rouge.")
 
 
 if __name__ == "__main__":
