@@ -123,6 +123,17 @@ def regrouper_par_mois(sejours):
     return groupes
 
 
+TOLERANCE_SEJOURS = 10  # on ne montre que les séjours à 10 $ ou moins du séjour le moins cher
+
+
+def sejours_proches(sejours, tolerance=TOLERANCE_SEJOURS):
+    """Garde seulement les séjours dont le prix est proche du plus bas (écart max : `tolerance` $)."""
+    if not sejours:
+        return sejours
+    base = min(s["prix"] for s in sejours)
+    return [s for s in sejours if s["prix"] <= base + tolerance]
+
+
 def resume_dates(sejours):
     cles = sorted(regrouper_par_mois(sejours))
     n = len(sejours)
@@ -236,7 +247,7 @@ def page_html(a):
 {"".join(mois_html)}
 <a class="bouton contour" href="https://www.google.com/travel/flights?q=Flights%20from%20{e(o["code"])}%20to%20{e(dest["code"])}&curr=CAD&hl=fr" target="_blank" rel="noopener">Voir d'autres dates dans Google Flights</a>
 </section>
-<p style="margin:16px 0 0;font-family:Arial,Helvetica,sans-serif;font-size:12px;line-height:1.5;color:#5c5246;text-align:center;">Prix repéré le {e(date_longue(a['repere_le']))}. Les prix changent rapidement et ne sont pas garantis : il est recommandé de vérifier le prix et les conditions avant de réserver. Certains liens peuvent être des liens d'affiliation.</p>
+<p style="margin:16px 0 0;font-family:Arial,Helvetica,sans-serif;font-size:12px;line-height:1.5;color:#5c5246;text-align:center;">Prix repéré le {e(date_longue(a['repere_le']))}. Les prix sont en dollars canadiens, changent rapidement et ne sont pas garantis. Il est recommandé de vérifier le prix et les conditions avant de réserver. Certains liens peuvent être des liens d'affiliation.</p>
 <div class="legal">
 <a href="https://gualalaonpart.kit.com/">Accueil</a><span>|</span>
 <a href="{SITE}/confidentialite.html">Politique de confidentialité</a><span>|</span>
@@ -292,7 +303,7 @@ def courriel_html(a, avertissement=""):
 <a href="{e(url)}" style="display:block;padding:16px 20px;font-size:16px;font-weight:bold;color:#2b2622;text-decoration:none;">Voir les détails de cette aubaine</a>
 </td></tr></table>
 </td></tr>
-<tr><td align="center" style="padding-top:16px;font-size:12px;line-height:1.5;color:#5c5246;text-align:center;">Prix repéré le {e(date_longue(a['repere_le']))}. Les prix changent rapidement et ne sont pas garantis : il est recommandé de vérifier le prix et les conditions avant de réserver. Certains liens peuvent être des liens d'affiliation.</td></tr>
+<tr><td align="center" style="padding-top:16px;font-size:12px;line-height:1.5;color:#5c5246;text-align:center;">Prix repéré le {e(date_longue(a['repere_le']))}. Les prix sont en dollars canadiens, changent rapidement et ne sont pas garantis. Il est recommandé de vérifier le prix et les conditions avant de réserver. Certains liens peuvent être des liens d'affiliation.</td></tr>
 </table>
 """
 
@@ -346,6 +357,7 @@ def main():
         if p.stem != base:  # version vérifiée : on retire les anciens fichiers non vérifiés du même nom
             for vieux in (DOSSIER_SOURCES / f"{base}.json", DOSSIER_COURRIELS / f"{base}.html"):
                 vieux.unlink(missing_ok=True)
+        a["sejours"] = sejours_proches(a.get("sejours") or [])
         if not a.get("sejours"):
             print(f"{p.name} : aucun séjour, ignoré.")
             continue

@@ -35,8 +35,8 @@ def _bouton(c, texte, fond, couleur, rayon="10px", bordure=""):
 
 def _pied(c, couleur=GRIS):
     return (f'<div style="font-family:{ARIAL};font-size:12px;line-height:1.5;color:{couleur};">'
-            f'Prix repéré le {c["repere"]}. Les prix changent rapidement et ne sont pas garantis : il est recommandé '
-            f'de vérifier le prix et les conditions avant de réserver. Certains liens peuvent être des liens d\'affiliation.</div>')
+            f'Prix repéré le {c["repere"]}. Les prix sont en dollars canadiens, changent rapidement et ne sont pas garantis. '
+            f'Il est recommandé de vérifier le prix et les conditions avant de réserver. Certains liens peuvent être des liens d\'affiliation.</div>')
 
 
 def _etiq(texte, couleur=DORE_TXT, taille=12):
@@ -287,7 +287,7 @@ def _entete_page(c, titre):
 
 
 def _pied_page(c, avec_google=True):
-    return f"""<p class="avis">Prix repéré le {c["repere"]}. Les prix changent rapidement et ne sont pas garantis : il est recommandé de vérifier le prix et les conditions avant de réserver. Certains liens peuvent être des liens d'affiliation.</p>
+    return f"""<p class="avis">Prix repéré le {c["repere"]}. Les prix sont en dollars canadiens, changent rapidement et ne sont pas garantis. Il est recommandé de vérifier le prix et les conditions avant de réserver. Certains liens peuvent être des liens d'affiliation.</p>
 </div>
 <div class="legal">
 <a href="https://gualalaonpart.kit.com/">Accueil</a><span>|</span>

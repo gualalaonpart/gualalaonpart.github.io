@@ -70,6 +70,7 @@ def main():
     src, sortie = Path(sys.argv[1]), Path(sys.argv[2])
     a = json.loads(src.read_text(encoding="utf-8"))
     a["id"] = "exemple"
+    a["sejours"] = gf.sejours_proches(a["sejours"])
     sortie.mkdir(parents=True, exist_ok=True)
     (sortie / "aubaines").mkdir(exist_ok=True)
     shutil.copy(gf.RACINE / "remplacement.jpg", sortie / "remplacement.jpg")
