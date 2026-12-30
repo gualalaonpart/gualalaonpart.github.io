@@ -33,8 +33,5 @@ Il te reste 217 jetons sur 250 ce mois-ci (au 2026-12-30). Les jetons reviennent
 
 ## Tes fiches pour Kit
 
-- Gatineau-Ottawa → Las Vegas, 414 $ (-37 %) : [fiche](https://github.com/gualalaonpart/gualalaonpart.github.io/blob/main/data/fiches-kit/yow-las-2026-12-30.html) · prix à vérifier dans Google Flights
 - Montréal → Medellín, 567 $ (-16 %) : [fiche](https://github.com/gualalaonpart/gualalaonpart.github.io/blob/main/data/fiches-kit/yul-mde-2026-12-30.html) · rabais de seulement 16 % sous le prix courant, sous notre seuil de 20 %
-- Montréal → Puerto Plata, 419 $ (-23 %) : [fiche](https://github.com/gualalaonpart/gualalaonpart.github.io/blob/main/data/fiches-kit/yul-pop-2026-12-30.html) · prix à vérifier dans Google Flights · Google Flights montre 419 $ pour ces dates
 - Montréal → Rio de Janeiro, 793 $ (-32 %) : [fiche](https://github.com/gualalaonpart/gualalaonpart.github.io/blob/main/data/fiches-kit/yul-rio-2026-12-30.html) · prix à vérifier dans Google Flights
-- Montréal → Shanghaï, 1 506 $ (-24 %) : [fiche](https://github.com/gualalaonpart/gualalaonpart.github.io/blob/main/data/fiches-kit/yul-sha-2026-12-30.html) · prix à vérifier dans Google Flights
