@@ -1,0 +1,207 @@
+{
+  "origine": {
+    "code": "YOW",
+    "ville": "Gatineau-Ottawa"
+  },
+  "destination": {
+    "code": "LAS",
+    "ville": "Las Vegas",
+    "pays": "États-Unis"
+  },
+  "prix": 414,
+  "prix_habituel": 660,
+  "rabais_pct": 37,
+  "fourchette_basse": 428,
+  "fourchette_haute": 660,
+  "plus_bas_jamais_vu": true,
+  "suivi_depuis": "2026-12-15",
+  "compagnie": "",
+  "escales": null,
+  "prix_google_detection": null,
+  "repere_le": "2026-12-29",
+  "description": "[À écrire]",
+  "photo": "",
+  "verifie": false,
+  "sejours": [
+    {
+      "depart": "2027-01-21",
+      "retour": "2027-01-28",
+      "prix": 473,
+      "escales": null
+    },
+    {
+      "depart": "2027-01-22",
+      "retour": "2027-01-29",
+      "prix": 473,
+      "escales": null
+    },
+    {
+      "depart": "2027-01-23",
+      "retour": "2027-01-30",
+      "prix": 473,
+      "escales": null
+    },
+    {
+      "depart": "2027-01-25",
+      "retour": "2027-02-01",
+      "prix": 426,
+      "escales": null
+    },
+    {
+      "depart": "2027-01-30",
+      "retour": "2027-02-06",
+      "prix": 473,
+      "escales": null
+    },
+    {
+      "depart": "2027-02-01",
+      "retour": "2027-02-08",
+      "prix": 426,
+      "escales": null
+    },
+    {
+      "depart": "2027-02-06",
+      "retour": "2027-02-13",
+      "prix": 473,
+      "escales": null
+    },
+    {
+      "depart": "2027-02-07",
+      "retour": "2027-02-14",
+      "prix": 473,
+      "escales": null
+    },
+    {
+      "depart": "2027-02-14",
+      "retour": "2027-02-21",
+      "prix": 473,
+      "escales": null
+    },
+    {
+      "depart": "2027-02-25",
+      "retour": "2027-03-04",
+      "prix": 473,
+      "escales": null
+    },
+    {
+      "depart": "2027-03-04",
+      "retour": "2027-03-11",
+      "prix": 473,
+      "escales": null
+    },
+    {
+      "depart": "2027-03-08",
+      "retour": "2027-03-15",
+      "prix": 473,
+      "escales": null
+    },
+    {
+      "depart": "2027-03-31",
+      "retour": "2027-04-07",
+      "prix": 473,
+      "escales": null
+    },
+    {
+      "depart": "2027-04-06",
+      "retour": "2027-04-13",
+      "prix": 426,
+      "escales": null
+    },
+    {
+      "depart": "2027-04-08",
+      "retour": "2027-04-15",
+      "prix": 414,
+      "escales": null
+    },
+    {
+      "depart": "2027-04-12",
+      "retour": "2027-04-19",
+      "prix": 414,
+      "escales": null
+    },
+    {
+      "depart": "2027-04-13",
+      "retour": "2027-04-20",
+      "prix": 426,
+      "escales": null
+    },
+    {
+      "depart": "2027-04-19",
+      "retour": "2027-04-26",
+      "prix": 426,
+      "escales": null
+    },
+    {
+      "depart": "2027-04-20",
+      "retour": "2027-04-27",
+      "prix": 414,
+      "escales": null
+    },
+    {
+      "depart": "2027-04-21",
+      "retour": "2027-04-28",
+      "prix": 414,
+      "escales": null
+    },
+    {
+      "depart": "2027-04-23",
+      "retour": "2027-04-30",
+      "prix": 414,
+      "escales": null
+    },
+    {
+      "depart": "2027-04-25",
+      "retour": "2027-05-02",
+      "prix": 448,
+      "escales": null
+    },
+    {
+      "depart": "2027-04-28",
+      "retour": "2027-05-02",
+      "prix": 417,
+      "escales": 2
+    },
+    {
+      "depart": "2027-05-01",
+      "retour": "2027-05-08",
+      "prix": 482,
+      "escales": null
+    },
+    {
+      "depart": "2027-05-04",
+      "retour": "2027-05-11",
+      "prix": 482,
+      "escales": null
+    },
+    {
+      "depart": "2027-05-05",
+      "retour": "2027-05-12",
+      "prix": 482,
+      "escales": null
+    },
+    {
+      "depart": "2027-05-06",
+      "retour": "2027-05-13",
+      "prix": 482,
+      "escales": null
+    },
+    {
+      "depart": "2027-05-07",
+      "retour": "2027-05-14",
+      "prix": 482,
+      "escales": null
+    },
+    {
+      "depart": "2027-05-09",
+      "retour": "2027-05-16",
+      "prix": 482,
+      "escales": null
+    },
+    {
+      "depart": "2027-05-11",
+      "retour": "2027-05-18",
+      "prix": 482,
+      "escales": null
+    }
+  ]
+}

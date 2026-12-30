@@ -1,0 +1,207 @@
+{
+  "origine": {
+    "code": "YUL",
+    "ville": "Montréal"
+  },
+  "destination": {
+    "code": "LAS",
+    "ville": "Las Vegas",
+    "pays": "États-Unis"
+  },
+  "prix": 432,
+  "prix_habituel": 614,
+  "rabais_pct": 30,
+  "fourchette_basse": 563,
+  "fourchette_haute": 615,
+  "plus_bas_jamais_vu": true,
+  "suivi_depuis": "2026-12-15",
+  "compagnie": "",
+  "escales": null,
+  "prix_google_detection": null,
+  "repere_le": "2026-12-29",
+  "description": "[À écrire]",
+  "photo": "",
+  "verifie": false,
+  "sejours": [
+    {
+      "depart": "2027-01-20",
+      "retour": "2027-01-27",
+      "prix": 455,
+      "escales": null
+    },
+    {
+      "depart": "2027-01-26",
+      "retour": "2027-02-02",
+      "prix": 455,
+      "escales": null
+    },
+    {
+      "depart": "2027-02-17",
+      "retour": "2027-02-24",
+      "prix": 455,
+      "escales": null
+    },
+    {
+      "depart": "2027-02-23",
+      "retour": "2027-03-02",
+      "prix": 455,
+      "escales": null
+    },
+    {
+      "depart": "2027-03-24",
+      "retour": "2027-03-31",
+      "prix": 476,
+      "escales": null
+    },
+    {
+      "depart": "2027-03-31",
+      "retour": "2027-04-07",
+      "prix": 443,
+      "escales": null
+    },
+    {
+      "depart": "2027-04-06",
+      "retour": "2027-04-13",
+      "prix": 443,
+      "escales": null
+    },
+    {
+      "depart": "2027-04-07",
+      "retour": "2027-04-14",
+      "prix": 443,
+      "escales": null
+    },
+    {
+      "depart": "2027-04-08",
+      "retour": "2027-04-15",
+      "prix": 443,
+      "escales": null
+    },
+    {
+      "depart": "2027-04-09",
+      "retour": "2027-04-16",
+      "prix": 443,
+      "escales": null
+    },
+    {
+      "depart": "2027-04-12",
+      "retour": "2027-04-19",
+      "prix": 443,
+      "escales": null
+    },
+    {
+      "depart": "2027-04-13",
+      "retour": "2027-04-20",
+      "prix": 443,
+      "escales": null
+    },
+    {
+      "depart": "2027-04-14",
+      "retour": "2027-04-21",
+      "prix": 443,
+      "escales": null
+    },
+    {
+      "depart": "2027-04-16",
+      "retour": "2027-04-23",
+      "prix": 443,
+      "escales": null
+    },
+    {
+      "depart": "2027-04-20",
+      "retour": "2027-04-27",
+      "prix": 443,
+      "escales": null
+    },
+    {
+      "depart": "2027-04-23",
+      "retour": "2027-04-30",
+      "prix": 432,
+      "escales": null
+    },
+    {
+      "depart": "2027-05-01",
+      "retour": "2027-05-08",
+      "prix": 482,
+      "escales": null
+    },
+    {
+      "depart": "2027-05-02",
+      "retour": "2027-05-09",
+      "prix": 482,
+      "escales": null
+    },
+    {
+      "depart": "2027-05-03",
+      "retour": "2027-05-10",
+      "prix": 482,
+      "escales": null
+    },
+    {
+      "depart": "2027-05-04",
+      "retour": "2027-05-11",
+      "prix": 482,
+      "escales": null
+    },
+    {
+      "depart": "2027-05-05",
+      "retour": "2027-05-12",
+      "prix": 482,
+      "escales": null
+    },
+    {
+      "depart": "2027-05-06",
+      "retour": "2027-05-13",
+      "prix": 482,
+      "escales": null
+    },
+    {
+      "depart": "2027-05-08",
+      "retour": "2027-05-15",
+      "prix": 482,
+      "escales": null
+    },
+    {
+      "depart": "2027-05-09",
+      "retour": "2027-05-16",
+      "prix": 482,
+      "escales": null
+    },
+    {
+      "depart": "2027-05-27",
+      "retour": "2027-06-03",
+      "prix": 482,
+      "escales": null
+    },
+    {
+      "depart": "2027-05-29",
+      "retour": "2027-06-05",
+      "prix": 482,
+      "escales": null
+    },
+    {
+      "depart": "2027-06-02",
+      "retour": "2027-06-09",
+      "prix": 482,
+      "escales": null
+    },
+    {
+      "depart": "2027-06-03",
+      "retour": "2027-06-10",
+      "prix": 482,
+      "escales": null
+    },
+    {
+      "depart": "2027-06-04",
+      "retour": "2027-06-11",
+      "prix": 482,
+      "escales": null
+    },
+    {
+      "depart": "2027-06-05",
+      "retour": "2027-06-12",
+      "prix": 482,
+      "escales": null
+    }
+  ]
+}

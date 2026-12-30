@@ -20,4 +20,7 @@ Juste sous le seuil :
 
 ## Tes fiches pour Kit
 
+- Gatineau-Ottawa → Las Vegas, 414 $ (-37 %) : [fiche](https://github.com/gualalaonpart/gualalaonpart.github.io/blob/main/data/fiches-kit/yow-las-2026-12-29.html) · prix à vérifier dans Google Flights
+- Montréal → Oranjestad, 374 $ (-15 %) : [fiche](https://github.com/gualalaonpart/gualalaonpart.github.io/blob/main/data/fiches-kit/yul-aua-2026-12-29.html) · prix à vérifier dans Google Flights · Google Flights montre 413 $ pour ces dates
+- Montréal → Las Vegas, 432 $ (-30 %) : [fiche](https://github.com/gualalaonpart/gualalaonpart.github.io/blob/main/data/fiches-kit/yul-las-2026-12-29.html) · prix à vérifier dans Google Flights
 - Montréal → Shanghaï, 1 508 $ (-24 %) : [fiche](https://github.com/gualalaonpart/gualalaonpart.github.io/blob/main/data/fiches-kit/yul-sha-2026-12-29-verifie.html) · prêt
