@@ -105,10 +105,11 @@ def main():
                    "Les plus proches :", "",
                    "| Route | Prix | Normale | Baisse |", "|---|---|---|---|"]
         for b, route, prix, med in sorted(toutes, reverse=True)[:5]:
-            lignes.append(f"| {route} | {prix} $ | {med} $ | -{round(b * 100)} % |")
+            lignes.append(f"| {route} | ≈ {prix} $ | ≈ {med} $ | -{round(b * 100)} % |")
     else:
         lignes += [
             f"{len(candidats)} aubaine(s) possible(s) sur {routes_pretes} routes analysées.",
+            "≈ = prix approximatif, repéré à un moment donné.",
             "**À vérifier à la main (Google Flights / ITA Matrix) avant d'envoyer.**",
             "",
             "| Route | Prix | Normale | Baisse | Dates | Escales | Cie |",
@@ -117,14 +118,14 @@ def main():
         for c in candidats:
             note = " ⭐" if c["plus_bas_jamais_vu"] else ""
             lignes.append(
-                f"| {c['origine']} → {c['destination']} | {c['prix']} $ | "
-                f"{c['mediane']} $ | -{c['baisse_pct']} %{note} | "
+                f"| {c['origine']} → {c['destination']} | ≈ {c['prix']} $ | "
+                f"≈ {c['mediane']} $ | -{c['baisse_pct']} %{note} | "
                 f"{c['depart']} au {c['retour']} | {c['escales']} | {c['compagnie']} |")
         lignes += ["", "⭐ = plus bas prix de tout l'historique de cette route."]
         autres = [t for t in sorted(toutes, reverse=True) if t[0] < BAISSE_MIN][:3]
         if autres:
             lignes += ["", "Juste sous le seuil :", ""]
-            lignes += [f"- {r} : {p} $ (normale {m} $), -{round(b * 100)} %" for b, r, p, m in autres]
+            lignes += [f"- {r} : ≈ {p} $ (normale ≈ {m} $), -{round(b * 100)} %" for b, r, p, m in autres]
     SORTIE_MD.write_text("\n".join(lignes) + "\n", encoding="utf-8")
     print("\n".join(lignes))
 

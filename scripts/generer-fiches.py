@@ -2,7 +2,7 @@
 
 Lit chaque fichier data/fiches-kit/<id>.json (les fichiers dont le nom commence
 par _ sont ignorés) et écrit :
-  - data/page-bouton-aubaine/<id>.html : la page de détails (site GitHub Pages)
+  - aubaines/<id>.html : la page de détails (site GitHub Pages)
   - data/fiches-kit/<id>.html : le bloc HTML de la fiche, à coller dans Kit
 Aucun prix n'est inventé : tout vient du fichier de l'aubaine.
 """
@@ -15,7 +15,7 @@ from urllib.parse import quote
 
 RACINE = Path(__file__).resolve().parent.parent
 DOSSIER_SOURCES = RACINE / "data" / "fiches-kit"
-DOSSIER_PAGES = RACINE / "data" / "page-bouton-aubaine"
+DOSSIER_PAGES = RACINE / "aubaines"
 DOSSIER_COURRIELS = RACINE / "data" / "fiches-kit"
 SITE = "https://gualalaonpart.github.io"
 JOURS_AVANT_EXPIRATION = 3
@@ -35,13 +35,18 @@ def fmt(n):
     return f"{int(round(float(n))):,}".replace(",", "\u00a0")
 
 
+def px(n):
+    """Prix approximatif : « ≈ 1 508 $ » (espaces insécables)."""
+    return f"\u2248\u00a0{fmt(n)}\u00a0$"
+
+
 def detail_prix(a):
     """Une seule ligne honnête sous le rabais : fourchette habituelle (du 25e au 75e
     centile des prix relevés) puis « plus bas prix relevé », seulement si c'est vrai."""
     phrases = []
     bas, haut = a.get("fourchette_basse"), a.get("fourchette_haute")
     if bas and haut:
-        phrases.append(f"Habituellement entre {fmt(bas)}\u00a0$ et {fmt(haut)}\u00a0$ sur cette route.")
+        phrases.append(f"Habituellement entre {px(bas)} et {px(haut)} sur cette route.")
     if a.get("plus_bas_jamais_vu") and a.get("suivi_depuis"):
         d = date.fromisoformat(a["suivi_depuis"])
         phrases.append(f"Le plus bas prix relevé sur cette route depuis le {d.day} {MOIS[d.month - 1]} {d.year}.")
@@ -148,7 +153,7 @@ details[open] summary::after{content:"−"}
 def page_html(a):
     o, dest = a["origine"], a["destination"]
     titre = f"{o['ville']} → {dest['ville']}"
-    prix = f"{fmt(a['prix'])}\u00a0$"
+    prix = px(a["prix"])
     nb_escales = a.get("escales", 0)
     mois_html = []
     for i, ((annee, mois), lst) in enumerate(sorted(regrouper_par_mois(a["sejours"]).items())):
@@ -162,14 +167,14 @@ def page_html(a):
                 f'{e(date_courte(s["depart"]))} au {e(date_courte(s["retour"]))}</b>'
                 f'<div class="gris" style="font-size:13px">{duree} jours · {e(texte_escales(s.get("escales")))}</div></div>'
                 f'<div class="vu">Repéré le {e(date_courte(a["repere_le"]))}</div>'
-                f'<div class="p">{fmt(s["prix"])}\u00a0$</div>'
+                f'<div class="p">{px(s["prix"])}</div>'
                 f'<a class="bouton" href="{e(lien)}" target="_blank" rel="noopener">Voir le vol</a></div>')
         ouvert = " open" if i == 0 else ""
         mois_html.append(
             f'<details{ouvert}><summary><span><b>{MOIS[mois - 1].capitalize()} {annee}</b> · '
             f'{n} {"séjour" if n == 1 else "séjours"}</span></summary>{"".join(lignes)}</details>')
-    photo_src = "../../" + e(a.get("photo") or "remplacement.jpg")
-    rabais = (f'<div>{e(a["rabais_pct"])} % sous le prix habituel repéré ({fmt(a["prix_habituel"])}\u00a0$)</div>'
+    photo_src = "../" + e(a.get("photo") or "remplacement.jpg")
+    rabais = (f'<div>{e(a["rabais_pct"])} % sous le prix habituel repéré ({px(a["prix_habituel"])})</div>'
               if a.get("rabais_pct") else "")
     rabais += "".join(f'<div style="margin-top:8px;font-size:14px;">{l}</div>' for l in detail_prix(a))
     return f"""<!DOCTYPE html>
@@ -178,7 +183,7 @@ def page_html(a):
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>GUALALA ON PART | {e(titre)} dès {e(prix)}</title>
+<title>GUALALA ON PART | {e(titre)} {e(prix)}</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Instrument+Sans:wght@400;700&family=Vollkorn:ital,wght@1,400&display=swap" rel="stylesheet">
@@ -186,7 +191,7 @@ def page_html(a):
 </head>
 <body>
 <div class="entete">
-<img class="photo" src="../../om.jpg" alt="OM, fondateur de GUALALA ON PART" width="96" height="96">
+<img class="photo" src="../om.jpg" alt="OM, fondateur de GUALALA ON PART" width="96" height="96">
 <h1 class="marque" style="font-size:inherit;font-weight:400;font-family:inherit"><a href="https://gualalaonpart.kit.com/"><span class="gualala">GUALALA</span><span class="onpart">ON PART</span></a></h1>
 </div>
 <div class="expire" id="expire" data-repere="{e(a['repere_le'])}">Ce prix a été repéré il y a plusieurs jours : il est probablement terminé. Vérifie le prix actuel avant de réserver.</div>
@@ -194,7 +199,7 @@ def page_html(a):
 <img class="image" src="{photo_src}" alt="{e(dest['ville'])}">
 <div class="infos">
 <h1>{e(titre)}</h1>
-<div class="prix">{e(prix)} <small>aller-retour, dès</small></div>
+<div class="prix">{e(prix)} <small>aller-retour</small></div>
 {rabais}
 <div class="gris">{e(texte_escales(nb_escales))} · {e(a.get('compagnie', ''))} · Prix repéré le {e(date_longue(a['repere_le']))}</div>
 </div>
@@ -208,7 +213,7 @@ def page_html(a):
 <div class="gris" style="margin-bottom:10px">Touche un mois pour voir les séjours repérés.</div>
 {"".join(mois_html)}
 </section>
-<p class="avis" style="text-align:center">Prix repérés à un moment donné et non garantis : il est recommandé de vérifier le prix, les dates et les conditions avant de réserver. Certains liens peuvent être des liens d'affiliation.</p>
+<p style="margin:16px 0 0;font-family:Arial,Helvetica,sans-serif;font-size:12px;line-height:1.5;color:#5c5246;text-align:center;">Prix repéré le {e(date_longue(a['repere_le']))}. Les prix changent rapidement et ne sont pas garantis : il est recommandé de vérifier le prix et les conditions avant de réserver. Certains liens peuvent être des liens d'affiliation.</p>
 <div class="legal">
 <a href="https://gualalaonpart.kit.com/">Accueil</a><span>|</span>
 <a href="{SITE}/confidentialite.html">Politique de confidentialité</a><span>|</span>
@@ -226,7 +231,7 @@ if((Date.now()-t.getTime())/86400000>{JOURS_AVANT_EXPIRATION}){{b.style.display=
 
 def champ_courriel(libelle, valeur, gros=False, dernier=False):
     taille = "22px;font-weight:bold" if gros else "15px"
-    police = "font-family:Georgia,'Times New Roman',serif;" if gros else ""
+    police = ""
     pad = "" if dernier else ' style="padding-bottom:14px;"'
     return (f'<tr><td{pad}><div style="font-family:Georgia,\'Times New Roman\',serif;font-size:13px;font-weight:bold;letter-spacing:1px;color:#7a5a00;">{libelle}</div>'
             f'<div style="{police}font-size:{taille};">{valeur}</div></td></tr>')
@@ -234,14 +239,14 @@ def champ_courriel(libelle, valeur, gros=False, dernier=False):
 
 def courriel_html(a, avertissement=""):
     o, dest = a["origine"], a["destination"]
-    url = f"{SITE}/data/page-bouton-aubaine/{a['id']}.html"
-    rabais = (f'{e(a["rabais_pct"])} % sous le prix habituel repéré ({fmt(a["prix_habituel"])}\u00a0$)'
+    url = f"{SITE}/aubaines/{a['id']}.html"
+    rabais = (f'{e(a["rabais_pct"])} % sous le prix habituel repéré ({px(a["prix_habituel"])})'
               if a.get("rabais_pct") else "—")
     rabais += "".join(f'<div style="margin-top:8px;font-size:13px;line-height:19px;">{l}</div>' for l in detail_prix(a))
     champs = "\n".join([
         champ_courriel("DÉPART", f'{e(o["ville"])} ({e(o["code"])})'),
         champ_courriel("DESTINATION", f'{e(dest["ville"])}, {e(dest["pays"])} ({e(dest["code"])})'),
-        champ_courriel("PRIX ALLER-RETOUR", f'{fmt(a["prix"])}\u00a0$', gros=True),
+        champ_courriel("PRIX ALLER-RETOUR", f'{px(a["prix"])}', gros=True),
         champ_courriel("RABAIS", rabais),
         champ_courriel("DATES", e(resume_dates(a["sejours"]))),
         champ_courriel("COMPAGNIE AÉRIENNE", f'{e(a.get("compagnie", ""))} ({e(texte_escales(a.get("escales", 0)).lower())})', dernier=True),
@@ -317,10 +322,10 @@ def main():
         else:
             (DOSSIER_PAGES / f"{p.stem}.html").write_text(page_html(a), encoding="utf-8")
             (DOSSIER_COURRIELS / f"{p.stem}.html").write_text(courriel_html(a), encoding="utf-8")
-            print(f"OK : data/page-bouton-aubaine/{p.stem}.html et data/fiches-kit/{p.stem}.html")
+            print(f"OK : aubaines/{p.stem}.html et data/fiches-kit/{p.stem}.html")
         if (date.today() - date.fromisoformat(a["repere_le"])).days <= 3:
             fiches.append({"id": p.stem, "raison": raison,
-                           "titre": f'{a["origine"]["ville"]} → {a["destination"]["ville"]}, {fmt(a["prix"])}\u00a0$ (-{a.get("rabais_pct", 0)} %)'})
+                           "titre": f'{a["origine"]["ville"]} → {a["destination"]["ville"]}, {px(a["prix"])} (-{a.get("rabais_pct", 0)} %)'})
     maj_apercu(fiches)
 
 
