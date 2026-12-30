@@ -30,8 +30,3 @@ Les prix de Travelpayouts viennent d'une mémoire un peu ancienne : celui de Goo
 ## Jetons SerpApi
 
 Il te reste 217 jetons sur 250 ce mois-ci (au 2026-12-30). Les jetons reviennent à 250 le 2027-01-30.
-
-## Tes fiches pour Kit
-
-- Montréal → Medellín, 567 $ (-16 %) : [fiche](https://github.com/gualalaonpart/gualalaonpart.github.io/blob/main/data/fiches-kit/yul-mde-2026-12-30.html) · rabais de seulement 16 % sous le prix courant, sous notre seuil de 20 %
-- Montréal → Rio de Janeiro, 793 $ (-32 %) : [fiche](https://github.com/gualalaonpart/gualalaonpart.github.io/blob/main/data/fiches-kit/yul-rio-2026-12-30.html) · prix à vérifier dans Google Flights
