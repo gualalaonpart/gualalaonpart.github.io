@@ -1,26 +1,24 @@
-# Aperçu des aubaines : 2026-12-29
+# Aperçu des aubaines : 2026-12-30
 
-4 aubaine(s) possible(s) sur 60 routes analysées.
-**À vérifier à la main (Google Flights / ITA Matrix) avant d'envoyer.**
+7 aubaine(s) possible(s) sur 89 routes analysées.
+**À vérifier à la main (Google Flights / ITA Matrix) avant d'envoyer.** Les 5 premières ont une fiche.
 
-| Route | Prix | Normale | Baisse | Dates | Escales | Cie |
+| Route | Prix | Normale | Baisse | Dates | Escales | Source |
 |---|---|---|---|---|---|---|
-| YOW → LAS | 417 $ | 660 $ | -37 % ⭐ | 2027-04-28 au 2027-05-02 | 2 | WS |
-| YUL → SHA | 1508 $ | 1986 $ | -24 % ⭐ | 2026-12-31 au 2027-02-27 | 1 | TK |
-| YUL → LAS | 466 $ | 614 $ | -24 % ⭐ | 2027-04-28 au 2027-05-02 | 2 | WS |
-| YUL → AUA | 343 $ | 440 $ | -22 % ⭐ | 2027-01-10 au 2027-01-20 | 1 | UA |
+| YUL → MDE | 596 $ | 942 $ | -37 % | 2027-03-26 au 2027-04-04 | 1 | Travelpayouts |
+| YUL → RIO | 891 $ | 1383 $ | -36 % ⭐ | 2027-03-01 au 2027-03-10 | 1 | Travelpayouts |
+| YOW → LAS | 417 $ | 660 $ | -37 % ⭐ | 2027-04-28 au 2027-05-02 | 2 | Travelpayouts |
+| YUL → SHA | 1508 $ | 1986 $ | -24 % ⭐ | 2026-12-31 au 2027-02-27 | 1 | Travelpayouts |
+| YUL → POP | 419 $ | 547 $ | -23 % ⭐ | 2027-01-25 au 2027-02-01 | 0 | Google Flights |
+| YUL → DEL | 1319 $ | 1803 $ | -27 % ⭐ | 2027-01-20 au 2027-02-24 | 2 | Travelpayouts |
+| YUL → LAS | 466 $ | 614 $ | -24 % ⭐ | 2027-04-28 au 2027-05-02 | 2 | Travelpayouts |
 
 ⭐ = plus bas prix de tout l'historique de cette route.
 
-Juste sous le seuil :
+À regarder aussi (juste sous le seuil, sans fiche) :
 
-- YUL → MCO : 499 $ (normale 623 $), -20 %
 - YUL → TFS : 841 $ (normale 1048 $), -20 %
+- YUL → MCO : 500 $ (normale 623 $), -20 %
+- YUL → SJO : 569 $ (normale 696 $), -18 %
+- YUL → PUJ : 359 $ (normale 439 $), -18 %
 - YOW → PUJ : 528 $ (normale 630 $), -16 %
-
-## Tes fiches pour Kit
-
-- Gatineau-Ottawa → Las Vegas, 414 $ (-37 %) : [fiche](https://github.com/gualalaonpart/gualalaonpart.github.io/blob/main/data/fiches-kit/yow-las-2026-12-29.html) · prix à vérifier dans Google Flights
-- Montréal → Oranjestad, 374 $ (-15 %) : [fiche](https://github.com/gualalaonpart/gualalaonpart.github.io/blob/main/data/fiches-kit/yul-aua-2026-12-29.html) · prix à vérifier dans Google Flights · Google Flights montre 413 $ pour ces dates
-- Montréal → Las Vegas, 432 $ (-30 %) : [fiche](https://github.com/gualalaonpart/gualalaonpart.github.io/blob/main/data/fiches-kit/yul-las-2026-12-29.html) · prix à vérifier dans Google Flights
-- Montréal → Shanghaï, 1 508 $ (-24 %) : [fiche](https://github.com/gualalaonpart/gualalaonpart.github.io/blob/main/data/fiches-kit/yul-sha-2026-12-29-verifie.html) · prêt
