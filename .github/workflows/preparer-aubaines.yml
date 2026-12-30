@@ -28,6 +28,7 @@ jobs:
         run: python scripts/preparer-aubaines.py
         env:
           TRAVELPAYOUTS_TOKEN: ${{ secrets.TRAVELPAYOUTS_TOKEN }}
+          SERPAPI_KEY: ${{ secrets.SERPAPI_KEY }}
 
       - name: Creer les fiches pour Kit
         run: python scripts/generer-fiches.py

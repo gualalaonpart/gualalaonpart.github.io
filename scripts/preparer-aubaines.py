@@ -18,7 +18,7 @@ import time
 import urllib.error
 import urllib.parse
 import urllib.request
-from datetime import date, datetime
+from datetime import date, datetime, timedelta
 from pathlib import Path
 
 URL = "https://api.travelpayouts.com/aviasales/v3/prices_for_dates"
@@ -29,7 +29,7 @@ DOSSIER_AUBAINES = RACINE / "data" / "fiches-kit"
 MOIS_A_CHERCHER = 9        # nombre de mois de départ à explorer
 DUREE_MIN, DUREE_MAX = 3, 30   # durée des séjours gardés (jours)
 SEUIL_SOUS_NORMALE = 0.15  # un séjour est gardé s'il est 15 % sous la normale
-MAX_SEJOURS = 24
+MAX_SEJOURS = 30
 MAX_BROUILLONS = 3         # nombre de brouillons préparés par jour (les plus gros rabais)
 GARDER_JOURS = 14          # les aubaines NON vérifiées plus vieilles sont effacées
 PAUSE = 0.5
@@ -70,6 +70,19 @@ def fetch_mois(token, origine, destination, mois):
         f"{URL}?{params}", headers={"X-Access-Token": token})
     with urllib.request.urlopen(requete, timeout=30) as reponse:
         return json.loads(reponse.read().decode("utf-8")).get("data", [])
+
+
+def fetch_calendrier_google(cle, origine, dest, duree):
+    """Prix par date de départ (séjour de `duree` jours) selon Google Flights, via SerpApi.
+    Une demande = une recherche du forfait gratuit (250 par mois)."""
+    params = urllib.parse.urlencode({
+        "engine": "google_flights_calendar", "departure_id": origine, "arrival_id": dest,
+        "date_range_start": date.today().isoformat(),
+        "date_range_end": (date.today() + timedelta(days=199)).isoformat(),
+        "round_trip_days": duree, "type": 1, "currency": "CAD", "gl": "ca", "hl": "fr",
+        "api_key": cle})
+    with urllib.request.urlopen(f"https://serpapi.com/search.json?{params}", timeout=90) as r:
+        return json.loads(r.read().decode("utf-8")).get("prices") or []
 
 
 def mois_suivants(n, depuis=None):
@@ -116,6 +129,31 @@ def chercher_sejours(token, cand, vers_fetch=fetch_mois):
         trouves.setdefault(cle, {"depart": cand["depart"], "retour": cand["retour"],
                                  "prix": cand["prix"], "escales": cand.get("escales", 0),
                                  "compagnie": cand.get("compagnie", "")})
+    # Séjours de Google Flights (SerpApi) : beaucoup plus de dates que la mémoire gratuite
+    cle = os.environ.get("SERPAPI_KEY", "").strip()
+    if cle and cand.get("depart") and cand.get("retour"):
+        duree = (date.fromisoformat(cand["retour"]) - date.fromisoformat(cand["depart"])).days
+        duree = max(DUREE_MIN, min(DUREE_MAX, duree))
+        try:
+            lignes = fetch_calendrier_google(cle, origine, dest, duree)
+        except Exception as err:
+            print(f"  Google Flights (SerpApi) indisponible : {type(err).__name__}")
+            lignes = []
+        print(f"  {origine}-{dest} Google Flights : {len(lignes)} dates, séjours de {duree} jours")
+        for l in lignes:
+            dep, ret, prix = l.get("outbound_date"), l.get("return_date"), l.get("price")
+            if not (dep and ret and prix) or date.fromisoformat(dep) < date.today():
+                continue
+            if (dep, ret) == (cand["depart"], cand["retour"]):
+                cand["prix_google_detection"] = prix   # Google confirme (ou non) le prix repéré
+            if prix > limite:
+                continue
+            cle_s = (dep, ret)
+            if cle_s in trouves:   # même séjour déjà connu : on garde ses détails (escales, compagnie)
+                trouves[cle_s]["prix"] = min(trouves[cle_s]["prix"], prix)
+            else:
+                trouves[cle_s] = {"depart": dep, "retour": ret, "prix": prix,
+                                  "escales": None, "compagnie": "", "source": "google"}
     sejours = sorted(trouves.values(), key=lambda s: (s["depart"], s["retour"]))
     if len(sejours) > MAX_SEJOURS:
         garder = sorted(sejours, key=lambda s: s["prix"])[:MAX_SEJOURS]
@@ -139,8 +177,9 @@ def brouillon(cand, sejours, jour, villes, pays):
         "plus_bas_jamais_vu": bool(cand.get("plus_bas_historique") is not None
                                    and moins_cher["prix"] <= cand["plus_bas_historique"]),
         "suivi_depuis": cand.get("historique_depuis"),
-        "compagnie": COMPAGNIES.get(code_cie, code_cie or "[à remplir]"),
+        "compagnie": COMPAGNIES.get(code_cie, code_cie or "À confirmer dans Google Flights"),
         "escales": moins_cher.get("escales", 0),
+        "prix_google_detection": cand.get("prix_google_detection"),
         "repere_le": jour,
         "description": "[À écrire]",
         "photo": "",

@@ -69,6 +69,8 @@ def date_longue(iso):
 
 
 def texte_escales(n):
+    if n is None:
+        return "Escales à confirmer"
     n = int(n or 0)
     return "Sans escale" if n == 0 else ("1 escale" if n == 1 else f"{n} escales")
 
@@ -277,6 +279,8 @@ def a_completer(a):
         return "prix à vérifier dans Google Flights"
     if not a.get("photo"):
         return "photo à ajouter"
+    if "confirmer" in str(a.get("compagnie", "")):
+        return "compagnie à confirmer"
     champs = [a.get("description", ""), a.get("compagnie", ""),
               a["destination"].get("ville", ""), a["destination"].get("pays", "")]
     if any((not c) or "[" in str(c) for c in champs):
@@ -299,6 +303,8 @@ def maj_apercu(fiches):
     lignes = ["", MARQUEUR, ""]
     for f in fiches:
         etat = "prêt" if not f["raison"] else f["raison"]
+        if f.get("google"):
+            etat += f" · Google Flights montre {f['google']}\u00a0$ pour ces dates"
         lignes.append(f"- {f['titre']} : [fiche]({LIEN_FICHES}{f['id']}.html) · {etat}")
     FICHIER_APERCU.write_text(texte + "\n".join(lignes) + "\n", encoding="utf-8")
 
@@ -331,7 +337,7 @@ def main():
             (DOSSIER_COURRIELS / f"{p.stem}.html").write_text(courriel_html(a), encoding="utf-8")
             print(f"OK : aubaines/{base}.html et data/fiches-kit/{p.stem}.html")
         if (date.today() - date.fromisoformat(a["repere_le"])).days <= 3:
-            fiches.append({"id": p.stem, "raison": raison,
+            fiches.append({"id": p.stem, "raison": raison, "google": a.get("prix_google_detection"),
                            "titre": f'{a["origine"]["ville"]} → {a["destination"]["ville"]}, {px(a["prix"])} (-{a.get("rabais_pct", 0)} %)'})
     maj_apercu(fiches)
 
