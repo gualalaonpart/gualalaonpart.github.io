@@ -26,6 +26,10 @@ MOIS_COURT = ["janv.", "févr.", "mars", "avr.", "mai", "juin", "juil.",
               "août", "sept.", "oct.", "nov.", "déc."]
 
 
+# Séparateur « · » avec un peu d'espace de chaque côté
+SEP = "\u00a0\u00a0·\u00a0\u00a0"
+
+
 def e(texte):
     return html.escape(str(texte), quote=True)
 
@@ -184,13 +188,13 @@ def page_html(a):
             lignes.append(
                 '<div class="ligne"><div class="dates"><b>'
                 f'{e(date_courte(s["depart"]))} au {e(date_courte(s["retour"]))}</b>'
-                f'<div class="gris" style="font-size:13px">{duree} jours{(" · " + e(texte_escales(s.get("escales")))) if s.get("escales") is not None else ""}</div></div>'
+                f'<div class="gris" style="font-size:13px">{duree} jours{(SEP + e(texte_escales(s.get("escales")))) if s.get("escales") is not None else ""}</div></div>'
                 f'<div class="vu">Repéré le {e(date_courte(a["repere_le"]))}</div>'
                 f'<div class="p">{px(s["prix"])}</div>'
                 f'<a class="bouton" href="{e(lien)}" target="_blank" rel="noopener">Voir le vol</a></div>')
         ouvert = " open" if i == 0 else ""
         mois_html.append(
-            f'<details{ouvert}><summary><span><b>{MOIS[mois - 1].capitalize()} {annee}</b> · '
+            f'<details{ouvert}><summary><span><b>{MOIS[mois - 1].capitalize()} {annee}</b>{SEP}'
             f'{n} {"séjour" if n == 1 else "séjours"}</span></summary>{"".join(lignes)}</details>')
     photo_src = "../" + e(a.get("photo") or "remplacement.jpg")
     rabais = (f'<div>{e(a["rabais_pct"])} % sous le prix habituel repéré ({px(a["prix_habituel"])})</div>'
@@ -219,7 +223,7 @@ def page_html(a):
 <h1>{e(titre)}</h1>
 <div class="prix">{e(prix)} <small>aller-retour</small></div>
 {rabais}
-<div class="gris">{e(" · ".join(x for x in [escales_aubaine(a), compagnie_connue(a), "Prix repéré le " + date_longue(a['repere_le'])] if x))}</div>
+<div class="gris">{e(SEP.join(x for x in [escales_aubaine(a), compagnie_connue(a), "Prix repéré le " + date_longue(a['repere_le'])] if x))}</div>
 </div>
 </div>
 <section>
