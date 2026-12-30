@@ -27,8 +27,8 @@ FICHIER_CANDIDATS = RACINE / "data" / "memoire-aubaines.json"
 DOSSIER_AUBAINES = RACINE / "data" / "fiches-kit"
 
 MOIS_A_CHERCHER = 9        # nombre de mois de départ à explorer
-DUREE_MIN, DUREE_MAX = 7, 30   # durée des séjours gardés (jours)
-SEUIL_SOUS_NORMALE = 0.15  # un séjour est gardé s'il est 15 % sous la normale
+DUREE_MIN, DUREE_MAX = 3, 30   # durée des séjours gardés (jours)
+SEUIL_SOUS_NORMALE = 0.10  # un séjour est gardé s'il est 10 % sous la normale
 MAX_SEJOURS = 24
 MAX_BROUILLONS = 3         # nombre de brouillons préparés par jour (les plus gros rabais)
 GARDER_JOURS = 14          # les aubaines NON vérifiées plus vieilles sont effacées
