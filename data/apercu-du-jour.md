@@ -26,3 +26,7 @@ Les prix de Travelpayouts viennent d'une mémoire un peu ancienne : celui de Goo
 | 9 | Montréal → San José (SJO) | 569 $ | 696 $ | -18 % | 27 févr. au 6 mars 2027 | 2 | [Google Flights](https://www.google.com/travel/flights?tfs=GhoSCjIwMjctMDItMjdqBRIDWVVMcgUSA1NKTxoaEgoyMDI3LTAzLTA2agUSA1NKT3IFEgNZVUxAAUgBmAEB&hl=fr&curr=CAD) |
 | 10 | Montréal → Punta Cana (PUJ) | 359 $ | 439 $ | -18 % | 16 janv. au 2 févr. 2027 | 0 | [Google Flights](https://www.google.com/travel/flights?tfs=GhoSCjIwMjctMDEtMTZqBRIDWVVMcgUSA1BVShoaEgoyMDI3LTAyLTAyagUSA1BVSnIFEgNZVUxAAUgBmAEB&hl=fr&curr=CAD) |
 | 11 | Gatineau-Ottawa → Punta Cana (PUJ) | 528 $ | 630 $ | -16 % | 21 juil. au 28 juil. 2027 | 1 | [Google Flights](https://www.google.com/travel/flights?tfs=GhoSCjIwMjctMDctMjFqBRIDWU9XcgUSA1BVShoaEgoyMDI3LTA3LTI4agUSA1BVSnIFEgNZT1dAAUgBmAEB&hl=fr&curr=CAD) |
+
+## Jetons SerpApi
+
+Il te reste 231 jetons sur 250 ce mois-ci (au 2026-12-30). Les jetons reviennent à 250 le 2027-01-30.
