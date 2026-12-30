@@ -81,3 +81,5 @@ def main():
 
 if __name__ == "__main__":
     main()
+    import jetons
+    jetons.mettre_a_jour()
