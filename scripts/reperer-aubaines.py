@@ -85,9 +85,14 @@ def dates_fr(depart, retour):
     return f"{court(a)} {a.year} au {court(b)} {b.year}"
 
 
+def prix_courant(c):
+    """Prix courant : 75e centile de notre historique (médiane si absent)."""
+    return c.get("fourchette_haute") or c["mediane"]
+
+
 def pct_courant(c):
     """Rabais sous le prix courant (75e centile de notre historique), pour l'aperçu."""
-    ref = c.get("fourchette_haute") or c["mediane"]
+    ref = prix_courant(c)
     return f"-{max(0, round((1 - c['prix'] / ref) * 100))} %"
 
 
@@ -250,15 +255,15 @@ def main():
             "**Étape 1 : clique sur « Vérifier » pour voir le vrai prix dans Google Flights (gratuit).**",
             "**Étape 2 : dis-moi les numéros que tu prends** (ex. « je prends la 3 et la 10 »). Chaque aubaine choisie coûte environ 8 jetons.",
             "",
-            "| # | Trajet | Prix | Normale<br>(médiane) | Baisse | Sous le prix courant<br>(75e centile) | Dates | Escales | Source | Vérifier |",
-            "|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|",
+            "| # | Trajet | Prix | Normale<br>(médiane) | Baisse | Sous le prix courant<br>(75e centile) | Prix courant<br>(75e centile) | Dates | Escales | Source | Vérifier |",
+            "|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|",
         ]
         for c in candidats:
             note = " ⭐" if c["plus_bas_jamais_vu"] else ""
             verif = f"[Google Flights]({c['lien_google']})" if c["lien_google"] else ""
             lignes.append(
                 f"| {c['numero']} | {trajet(c)} | {px(c['prix'])} | "
-                f"{px(c['mediane'])} | -{c['baisse_pct']} %{note} | {pct_courant(c)} | "
+                f"{px(c['mediane'])} | -{c['baisse_pct']} %{note} | {pct_courant(c)} | {px(prix_courant(c))} | "
                 f"{dates_fr(c['depart'], c['retour'])} | {c['escales']} | {c.get('source', 'Travelpayouts')} | {verif} |")
         lignes += ["", "⭐ = plus bas prix de tout l'historique de cette route.",
                    "« Baisse » (sous la médiane) sert à trouver les aubaines. « Sous le prix courant » (75e centile de notre historique) est le rabais que la fiche affichera ; avec l'historique de Google, il sera calculé de nouveau.",
