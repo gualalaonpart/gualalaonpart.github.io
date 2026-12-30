@@ -85,7 +85,7 @@ def fetch_calendrier_google(cle, origine, dest, duree, escales=None):
     """Prix par date de départ (séjour de `duree` jours) selon Google Flights, via SerpApi.
     Une demande = une recherche du forfait gratuit (250 par mois)."""
     params = urllib.parse.urlencode({
-        "engine": "google_flights_calendar", "departure_id": origine, "arrival_id": AEROPORTS.get(dest, dest),
+        "engine": "google_flights_calendar", "departure_id": origine, "arrival_id": AEROPORTS.get(dest, dest).split(",")[0],
         "date_range_start": date.today().isoformat(),
         "date_range_end": (date.today() + timedelta(days=199)).isoformat(),
         "round_trip_days": duree, "type": 1, "currency": "CAD", "gl": "ca", "hl": "fr",
