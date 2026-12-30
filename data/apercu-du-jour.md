@@ -22,3 +22,15 @@
 - YUL → SJO : 569 $ (normale 696 $), -18 %
 - YUL → PUJ : 359 $ (normale 439 $), -18 %
 - YOW → PUJ : 528 $ (normale 630 $), -16 %
+
+## Jetons SerpApi
+
+Il te reste 234 jetons sur 250 ce mois-ci (au 2026-12-30).
+
+## Tes fiches pour Kit
+
+- Gatineau-Ottawa → Las Vegas, 414 $ (-37 %) : [fiche](https://github.com/gualalaonpart/gualalaonpart.github.io/blob/main/data/fiches-kit/yow-las-2026-12-30.html) · prix à vérifier dans Google Flights
+- Montréal → Medellín, 566 $ (-40 %) : [fiche](https://github.com/gualalaonpart/gualalaonpart.github.io/blob/main/data/fiches-kit/yul-mde-2026-12-30.html) · prix à vérifier dans Google Flights · Google Flights montre 567 $ pour ces dates
+- Montréal → Puerto Plata, 419 $ (-23 %) : [fiche](https://github.com/gualalaonpart/gualalaonpart.github.io/blob/main/data/fiches-kit/yul-pop-2026-12-30.html) · prix à vérifier dans Google Flights · Google Flights montre 419 $ pour ces dates
+- Montréal → Rio de Janeiro, 891 $ (-36 %) : [fiche](https://github.com/gualalaonpart/gualalaonpart.github.io/blob/main/data/fiches-kit/yul-rio-2026-12-30.html) · prix à vérifier dans Google Flights · Google Flights montre 1018 $ pour ces dates
+- Montréal → Shanghaï, 1 506 $ (-24 %) : [fiche](https://github.com/gualalaonpart/gualalaonpart.github.io/blob/main/data/fiches-kit/yul-sha-2026-12-30.html) · prix à vérifier dans Google Flights
