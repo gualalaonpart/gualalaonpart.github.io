@@ -92,6 +92,8 @@ def chercher_sejours(token, cand, vers_fetch=fetch_mois):
         except urllib.error.HTTPError as err:
             print(f"Erreur HTTP {err.code} : {origine}-{dest} {mois}")
             offres = []
+        prix_liste = sorted(o.get("price") for o in offres if o.get("price"))
+        print(f"  {origine}-{dest} {mois} : {len(offres)} offres" + (f", de {prix_liste[0]} $ à {prix_liste[-1]} $ (limite {round(limite)} $)" if prix_liste else ""))
         for o in offres:
             dep, ret = (o.get("departure_at") or "")[:10], (o.get("return_at") or "")[:10]
             prix = o.get("price")
