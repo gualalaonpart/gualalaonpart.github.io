@@ -143,6 +143,7 @@ details[open] summary::after{content:"−"}
 .ligne .p{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:18px}
 .bouton{display:inline-block;background:#d9a521;color:#2b2622;font-weight:700;font-size:14px;text-decoration:none;border-radius:8px;padding:12px 16px}
 .bouton:hover{background:#c5951a}
+.bouton.contour{display:block;text-align:center;background:transparent;border:2px solid #d9a521;margin-top:14px}
 .avis{font-size:12.5px;color:#5c5246}
 .expire{display:none;background:#f1e7d0;border:1px solid #d9a521;border-radius:10px;padding:12px 16px;margin-bottom:20px;font-weight:700}
 .copy{text-align:center;font-size:12px;color:#5c5246;margin:12px 0 0}
@@ -212,6 +213,7 @@ def page_html(a):
 <h2>Séjours repérés</h2>
 <div class="gris" style="margin-bottom:10px">Touche un mois pour voir les séjours repérés.</div>
 {"".join(mois_html)}
+<a class="bouton contour" href="https://www.google.com/travel/flights?q=Flights%20from%20{e(o["code"])}%20to%20{e(dest["code"])}&curr=CAD&hl=fr" target="_blank" rel="noopener">Voir d'autres dates dans Google Flights</a>
 </section>
 <p style="margin:16px 0 0;font-family:Arial,Helvetica,sans-serif;font-size:12px;line-height:1.5;color:#5c5246;text-align:center;">Prix repéré le {e(date_longue(a['repere_le']))}. Les prix changent rapidement et ne sont pas garantis : il est recommandé de vérifier le prix et les conditions avant de réserver. Certains liens peuvent être des liens d'affiliation.</p>
 <div class="legal">
