@@ -31,7 +31,7 @@ MOIS_A_CHERCHER = 9        # nombre de mois de départ à explorer
 DUREE_MIN, DUREE_MAX = 7, 30   # durée des séjours gardés (jours)
 SEUIL_SOUS_NORMALE = 0.15  # un séjour est gardé s'il est 15 % sous la normale
 MAX_SEJOURS = 200
-MAX_PAR_MOIS = 200         # pour varier les mois de départ (avril ET mai, par exemple)
+MAX_MOIS = 4               # on montre les 4 meilleurs mois de départ, pas tous         # pour varier les mois de départ (avril ET mai, par exemple)
 MAX_BROUILLONS = 5         # nombre de brouillons préparés par jour (les plus gros rabais)
 GARDER_JOURS = 14          # les aubaines NON vérifiées plus vieilles sont effacées
 PAUSE = 0.5
@@ -164,19 +164,16 @@ def chercher_sejours(token, cand, vers_fetch=fetch_mois):
                 trouves[cle_s] = {"depart": dep, "retour": ret, "prix": prix,
                                   "escales": None, "compagnie": "", "source": "google"}
     sejours = sorted(trouves.values(), key=lambda s: (s["depart"], s["retour"]))
-    if len(sejours) > MAX_SEJOURS:
-        par_prix = sorted(sejours, key=lambda s: s["prix"])
-        garder, compte = [], {}
-        for s in par_prix:   # d'abord les moins chers de chaque mois de départ
-            m = s["depart"][:7]
-            if compte.get(m, 0) < MAX_PAR_MOIS and len(garder) < MAX_SEJOURS:
-                garder.append(s); compte[m] = compte.get(m, 0) + 1
-        for s in par_prix:   # puis on complète avec les moins chers qui restent
-            if len(garder) >= MAX_SEJOURS:
-                break
-            if s not in garder:
-                garder.append(s)
-        sejours = sorted(garder, key=lambda s: (s["depart"], s["retour"]))
+    # On garde seulement les meilleurs mois de départ (jusqu'à MAX_MOIS, par prix le plus bas),
+    # et toujours le mois de l'aubaine repérée.
+    par_mois = {}
+    for s in sejours:
+        par_mois.setdefault(s["depart"][:7], []).append(s)
+    classes = sorted(par_mois, key=lambda m: min(s["prix"] for s in par_mois[m]))
+    mois_gardes = set(classes[:MAX_MOIS])
+    if cand.get("depart"):
+        mois_gardes.add(cand["depart"][:7])
+    sejours = [s for s in sejours if s["depart"][:7] in mois_gardes]
     return sejours
 
 

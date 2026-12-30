@@ -138,7 +138,12 @@ def main():
                     "escales": dl.get("stops"), "compagnie": dl.get("airline_code") or dl.get("airline"),
                     "jours_historique": len(historique), "source": "Google Flights",
                 })
-    candidats.sort(key=lambda c: c["baisse_pct"], reverse=True)
+    # Classement : le rabais compte d'abord. Un vol avec 2 escales ou plus perd 5 points par escale
+    # au-delà de la première : il passe devant seulement si son rabais est nettement meilleur.
+    def score(c):
+        e = c.get("escales")
+        return c["baisse_pct"] - 5 * max(0, (e if isinstance(e, int) else 0) - 1)
+    candidats.sort(key=score, reverse=True)
 
     SORTIE_JSON.write_text(
         json.dumps({"jour": aujourdhui, "candidats": candidats},
