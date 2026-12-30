@@ -8,87 +8,1029 @@
     "ville": "Rio de Janeiro",
     "pays": "Brésil"
   },
-  "prix": 891,
+  "prix": 793,
   "prix_habituel": 1383,
-  "rabais_pct": 36,
+  "rabais_pct": 32,
   "fourchette_basse": 1003,
   "fourchette_haute": 1383,
   "plus_bas_jamais_vu": true,
   "suivi_depuis": "2026-12-16",
-  "compagnie": "Air Canada",
+  "compagnie": "",
   "escales": 1,
-  "escales_max": false,
-  "prix_google_detection": 1018,
+  "escales_max": true,
+  "prix_google_detection": null,
   "repere_le": "2026-12-30",
   "description": "[À écrire]",
   "photo": "",
   "verifie": false,
   "sejours": [
     {
-      "depart": "2027-01-08",
-      "retour": "2027-01-17",
-      "prix": 1101,
+      "depart": "2027-01-03",
+      "retour": "2027-01-25",
+      "prix": 1152,
       "escales": null
     },
     {
-      "depart": "2027-01-15",
-      "retour": "2027-01-24",
-      "prix": 1101,
+      "depart": "2027-01-03",
+      "retour": "2027-01-29",
+      "prix": 1104,
       "escales": null
     },
     {
-      "depart": "2027-01-17",
-      "retour": "2027-01-26",
-      "prix": 1161,
+      "depart": "2027-01-03",
+      "retour": "2027-02-02",
+      "prix": 1104,
       "escales": null
     },
     {
-      "depart": "2027-01-18",
-      "retour": "2027-01-27",
+      "depart": "2027-01-05",
+      "retour": "2027-01-19",
+      "prix": 1152,
+      "escales": null
+    },
+    {
+      "depart": "2027-01-05",
+      "retour": "2027-01-23",
       "prix": 1153,
       "escales": null
     },
     {
-      "depart": "2027-01-19",
-      "retour": "2027-01-28",
-      "prix": 1166,
+      "depart": "2027-01-05",
+      "retour": "2027-01-27",
+      "prix": 1163,
       "escales": null
     },
     {
-      "depart": "2027-01-20",
-      "retour": "2027-01-29",
-      "prix": 900,
-      "escales": null
-    },
-    {
-      "depart": "2027-01-22",
+      "depart": "2027-01-05",
       "retour": "2027-01-31",
       "prix": 912,
       "escales": null
     },
     {
-      "depart": "2027-01-24",
+      "depart": "2027-01-05",
+      "retour": "2027-02-04",
+      "prix": 892,
+      "escales": null
+    },
+    {
+      "depart": "2027-01-06",
+      "retour": "2027-02-05",
+      "prix": 1064,
+      "escales": null
+    },
+    {
+      "depart": "2027-01-07",
+      "retour": "2027-01-17",
+      "prix": 1091,
+      "escales": null
+    },
+    {
+      "depart": "2027-01-07",
+      "retour": "2027-01-29",
+      "prix": 1053,
+      "escales": null
+    },
+    {
+      "depart": "2027-01-07",
       "retour": "2027-02-02",
-      "prix": 1153,
+      "prix": 1053,
       "escales": null
     },
     {
-      "depart": "2027-01-25",
-      "retour": "2027-02-03",
-      "prix": 1153,
+      "depart": "2027-01-08",
+      "retour": "2027-02-07",
+      "prix": 892,
       "escales": null
     },
     {
-      "depart": "2027-01-26",
+      "depart": "2027-01-09",
+      "retour": "2027-01-31",
+      "prix": 1121,
+      "escales": null
+    },
+    {
+      "depart": "2027-01-09",
+      "retour": "2027-02-04",
+      "prix": 1101,
+      "escales": null
+    },
+    {
+      "depart": "2027-01-12",
+      "retour": "2027-02-07",
+      "prix": 892,
+      "escales": null
+    },
+    {
+      "depart": "2027-01-12",
+      "retour": "2027-02-11",
+      "prix": 912,
+      "escales": null
+    },
+    {
+      "depart": "2027-01-13",
+      "retour": "2027-01-31",
+      "prix": 932,
+      "escales": null
+    },
+    {
+      "depart": "2027-01-13",
       "retour": "2027-02-04",
       "prix": 912,
       "escales": null
     },
     {
-      "depart": "2027-01-27",
+      "depart": "2027-01-13",
+      "retour": "2027-02-12",
+      "prix": 920,
+      "escales": null
+    },
+    {
+      "depart": "2027-01-14",
+      "retour": "2027-01-24",
+      "prix": 1091,
+      "escales": null
+    },
+    {
+      "depart": "2027-01-14",
+      "retour": "2027-02-05",
+      "prix": 908,
+      "escales": null
+    },
+    {
+      "depart": "2027-01-14",
+      "retour": "2027-02-09",
+      "prix": 908,
+      "escales": null
+    },
+    {
+      "depart": "2027-01-15",
+      "retour": "2027-01-29",
+      "prix": 880,
+      "escales": null
+    },
+    {
+      "depart": "2027-01-15",
+      "retour": "2027-02-02",
+      "prix": 880,
+      "escales": null
+    },
+    {
+      "depart": "2027-01-16",
+      "retour": "2027-02-07",
+      "prix": 892,
+      "escales": null
+    },
+    {
+      "depart": "2027-01-16",
+      "retour": "2027-02-11",
+      "prix": 912,
+      "escales": null
+    },
+    {
+      "depart": "2027-01-17",
+      "retour": "2027-01-24",
+      "prix": 1161,
+      "escales": null
+    },
+    {
+      "depart": "2027-01-17",
+      "retour": "2027-01-27",
+      "prix": 1161,
+      "escales": null
+    },
+    {
+      "depart": "2027-01-17",
+      "retour": "2027-01-31",
+      "prix": 1161,
+      "escales": null
+    },
+    {
+      "depart": "2027-01-17",
+      "retour": "2027-02-04",
+      "prix": 1161,
+      "escales": null
+    },
+    {
+      "depart": "2027-01-17",
+      "retour": "2027-02-08",
+      "prix": 1161,
+      "escales": null
+    },
+    {
+      "depart": "2027-01-17",
+      "retour": "2027-02-12",
+      "prix": 1077,
+      "escales": null
+    },
+    {
+      "depart": "2027-01-17",
+      "retour": "2027-02-16",
+      "prix": 1161,
+      "escales": null
+    },
+    {
+      "depart": "2027-01-18",
+      "retour": "2027-01-25",
+      "prix": 1152,
+      "escales": null
+    },
+    {
+      "depart": "2027-01-18",
+      "retour": "2027-01-28",
+      "prix": 1153,
+      "escales": null
+    },
+    {
+      "depart": "2027-01-18",
+      "retour": "2027-02-17",
+      "prix": 1075,
+      "escales": null
+    },
+    {
+      "depart": "2027-01-19",
+      "retour": "2027-01-29",
+      "prix": 900,
+      "escales": null
+    },
+    {
+      "depart": "2027-01-19",
+      "retour": "2027-02-02",
+      "prix": 900,
+      "escales": null
+    },
+    {
+      "depart": "2027-01-19",
+      "retour": "2027-02-18",
+      "prix": 969,
+      "escales": null
+    },
+    {
+      "depart": "2027-01-20",
+      "retour": "2027-01-27",
+      "prix": 1153,
+      "escales": null
+    },
+    {
+      "depart": "2027-01-20",
+      "retour": "2027-01-30",
+      "prix": 1153,
+      "escales": null
+    },
+    {
+      "depart": "2027-01-20",
+      "retour": "2027-02-03",
+      "prix": 1153,
+      "escales": null
+    },
+    {
+      "depart": "2027-01-20",
+      "retour": "2027-02-07",
+      "prix": 912,
+      "escales": null
+    },
+    {
+      "depart": "2027-01-20",
+      "retour": "2027-02-11",
+      "prix": 932,
+      "escales": null
+    },
+    {
+      "depart": "2027-01-20",
+      "retour": "2027-02-19",
+      "prix": 1012,
+      "escales": null
+    },
+    {
+      "depart": "2027-01-21",
+      "retour": "2027-01-28",
+      "prix": 1154,
+      "escales": null
+    },
+    {
+      "depart": "2027-01-21",
+      "retour": "2027-01-31",
+      "prix": 804,
+      "escales": null
+    },
+    {
+      "depart": "2027-01-21",
+      "retour": "2027-02-04",
+      "prix": 900,
+      "escales": null
+    },
+    {
+      "depart": "2027-01-21",
+      "retour": "2027-02-12",
+      "prix": 793,
+      "escales": null
+    },
+    {
+      "depart": "2027-01-21",
+      "retour": "2027-02-16",
+      "prix": 846,
+      "escales": null
+    },
+    {
+      "depart": "2027-01-22",
+      "retour": "2027-01-29",
+      "prix": 880,
+      "escales": null
+    },
+    {
+      "depart": "2027-01-22",
+      "retour": "2027-02-05",
+      "prix": 880,
+      "escales": null
+    },
+    {
+      "depart": "2027-01-22",
+      "retour": "2027-02-09",
+      "prix": 880,
+      "escales": null
+    },
+    {
+      "depart": "2027-01-22",
+      "retour": "2027-02-21",
+      "prix": 1034,
+      "escales": null
+    },
+    {
+      "depart": "2027-01-23",
+      "retour": "2027-01-30",
+      "prix": 1153,
+      "escales": null
+    },
+    {
+      "depart": "2027-01-23",
+      "retour": "2027-02-02",
+      "prix": 880,
+      "escales": null
+    },
+    {
+      "depart": "2027-01-23",
+      "retour": "2027-02-18",
+      "prix": 979,
+      "escales": null
+    },
+    {
+      "depart": "2027-01-23",
+      "retour": "2027-02-22",
+      "prix": 1075,
+      "escales": null
+    },
+    {
+      "depart": "2027-01-24",
+      "retour": "2027-01-31",
+      "prix": 1161,
+      "escales": null
+    },
+    {
+      "depart": "2027-01-24",
+      "retour": "2027-02-03",
+      "prix": 1161,
+      "escales": null
+    },
+    {
+      "depart": "2027-01-24",
+      "retour": "2027-02-07",
+      "prix": 1161,
+      "escales": null
+    },
+    {
+      "depart": "2027-01-24",
+      "retour": "2027-02-11",
+      "prix": 1172,
+      "escales": null
+    },
+    {
+      "depart": "2027-01-24",
+      "retour": "2027-02-15",
+      "prix": 1161,
+      "escales": null
+    },
+    {
+      "depart": "2027-01-24",
+      "retour": "2027-02-19",
+      "prix": 1161,
+      "escales": null
+    },
+    {
+      "depart": "2027-01-24",
+      "retour": "2027-02-23",
+      "prix": 1128,
+      "escales": null
+    },
+    {
+      "depart": "2027-01-25",
+      "retour": "2027-02-01",
+      "prix": 1161,
+      "escales": null
+    },
+    {
+      "depart": "2027-01-25",
+      "retour": "2027-02-04",
+      "prix": 1161,
+      "escales": null
+    },
+    {
+      "depart": "2027-01-25",
+      "retour": "2027-02-08",
+      "prix": 1161,
+      "escales": null
+    },
+    {
+      "depart": "2027-01-25",
+      "retour": "2027-02-12",
+      "prix": 1077,
+      "escales": null
+    },
+    {
+      "depart": "2027-01-25",
+      "retour": "2027-02-16",
+      "prix": 1161,
+      "escales": null
+    },
+    {
+      "depart": "2027-01-25",
+      "retour": "2027-02-20",
+      "prix": 1153,
+      "escales": null
+    },
+    {
+      "depart": "2027-01-25",
+      "retour": "2027-02-24",
+      "prix": 1153,
+      "escales": null
+    },
+    {
+      "depart": "2027-01-26",
+      "retour": "2027-02-02",
+      "prix": 900,
+      "escales": null
+    },
+    {
+      "depart": "2027-01-26",
       "retour": "2027-02-05",
       "prix": 900,
       "escales": null
+    },
+    {
+      "depart": "2027-01-26",
+      "retour": "2027-02-09",
+      "prix": 900,
+      "escales": null
+    },
+    {
+      "depart": "2027-01-26",
+      "retour": "2027-02-17",
+      "prix": 1075,
+      "escales": null
+    },
+    {
+      "depart": "2027-01-26",
+      "retour": "2027-02-21",
+      "prix": 1054,
+      "escales": null
+    },
+    {
+      "depart": "2027-01-26",
+      "retour": "2027-02-25",
+      "prix": 999,
+      "escales": null
+    },
+    {
+      "depart": "2027-01-27",
+      "retour": "2027-02-03",
+      "prix": 1161,
+      "escales": null
+    },
+    {
+      "depart": "2027-01-27",
+      "retour": "2027-02-06",
+      "prix": 1161,
+      "escales": null
+    },
+    {
+      "depart": "2027-01-27",
+      "retour": "2027-02-18",
+      "prix": 999,
+      "escales": null
+    },
+    {
+      "depart": "2027-01-27",
+      "retour": "2027-02-22",
+      "prix": 1128,
+      "escales": null
+    },
+    {
+      "depart": "2027-01-27",
+      "retour": "2027-02-26",
+      "prix": 982,
+      "escales": null
+    },
+    {
+      "depart": "2027-01-28",
+      "retour": "2027-02-04",
+      "prix": 1164,
+      "escales": null
+    },
+    {
+      "depart": "2027-01-28",
+      "retour": "2027-02-07",
+      "prix": 1164,
+      "escales": null
+    },
+    {
+      "depart": "2027-01-28",
+      "retour": "2027-02-19",
+      "prix": 1082,
+      "escales": null
+    },
+    {
+      "depart": "2027-01-28",
+      "retour": "2027-02-23",
+      "prix": 1128,
+      "escales": null
+    },
+    {
+      "depart": "2027-02-01",
+      "retour": "2027-02-11",
+      "prix": 1154,
+      "escales": null
+    },
+    {
+      "depart": "2027-02-01",
+      "retour": "2027-02-19",
+      "prix": 1058,
+      "escales": null
+    },
+    {
+      "depart": "2027-02-07",
+      "retour": "2027-02-17",
+      "prix": 1128,
+      "escales": null
+    },
+    {
+      "depart": "2027-02-07",
+      "retour": "2027-03-01",
+      "prix": 1128,
+      "escales": null
+    },
+    {
+      "depart": "2027-02-08",
+      "retour": "2027-02-18",
+      "prix": 937,
+      "escales": null
+    },
+    {
+      "depart": "2027-02-08",
+      "retour": "2027-02-26",
+      "prix": 951,
+      "escales": null
+    },
+    {
+      "depart": "2027-02-09",
+      "retour": "2027-02-16",
+      "prix": 1121,
+      "escales": null
+    },
+    {
+      "depart": "2027-02-09",
+      "retour": "2027-02-19",
+      "prix": 1146,
+      "escales": null
+    },
+    {
+      "depart": "2027-02-10",
+      "retour": "2027-02-28",
+      "prix": 1158,
+      "escales": null
+    },
+    {
+      "depart": "2027-02-10",
+      "retour": "2027-03-12",
+      "prix": 1116,
+      "escales": null
+    },
+    {
+      "depart": "2027-02-11",
+      "retour": "2027-02-18",
+      "prix": 937,
+      "escales": null
+    },
+    {
+      "depart": "2027-02-11",
+      "retour": "2027-02-21",
+      "prix": 1022,
+      "escales": null
+    },
+    {
+      "depart": "2027-02-11",
+      "retour": "2027-02-25",
+      "prix": 967,
+      "escales": null
+    },
+    {
+      "depart": "2027-02-11",
+      "retour": "2027-03-05",
+      "prix": 981,
+      "escales": null
+    },
+    {
+      "depart": "2027-02-12",
+      "retour": "2027-02-19",
+      "prix": 992,
+      "escales": null
+    },
+    {
+      "depart": "2027-02-12",
+      "retour": "2027-02-26",
+      "prix": 962,
+      "escales": null
+    },
+    {
+      "depart": "2027-02-14",
+      "retour": "2027-02-28",
+      "prix": 1128,
+      "escales": null
+    },
+    {
+      "depart": "2027-02-14",
+      "retour": "2027-03-04",
+      "prix": 1128,
+      "escales": null
+    },
+    {
+      "depart": "2027-02-14",
+      "retour": "2027-03-12",
+      "prix": 1128,
+      "escales": null
+    },
+    {
+      "depart": "2027-02-14",
+      "retour": "2027-03-16",
+      "prix": 1128,
+      "escales": null
+    },
+    {
+      "depart": "2027-02-15",
+      "retour": "2027-02-25",
+      "prix": 1081,
+      "escales": null
+    },
+    {
+      "depart": "2027-02-15",
+      "retour": "2027-03-05",
+      "prix": 1095,
+      "escales": null
+    },
+    {
+      "depart": "2027-02-15",
+      "retour": "2027-03-17",
+      "prix": 1174,
+      "escales": null
+    },
+    {
+      "depart": "2027-02-16",
+      "retour": "2027-02-23",
+      "prix": 1128,
+      "escales": null
+    },
+    {
+      "depart": "2027-02-16",
+      "retour": "2027-02-26",
+      "prix": 1019,
+      "escales": null
+    },
+    {
+      "depart": "2027-02-16",
+      "retour": "2027-03-02",
+      "prix": 1128,
+      "escales": null
+    },
+    {
+      "depart": "2027-02-16",
+      "retour": "2027-03-10",
+      "prix": 1128,
+      "escales": null
+    },
+    {
+      "depart": "2027-02-16",
+      "retour": "2027-03-14",
+      "prix": 1128,
+      "escales": null
+    },
+    {
+      "depart": "2027-02-16",
+      "retour": "2027-03-18",
+      "prix": 1133,
+      "escales": null
+    },
+    {
+      "depart": "2027-02-17",
+      "retour": "2027-02-24",
+      "prix": 1152,
+      "escales": null
+    },
+    {
+      "depart": "2027-02-17",
+      "retour": "2027-03-03",
+      "prix": 1128,
+      "escales": null
+    },
+    {
+      "depart": "2027-02-17",
+      "retour": "2027-03-11",
+      "prix": 1128,
+      "escales": null
+    },
+    {
+      "depart": "2027-02-17",
+      "retour": "2027-03-15",
+      "prix": 1128,
+      "escales": null
+    },
+    {
+      "depart": "2027-02-17",
+      "retour": "2027-03-19",
+      "prix": 1019,
+      "escales": null
+    },
+    {
+      "depart": "2027-02-18",
+      "retour": "2027-02-25",
+      "prix": 1024,
+      "escales": null
+    },
+    {
+      "depart": "2027-02-18",
+      "retour": "2027-02-28",
+      "prix": 1049,
+      "escales": null
+    },
+    {
+      "depart": "2027-02-18",
+      "retour": "2027-03-04",
+      "prix": 1128,
+      "escales": null
+    },
+    {
+      "depart": "2027-02-18",
+      "retour": "2027-03-12",
+      "prix": 877,
+      "escales": null
+    },
+    {
+      "depart": "2027-02-18",
+      "retour": "2027-03-16",
+      "prix": 1128,
+      "escales": null
+    },
+    {
+      "depart": "2027-02-19",
+      "retour": "2027-02-26",
+      "prix": 1044,
+      "escales": null
+    },
+    {
+      "depart": "2027-02-19",
+      "retour": "2027-03-01",
+      "prix": 1161,
+      "escales": null
+    },
+    {
+      "depart": "2027-02-19",
+      "retour": "2027-03-05",
+      "prix": 1074,
+      "escales": null
+    },
+    {
+      "depart": "2027-02-19",
+      "retour": "2027-03-09",
+      "prix": 1161,
+      "escales": null
+    },
+    {
+      "depart": "2027-02-19",
+      "retour": "2027-03-13",
+      "prix": 1161,
+      "escales": null
+    },
+    {
+      "depart": "2027-02-19",
+      "retour": "2027-03-17",
+      "prix": 1161,
+      "escales": null
+    },
+    {
+      "depart": "2027-02-20",
+      "retour": "2027-02-27",
+      "prix": 1161,
+      "escales": null
+    },
+    {
+      "depart": "2027-02-20",
+      "retour": "2027-03-02",
+      "prix": 1075,
+      "escales": null
+    },
+    {
+      "depart": "2027-02-20",
+      "retour": "2027-03-10",
+      "prix": 1128,
+      "escales": null
+    },
+    {
+      "depart": "2027-02-20",
+      "retour": "2027-03-14",
+      "prix": 1128,
+      "escales": null
+    },
+    {
+      "depart": "2027-02-20",
+      "retour": "2027-03-18",
+      "prix": 1152,
+      "escales": null
+    },
+    {
+      "depart": "2027-02-20",
+      "retour": "2027-03-22",
+      "prix": 1153,
+      "escales": null
+    },
+    {
+      "depart": "2027-02-21",
+      "retour": "2027-02-28",
+      "prix": 1043,
+      "escales": null
+    },
+    {
+      "depart": "2027-02-21",
+      "retour": "2027-03-03",
+      "prix": 1097,
+      "escales": null
+    },
+    {
+      "depart": "2027-02-21",
+      "retour": "2027-03-07",
+      "prix": 1161,
+      "escales": null
+    },
+    {
+      "depart": "2027-02-21",
+      "retour": "2027-03-11",
+      "prix": 1097,
+      "escales": null
+    },
+    {
+      "depart": "2027-02-21",
+      "retour": "2027-03-15",
+      "prix": 1097,
+      "escales": null
+    },
+    {
+      "depart": "2027-02-21",
+      "retour": "2027-03-19",
+      "prix": 1121,
+      "escales": null
+    },
+    {
+      "depart": "2027-02-21",
+      "retour": "2027-03-23",
+      "prix": 1121,
+      "escales": null
+    },
+    {
+      "depart": "2027-02-22",
+      "retour": "2027-03-01",
+      "prix": 1043,
+      "escales": null
+    },
+    {
+      "depart": "2027-02-22",
+      "retour": "2027-03-04",
+      "prix": 1043,
+      "escales": null
+    },
+    {
+      "depart": "2027-02-22",
+      "retour": "2027-03-08",
+      "prix": 1161,
+      "escales": null
+    },
+    {
+      "depart": "2027-02-22",
+      "retour": "2027-03-12",
+      "prix": 1043,
+      "escales": null
+    },
+    {
+      "depart": "2027-02-22",
+      "retour": "2027-03-16",
+      "prix": 1043,
+      "escales": null
+    },
+    {
+      "depart": "2027-02-22",
+      "retour": "2027-03-20",
+      "prix": 1128,
+      "escales": null
+    },
+    {
+      "depart": "2027-02-22",
+      "retour": "2027-03-24",
+      "prix": 1121,
+      "escales": null
+    },
+    {
+      "depart": "2027-02-23",
+      "retour": "2027-03-02",
+      "prix": 1097,
+      "escales": null
+    },
+    {
+      "depart": "2027-02-23",
+      "retour": "2027-03-05",
+      "prix": 1171,
+      "escales": null
+    },
+    {
+      "depart": "2027-02-23",
+      "retour": "2027-03-09",
+      "prix": 1161,
+      "escales": null
+    },
+    {
+      "depart": "2027-02-23",
+      "retour": "2027-03-13",
+      "prix": 1161,
+      "escales": null
+    },
+    {
+      "depart": "2027-02-23",
+      "retour": "2027-03-17",
+      "prix": 1019,
+      "escales": null
+    },
+    {
+      "depart": "2027-02-23",
+      "retour": "2027-03-21",
+      "prix": 1153,
+      "escales": null
+    },
+    {
+      "depart": "2027-02-23",
+      "retour": "2027-03-25",
+      "prix": 1161,
+      "escales": null
+    },
+    {
+      "depart": "2027-02-24",
+      "retour": "2027-03-03",
+      "prix": 1050,
+      "escales": null
+    },
+    {
+      "depart": "2027-02-24",
+      "retour": "2027-03-10",
+      "prix": 1050,
+      "escales": null
+    },
+    {
+      "depart": "2027-02-24",
+      "retour": "2027-03-14",
+      "prix": 1050,
+      "escales": null
+    },
+    {
+      "depart": "2027-02-24",
+      "retour": "2027-03-18",
+      "prix": 1128,
+      "escales": null
+    },
+    {
+      "depart": "2027-02-24",
+      "retour": "2027-03-22",
+      "prix": 1128,
+      "escales": null
+    },
+    {
+      "depart": "2027-02-24",
+      "retour": "2027-03-26",
+      "prix": 1161,
+      "escales": null
+    },
+    {
+      "depart": "2027-02-27",
+      "retour": "2027-03-09",
+      "prix": 1095,
+      "escales": 1
+    },
+    {
+      "depart": "2027-02-28",
+      "retour": "2027-03-10",
+      "prix": 1137,
+      "escales": 1
     },
     {
       "depart": "2027-03-01",
@@ -97,352 +1039,2700 @@
       "escales": 1
     },
     {
-      "depart": "2027-03-02",
+      "depart": "2027-03-01",
       "retour": "2027-03-11",
-      "prix": 1151,
+      "prix": 1153,
+      "escales": null
+    },
+    {
+      "depart": "2027-03-01",
+      "retour": "2027-03-19",
+      "prix": 1123,
+      "escales": null
+    },
+    {
+      "depart": "2027-03-02",
+      "retour": "2027-03-12",
+      "prix": 1122,
+      "escales": null
+    },
+    {
+      "depart": "2027-03-02",
+      "retour": "2027-03-16",
+      "prix": 1019,
+      "escales": null
+    },
+    {
+      "depart": "2027-03-02",
+      "retour": "2027-03-24",
+      "prix": 1019,
       "escales": null
     },
     {
       "depart": "2027-03-03",
-      "retour": "2027-03-12",
-      "prix": 1020,
+      "retour": "2027-03-10",
+      "prix": 1050,
       "escales": null
     },
     {
-      "depart": "2027-03-04",
-      "retour": "2027-03-13",
-      "prix": 1161,
-      "escales": null
-    },
-    {
-      "depart": "2027-03-05",
-      "retour": "2027-03-14",
-      "prix": 1020,
-      "escales": null
-    },
-    {
-      "depart": "2027-03-06",
-      "retour": "2027-03-15",
-      "prix": 1020,
-      "escales": null
-    },
-    {
-      "depart": "2027-03-07",
-      "retour": "2027-03-16",
-      "prix": 1013,
-      "escales": null
-    },
-    {
-      "depart": "2027-03-08",
+      "depart": "2027-03-03",
       "retour": "2027-03-17",
-      "prix": 1020,
+      "prix": 1050,
       "escales": null
     },
     {
-      "depart": "2027-03-09",
-      "retour": "2027-03-18",
-      "prix": 1153,
-      "escales": null
-    },
-    {
-      "depart": "2027-03-10",
-      "retour": "2027-03-19",
-      "prix": 1146,
-      "escales": null
-    },
-    {
-      "depart": "2027-03-12",
+      "depart": "2027-03-03",
       "retour": "2027-03-21",
-      "prix": 1153,
+      "prix": 1121,
       "escales": null
     },
     {
-      "depart": "2027-03-13",
-      "retour": "2027-03-22",
-      "prix": 1161,
-      "escales": null
-    },
-    {
-      "depart": "2027-03-14",
-      "retour": "2027-03-23",
-      "prix": 1161,
-      "escales": null
-    },
-    {
-      "depart": "2027-03-15",
-      "retour": "2027-03-24",
-      "prix": 1153,
-      "escales": null
-    },
-    {
-      "depart": "2027-03-16",
+      "depart": "2027-03-03",
       "retour": "2027-03-25",
-      "prix": 1151,
+      "prix": 1128,
       "escales": null
     },
     {
-      "depart": "2027-03-17",
-      "retour": "2027-03-26",
-      "prix": 1146,
-      "escales": null
-    },
-    {
-      "depart": "2027-03-20",
-      "retour": "2027-03-29",
-      "prix": 1169,
-      "escales": null
-    },
-    {
-      "depart": "2027-03-21",
-      "retour": "2027-03-30",
-      "prix": 1151,
-      "escales": null
-    },
-    {
-      "depart": "2027-03-24",
+      "depart": "2027-03-03",
       "retour": "2027-04-02",
       "prix": 1141,
       "escales": null
     },
     {
-      "depart": "2027-03-26",
-      "retour": "2027-04-04",
+      "depart": "2027-03-04",
+      "retour": "2027-03-11",
+      "prix": 1050,
+      "escales": null
+    },
+    {
+      "depart": "2027-03-04",
+      "retour": "2027-03-14",
+      "prix": 1050,
+      "escales": null
+    },
+    {
+      "depart": "2027-03-04",
+      "retour": "2027-03-18",
+      "prix": 1121,
+      "escales": null
+    },
+    {
+      "depart": "2027-03-04",
+      "retour": "2027-03-22",
       "prix": 1113,
+      "escales": null
+    },
+    {
+      "depart": "2027-03-04",
+      "retour": "2027-03-26",
+      "prix": 1008,
+      "escales": null
+    },
+    {
+      "depart": "2027-03-05",
+      "retour": "2027-03-12",
+      "prix": 1050,
+      "escales": null
+    },
+    {
+      "depart": "2027-03-05",
+      "retour": "2027-03-15",
+      "prix": 1050,
+      "escales": null
+    },
+    {
+      "depart": "2027-03-05",
+      "retour": "2027-03-19",
+      "prix": 1128,
+      "escales": null
+    },
+    {
+      "depart": "2027-03-05",
+      "retour": "2027-03-23",
+      "prix": 1017,
+      "escales": null
+    },
+    {
+      "depart": "2027-03-05",
+      "retour": "2027-03-31",
+      "prix": 1151,
+      "escales": null
+    },
+    {
+      "depart": "2027-03-05",
+      "retour": "2027-04-04",
+      "prix": 1050,
+      "escales": null
+    },
+    {
+      "depart": "2027-03-06",
+      "retour": "2027-03-13",
+      "prix": 1151,
+      "escales": null
+    },
+    {
+      "depart": "2027-03-06",
+      "retour": "2027-03-16",
+      "prix": 1017,
+      "escales": null
+    },
+    {
+      "depart": "2027-03-06",
+      "retour": "2027-03-20",
+      "prix": 1128,
+      "escales": null
+    },
+    {
+      "depart": "2027-03-06",
+      "retour": "2027-03-24",
+      "prix": 1017,
+      "escales": null
+    },
+    {
+      "depart": "2027-03-06",
+      "retour": "2027-04-05",
+      "prix": 1050,
+      "escales": null
+    },
+    {
+      "depart": "2027-03-07",
+      "retour": "2027-03-14",
+      "prix": 1050,
+      "escales": null
+    },
+    {
+      "depart": "2027-03-07",
+      "retour": "2027-03-17",
+      "prix": 1017,
+      "escales": null
+    },
+    {
+      "depart": "2027-03-07",
+      "retour": "2027-03-21",
+      "prix": 1017,
+      "escales": null
+    },
+    {
+      "depart": "2027-03-07",
+      "retour": "2027-03-25",
+      "prix": 1121,
+      "escales": null
+    },
+    {
+      "depart": "2027-03-07",
+      "retour": "2027-04-02",
+      "prix": 1117,
+      "escales": null
+    },
+    {
+      "depart": "2027-03-07",
+      "retour": "2027-04-06",
+      "prix": 1050,
+      "escales": null
+    },
+    {
+      "depart": "2027-03-08",
+      "retour": "2027-03-15",
+      "prix": 1050,
+      "escales": null
+    },
+    {
+      "depart": "2027-03-08",
+      "retour": "2027-03-18",
+      "prix": 1128,
+      "escales": null
+    },
+    {
+      "depart": "2027-03-08",
+      "retour": "2027-03-22",
+      "prix": 1128,
+      "escales": null
+    },
+    {
+      "depart": "2027-03-08",
+      "retour": "2027-03-26",
+      "prix": 1123,
+      "escales": null
+    },
+    {
+      "depart": "2027-03-08",
+      "retour": "2027-04-07",
+      "prix": 1050,
+      "escales": null
+    },
+    {
+      "depart": "2027-03-09",
+      "retour": "2027-03-16",
+      "prix": 1075,
+      "escales": null
+    },
+    {
+      "depart": "2027-03-09",
+      "retour": "2027-03-19",
+      "prix": 1122,
+      "escales": null
+    },
+    {
+      "depart": "2027-03-09",
+      "retour": "2027-03-23",
+      "prix": 1017,
+      "escales": null
+    },
+    {
+      "depart": "2027-03-09",
+      "retour": "2027-03-31",
+      "prix": 1151,
+      "escales": null
+    },
+    {
+      "depart": "2027-03-09",
+      "retour": "2027-04-04",
+      "prix": 1128,
+      "escales": null
+    },
+    {
+      "depart": "2027-03-09",
+      "retour": "2027-04-08",
+      "prix": 1128,
+      "escales": null
+    },
+    {
+      "depart": "2027-03-10",
+      "retour": "2027-03-17",
+      "prix": 1075,
+      "escales": null
+    },
+    {
+      "depart": "2027-03-10",
+      "retour": "2027-03-24",
+      "prix": 1153,
+      "escales": null
+    },
+    {
+      "depart": "2027-03-10",
+      "retour": "2027-04-05",
+      "prix": 1128,
+      "escales": null
+    },
+    {
+      "depart": "2027-03-10",
+      "retour": "2027-04-09",
+      "prix": 1075,
+      "escales": null
+    },
+    {
+      "depart": "2027-03-11",
+      "retour": "2027-03-18",
+      "prix": 1121,
+      "escales": null
+    },
+    {
+      "depart": "2027-03-11",
+      "retour": "2027-03-21",
+      "prix": 1146,
+      "escales": null
+    },
+    {
+      "depart": "2027-03-11",
+      "retour": "2027-03-25",
+      "prix": 1121,
+      "escales": null
+    },
+    {
+      "depart": "2027-03-11",
+      "retour": "2027-04-02",
+      "prix": 873,
+      "escales": null
+    },
+    {
+      "depart": "2027-03-11",
+      "retour": "2027-04-06",
+      "prix": 1128,
+      "escales": null
+    },
+    {
+      "depart": "2027-03-11",
+      "retour": "2027-04-10",
+      "prix": 1128,
+      "escales": null
+    },
+    {
+      "depart": "2027-03-12",
+      "retour": "2027-03-19",
+      "prix": 1152,
+      "escales": null
+    },
+    {
+      "depart": "2027-03-12",
+      "retour": "2027-03-22",
+      "prix": 1153,
+      "escales": null
+    },
+    {
+      "depart": "2027-03-12",
+      "retour": "2027-03-26",
+      "prix": 1171,
+      "escales": null
+    },
+    {
+      "depart": "2027-03-12",
+      "retour": "2027-04-07",
+      "prix": 1128,
+      "escales": null
+    },
+    {
+      "depart": "2027-03-12",
+      "retour": "2027-04-11",
+      "prix": 1128,
+      "escales": null
+    },
+    {
+      "depart": "2027-03-13",
+      "retour": "2027-03-23",
+      "prix": 1161,
+      "escales": null
+    },
+    {
+      "depart": "2027-03-13",
+      "retour": "2027-03-31",
+      "prix": 1161,
+      "escales": null
+    },
+    {
+      "depart": "2027-03-13",
+      "retour": "2027-04-04",
+      "prix": 1128,
+      "escales": null
+    },
+    {
+      "depart": "2027-03-13",
+      "retour": "2027-04-08",
+      "prix": 1128,
+      "escales": null
+    },
+    {
+      "depart": "2027-03-13",
+      "retour": "2027-04-12",
+      "prix": 1128,
+      "escales": null
+    },
+    {
+      "depart": "2027-03-14",
+      "retour": "2027-03-21",
+      "prix": 1081,
+      "escales": null
+    },
+    {
+      "depart": "2027-03-14",
+      "retour": "2027-03-24",
+      "prix": 1151,
+      "escales": null
+    },
+    {
+      "depart": "2027-03-14",
+      "retour": "2027-04-05",
+      "prix": 1128,
+      "escales": null
+    },
+    {
+      "depart": "2027-03-14",
+      "retour": "2027-04-09",
+      "prix": 1117,
+      "escales": null
+    },
+    {
+      "depart": "2027-03-14",
+      "retour": "2027-04-13",
+      "prix": 1128,
+      "escales": null
+    },
+    {
+      "depart": "2027-03-15",
+      "retour": "2027-03-22",
+      "prix": 1153,
+      "escales": null
+    },
+    {
+      "depart": "2027-03-15",
+      "retour": "2027-03-25",
+      "prix": 1153,
+      "escales": null
+    },
+    {
+      "depart": "2027-03-15",
+      "retour": "2027-04-02",
+      "prix": 1120,
+      "escales": null
+    },
+    {
+      "depart": "2027-03-15",
+      "retour": "2027-04-06",
+      "prix": 1128,
+      "escales": null
+    },
+    {
+      "depart": "2027-03-15",
+      "retour": "2027-04-10",
+      "prix": 1075,
+      "escales": null
+    },
+    {
+      "depart": "2027-03-15",
+      "retour": "2027-04-14",
+      "prix": 1075,
+      "escales": null
+    },
+    {
+      "depart": "2027-03-16",
+      "retour": "2027-03-23",
+      "prix": 1017,
+      "escales": null
+    },
+    {
+      "depart": "2027-03-16",
+      "retour": "2027-03-26",
+      "prix": 1017,
+      "escales": null
+    },
+    {
+      "depart": "2027-03-16",
+      "retour": "2027-04-07",
+      "prix": 1017,
+      "escales": null
+    },
+    {
+      "depart": "2027-03-16",
+      "retour": "2027-04-15",
+      "prix": 1158,
+      "escales": null
+    },
+    {
+      "depart": "2027-03-17",
+      "retour": "2027-03-24",
+      "prix": 1153,
+      "escales": null
+    },
+    {
+      "depart": "2027-03-17",
+      "retour": "2027-04-04",
+      "prix": 1128,
+      "escales": null
+    },
+    {
+      "depart": "2027-03-17",
+      "retour": "2027-04-08",
+      "prix": 1128,
+      "escales": null
+    },
+    {
+      "depart": "2027-03-17",
+      "retour": "2027-04-12",
+      "prix": 1075,
+      "escales": null
+    },
+    {
+      "depart": "2027-03-17",
+      "retour": "2027-04-16",
+      "prix": 1141,
+      "escales": null
+    },
+    {
+      "depart": "2027-03-18",
+      "retour": "2027-03-25",
+      "prix": 1121,
+      "escales": null
+    },
+    {
+      "depart": "2027-03-18",
+      "retour": "2027-04-05",
+      "prix": 1097,
+      "escales": null
+    },
+    {
+      "depart": "2027-03-18",
+      "retour": "2027-04-09",
+      "prix": 873,
+      "escales": null
+    },
+    {
+      "depart": "2027-03-18",
+      "retour": "2027-04-13",
+      "prix": 1043,
+      "escales": null
+    },
+    {
+      "depart": "2027-03-19",
+      "retour": "2027-03-26",
+      "prix": 1017,
+      "escales": null
+    },
+    {
+      "depart": "2027-03-19",
+      "retour": "2027-04-02",
+      "prix": 1117,
+      "escales": null
+    },
+    {
+      "depart": "2027-03-19",
+      "retour": "2027-04-14",
+      "prix": 1151,
+      "escales": null
+    },
+    {
+      "depart": "2027-03-20",
+      "retour": "2027-03-30",
+      "prix": 1151,
+      "escales": null
+    },
+    {
+      "depart": "2027-03-20",
+      "retour": "2027-04-07",
+      "prix": 1017,
+      "escales": null
+    },
+    {
+      "depart": "2027-03-20",
+      "retour": "2027-04-11",
+      "prix": 1097,
+      "escales": null
+    },
+    {
+      "depart": "2027-03-20",
+      "retour": "2027-04-15",
+      "prix": 1097,
+      "escales": null
+    },
+    {
+      "depart": "2027-03-20",
+      "retour": "2027-04-19",
+      "prix": 1035,
+      "escales": null
+    },
+    {
+      "depart": "2027-03-21",
+      "retour": "2027-03-31",
+      "prix": 1151,
+      "escales": null
+    },
+    {
+      "depart": "2027-03-21",
+      "retour": "2027-04-04",
+      "prix": 1050,
+      "escales": null
+    },
+    {
+      "depart": "2027-03-21",
+      "retour": "2027-04-08",
+      "prix": 1050,
+      "escales": null
+    },
+    {
+      "depart": "2027-03-21",
+      "retour": "2027-04-12",
+      "prix": 1050,
+      "escales": null
+    },
+    {
+      "depart": "2027-03-21",
+      "retour": "2027-04-16",
+      "prix": 1050,
+      "escales": null
+    },
+    {
+      "depart": "2027-03-21",
+      "retour": "2027-04-20",
+      "prix": 1043,
+      "escales": null
+    },
+    {
+      "depart": "2027-03-22",
+      "retour": "2027-04-05",
+      "prix": 1050,
+      "escales": null
+    },
+    {
+      "depart": "2027-03-22",
+      "retour": "2027-04-09",
+      "prix": 997,
+      "escales": null
+    },
+    {
+      "depart": "2027-03-22",
+      "retour": "2027-04-13",
+      "prix": 997,
+      "escales": null
+    },
+    {
+      "depart": "2027-03-22",
+      "retour": "2027-04-21",
+      "prix": 1050,
+      "escales": null
+    },
+    {
+      "depart": "2027-03-23",
+      "retour": "2027-03-30",
+      "prix": 1151,
+      "escales": null
+    },
+    {
+      "depart": "2027-03-23",
+      "retour": "2027-04-02",
+      "prix": 1117,
+      "escales": null
+    },
+    {
+      "depart": "2027-03-23",
+      "retour": "2027-04-06",
+      "prix": 1017,
+      "escales": null
+    },
+    {
+      "depart": "2027-03-23",
+      "retour": "2027-04-10",
+      "prix": 997,
+      "escales": null
+    },
+    {
+      "depart": "2027-03-23",
+      "retour": "2027-04-14",
+      "prix": 997,
+      "escales": null
+    },
+    {
+      "depart": "2027-03-23",
+      "retour": "2027-04-22",
+      "prix": 997,
+      "escales": null
+    },
+    {
+      "depart": "2027-03-24",
+      "retour": "2027-04-07",
+      "prix": 1128,
+      "escales": null
+    },
+    {
+      "depart": "2027-03-24",
+      "retour": "2027-04-11",
+      "prix": 1075,
+      "escales": null
+    },
+    {
+      "depart": "2027-03-24",
+      "retour": "2027-04-15",
+      "prix": 1075,
+      "escales": null
+    },
+    {
+      "depart": "2027-03-24",
+      "retour": "2027-04-19",
+      "prix": 1128,
+      "escales": null
+    },
+    {
+      "depart": "2027-03-24",
+      "retour": "2027-04-23",
+      "prix": 1075,
+      "escales": null
+    },
+    {
+      "depart": "2027-03-25",
+      "retour": "2027-04-04",
+      "prix": 1128,
+      "escales": null
+    },
+    {
+      "depart": "2027-03-25",
+      "retour": "2027-04-08",
+      "prix": 1128,
+      "escales": null
+    },
+    {
+      "depart": "2027-03-25",
+      "retour": "2027-04-12",
+      "prix": 1128,
+      "escales": null
+    },
+    {
+      "depart": "2027-03-25",
+      "retour": "2027-04-16",
+      "prix": 873,
+      "escales": null
+    },
+    {
+      "depart": "2027-03-25",
+      "retour": "2027-04-20",
+      "prix": 1075,
+      "escales": null
+    },
+    {
+      "depart": "2027-03-25",
+      "retour": "2027-04-24",
+      "prix": 1075,
+      "escales": null
+    },
+    {
+      "depart": "2027-03-26",
+      "retour": "2027-04-02",
+      "prix": 1135,
+      "escales": null
+    },
+    {
+      "depart": "2027-03-26",
+      "retour": "2027-04-05",
+      "prix": 1128,
+      "escales": null
+    },
+    {
+      "depart": "2027-03-26",
+      "retour": "2027-04-09",
+      "prix": 1075,
+      "escales": null
+    },
+    {
+      "depart": "2027-03-26",
+      "retour": "2027-04-13",
+      "prix": 1075,
+      "escales": null
+    },
+    {
+      "depart": "2027-03-26",
+      "retour": "2027-04-21",
+      "prix": 1128,
+      "escales": null
+    },
+    {
+      "depart": "2027-03-26",
+      "retour": "2027-04-25",
+      "prix": 1128,
       "escales": null
     },
     {
       "depart": "2027-03-27",
-      "retour": "2027-04-05",
-      "prix": 1113,
+      "retour": "2027-04-06",
+      "prix": 1128,
+      "escales": null
+    },
+    {
+      "depart": "2027-03-27",
+      "retour": "2027-04-10",
+      "prix": 1075,
+      "escales": null
+    },
+    {
+      "depart": "2027-03-27",
+      "retour": "2027-04-14",
+      "prix": 1075,
+      "escales": null
+    },
+    {
+      "depart": "2027-03-27",
+      "retour": "2027-04-22",
+      "prix": 1075,
+      "escales": null
+    },
+    {
+      "depart": "2027-03-27",
+      "retour": "2027-04-26",
+      "prix": 1128,
       "escales": null
     },
     {
       "depart": "2027-03-28",
-      "retour": "2027-04-06",
-      "prix": 1113,
+      "retour": "2027-04-04",
+      "prix": 1128,
+      "escales": null
+    },
+    {
+      "depart": "2027-03-28",
+      "retour": "2027-04-07",
+      "prix": 1128,
+      "escales": null
+    },
+    {
+      "depart": "2027-03-28",
+      "retour": "2027-04-11",
+      "prix": 1075,
+      "escales": null
+    },
+    {
+      "depart": "2027-03-28",
+      "retour": "2027-04-15",
+      "prix": 1075,
+      "escales": null
+    },
+    {
+      "depart": "2027-03-28",
+      "retour": "2027-04-19",
+      "prix": 1128,
+      "escales": null
+    },
+    {
+      "depart": "2027-03-28",
+      "retour": "2027-04-23",
+      "prix": 1075,
+      "escales": null
+    },
+    {
+      "depart": "2027-03-28",
+      "retour": "2027-04-27",
+      "prix": 1075,
       "escales": null
     },
     {
       "depart": "2027-03-29",
-      "retour": "2027-04-07",
-      "prix": 1113,
+      "retour": "2027-04-05",
+      "prix": 1128,
+      "escales": null
+    },
+    {
+      "depart": "2027-03-29",
+      "retour": "2027-04-08",
+      "prix": 1128,
+      "escales": null
+    },
+    {
+      "depart": "2027-03-29",
+      "retour": "2027-04-12",
+      "prix": 1075,
+      "escales": null
+    },
+    {
+      "depart": "2027-03-29",
+      "retour": "2027-04-16",
+      "prix": 1075,
+      "escales": null
+    },
+    {
+      "depart": "2027-03-29",
+      "retour": "2027-04-20",
+      "prix": 1075,
+      "escales": null
+    },
+    {
+      "depart": "2027-03-29",
+      "retour": "2027-04-24",
+      "prix": 1075,
+      "escales": null
+    },
+    {
+      "depart": "2027-03-29",
+      "retour": "2027-04-28",
+      "prix": 1128,
+      "escales": null
+    },
+    {
+      "depart": "2027-03-30",
+      "retour": "2027-04-06",
+      "prix": 1050,
+      "escales": null
+    },
+    {
+      "depart": "2027-03-30",
+      "retour": "2027-04-09",
+      "prix": 997,
+      "escales": null
+    },
+    {
+      "depart": "2027-03-30",
+      "retour": "2027-04-13",
+      "prix": 997,
+      "escales": null
+    },
+    {
+      "depart": "2027-03-30",
+      "retour": "2027-04-17",
+      "prix": 997,
+      "escales": null
+    },
+    {
+      "depart": "2027-03-30",
+      "retour": "2027-04-21",
+      "prix": 1050,
+      "escales": null
+    },
+    {
+      "depart": "2027-03-30",
+      "retour": "2027-04-25",
+      "prix": 1050,
+      "escales": null
+    },
+    {
+      "depart": "2027-03-30",
+      "retour": "2027-04-29",
+      "prix": 997,
       "escales": null
     },
     {
       "depart": "2027-03-31",
-      "retour": "2027-04-09",
-      "prix": 1013,
+      "retour": "2027-04-07",
+      "prix": 1050,
+      "escales": null
+    },
+    {
+      "depart": "2027-03-31",
+      "retour": "2027-04-10",
+      "prix": 1043,
+      "escales": null
+    },
+    {
+      "depart": "2027-03-31",
+      "retour": "2027-04-14",
+      "prix": 1043,
+      "escales": null
+    },
+    {
+      "depart": "2027-03-31",
+      "retour": "2027-04-22",
+      "prix": 1043,
+      "escales": null
+    },
+    {
+      "depart": "2027-03-31",
+      "retour": "2027-04-26",
+      "prix": 1050,
+      "escales": null
+    },
+    {
+      "depart": "2027-03-31",
+      "retour": "2027-04-30",
+      "prix": 1043,
       "escales": null
     },
     {
       "depart": "2027-04-01",
-      "retour": "2027-04-10",
-      "prix": 1013,
+      "retour": "2027-04-08",
+      "prix": 1050,
+      "escales": null
+    },
+    {
+      "depart": "2027-04-01",
+      "retour": "2027-04-11",
+      "prix": 1043,
+      "escales": null
+    },
+    {
+      "depart": "2027-04-01",
+      "retour": "2027-04-15",
+      "prix": 1014,
+      "escales": null
+    },
+    {
+      "depart": "2027-04-01",
+      "retour": "2027-04-19",
+      "prix": 1050,
+      "escales": null
+    },
+    {
+      "depart": "2027-04-01",
+      "retour": "2027-04-23",
+      "prix": 869,
+      "escales": null
+    },
+    {
+      "depart": "2027-04-01",
+      "retour": "2027-04-27",
+      "prix": 1043,
       "escales": null
     },
     {
       "depart": "2027-04-02",
-      "retour": "2027-04-11",
-      "prix": 1013,
+      "retour": "2027-04-09",
+      "prix": 1043,
+      "escales": null
+    },
+    {
+      "depart": "2027-04-02",
+      "retour": "2027-04-12",
+      "prix": 1043,
+      "escales": null
+    },
+    {
+      "depart": "2027-04-02",
+      "retour": "2027-04-16",
+      "prix": 1043,
+      "escales": null
+    },
+    {
+      "depart": "2027-04-02",
+      "retour": "2027-04-20",
+      "prix": 1043,
+      "escales": null
+    },
+    {
+      "depart": "2027-04-02",
+      "retour": "2027-04-24",
+      "prix": 1043,
+      "escales": null
+    },
+    {
+      "depart": "2027-04-02",
+      "retour": "2027-04-28",
+      "prix": 1050,
+      "escales": null
+    },
+    {
+      "depart": "2027-04-02",
+      "retour": "2027-05-02",
+      "prix": 1050,
       "escales": null
     },
     {
       "depart": "2027-04-03",
-      "retour": "2027-04-12",
-      "prix": 1020,
+      "retour": "2027-04-10",
+      "prix": 997,
+      "escales": null
+    },
+    {
+      "depart": "2027-04-03",
+      "retour": "2027-04-13",
+      "prix": 997,
+      "escales": null
+    },
+    {
+      "depart": "2027-04-03",
+      "retour": "2027-04-21",
+      "prix": 1050,
+      "escales": null
+    },
+    {
+      "depart": "2027-04-03",
+      "retour": "2027-04-25",
+      "prix": 1050,
+      "escales": null
+    },
+    {
+      "depart": "2027-04-03",
+      "retour": "2027-04-29",
+      "prix": 997,
+      "escales": null
+    },
+    {
+      "depart": "2027-04-03",
+      "retour": "2027-05-03",
+      "prix": 1050,
       "escales": null
     },
     {
       "depart": "2027-04-04",
-      "retour": "2027-04-13",
-      "prix": 966,
+      "retour": "2027-04-11",
+      "prix": 997,
+      "escales": null
+    },
+    {
+      "depart": "2027-04-04",
+      "retour": "2027-04-14",
+      "prix": 997,
+      "escales": null
+    },
+    {
+      "depart": "2027-04-04",
+      "retour": "2027-04-22",
+      "prix": 997,
+      "escales": null
+    },
+    {
+      "depart": "2027-04-04",
+      "retour": "2027-04-26",
+      "prix": 1050,
+      "escales": null
+    },
+    {
+      "depart": "2027-04-04",
+      "retour": "2027-04-30",
+      "prix": 997,
+      "escales": null
+    },
+    {
+      "depart": "2027-04-04",
+      "retour": "2027-05-04",
+      "prix": 1050,
       "escales": null
     },
     {
       "depart": "2027-04-05",
-      "retour": "2027-04-14",
-      "prix": 966,
+      "retour": "2027-04-12",
+      "prix": 997,
       "escales": null
     },
     {
-      "depart": "2027-04-06",
+      "depart": "2027-04-05",
       "retour": "2027-04-15",
-      "prix": 966,
+      "prix": 997,
       "escales": null
     },
     {
-      "depart": "2027-04-10",
+      "depart": "2027-04-05",
       "retour": "2027-04-19",
-      "prix": 1020,
+      "prix": 1050,
       "escales": null
     },
     {
-      "depart": "2027-04-13",
-      "retour": "2027-04-22",
-      "prix": 966,
-      "escales": null
-    },
-    {
-      "depart": "2027-04-14",
+      "depart": "2027-04-05",
       "retour": "2027-04-23",
-      "prix": 966,
+      "prix": 997,
       "escales": null
     },
     {
-      "depart": "2027-04-15",
-      "retour": "2027-04-24",
-      "prix": 1013,
-      "escales": null
-    },
-    {
-      "depart": "2027-04-16",
-      "retour": "2027-04-25",
-      "prix": 1067,
-      "escales": null
-    },
-    {
-      "depart": "2027-04-17",
-      "retour": "2027-04-26",
-      "prix": 1020,
-      "escales": null
-    },
-    {
-      "depart": "2027-04-18",
+      "depart": "2027-04-05",
       "retour": "2027-04-27",
-      "prix": 966,
+      "prix": 997,
       "escales": null
     },
     {
-      "depart": "2027-04-19",
-      "retour": "2027-04-28",
-      "prix": 1020,
-      "escales": null
-    },
-    {
-      "depart": "2027-04-20",
-      "retour": "2027-04-29",
-      "prix": 966,
-      "escales": null
-    },
-    {
-      "depart": "2027-04-21",
-      "retour": "2027-04-30",
-      "prix": 966,
-      "escales": null
-    },
-    {
-      "depart": "2027-04-23",
-      "retour": "2027-05-02",
-      "prix": 1113,
-      "escales": null
-    },
-    {
-      "depart": "2027-04-24",
-      "retour": "2027-05-03",
-      "prix": 1020,
-      "escales": null
-    },
-    {
-      "depart": "2027-04-25",
-      "retour": "2027-05-04",
-      "prix": 1020,
-      "escales": null
-    },
-    {
-      "depart": "2027-04-26",
+      "depart": "2027-04-05",
       "retour": "2027-05-05",
       "prix": 1020,
       "escales": null
     },
     {
-      "depart": "2027-04-27",
+      "depart": "2027-04-06",
+      "retour": "2027-04-13",
+      "prix": 997,
+      "escales": null
+    },
+    {
+      "depart": "2027-04-06",
+      "retour": "2027-04-16",
+      "prix": 997,
+      "escales": null
+    },
+    {
+      "depart": "2027-04-06",
+      "retour": "2027-04-20",
+      "prix": 997,
+      "escales": null
+    },
+    {
+      "depart": "2027-04-06",
+      "retour": "2027-04-24",
+      "prix": 997,
+      "escales": null
+    },
+    {
+      "depart": "2027-04-06",
+      "retour": "2027-04-28",
+      "prix": 1050,
+      "escales": null
+    },
+    {
+      "depart": "2027-04-06",
+      "retour": "2027-05-02",
+      "prix": 1050,
+      "escales": null
+    },
+    {
+      "depart": "2027-04-06",
       "retour": "2027-05-06",
-      "prix": 966,
+      "prix": 997,
+      "escales": null
+    },
+    {
+      "depart": "2027-04-07",
+      "retour": "2027-04-14",
+      "prix": 997,
+      "escales": null
+    },
+    {
+      "depart": "2027-04-07",
+      "retour": "2027-04-17",
+      "prix": 997,
+      "escales": null
+    },
+    {
+      "depart": "2027-04-07",
+      "retour": "2027-04-21",
+      "prix": 1050,
+      "escales": null
+    },
+    {
+      "depart": "2027-04-07",
+      "retour": "2027-04-25",
+      "prix": 1050,
+      "escales": null
+    },
+    {
+      "depart": "2027-04-07",
+      "retour": "2027-04-29",
+      "prix": 997,
+      "escales": null
+    },
+    {
+      "depart": "2027-04-07",
+      "retour": "2027-05-03",
+      "prix": 1020,
+      "escales": null
+    },
+    {
+      "depart": "2027-04-08",
+      "retour": "2027-04-15",
+      "prix": 997,
+      "escales": null
+    },
+    {
+      "depart": "2027-04-08",
+      "retour": "2027-04-22",
+      "prix": 997,
+      "escales": null
+    },
+    {
+      "depart": "2027-04-08",
+      "retour": "2027-04-26",
+      "prix": 1050,
+      "escales": null
+    },
+    {
+      "depart": "2027-04-08",
+      "retour": "2027-04-30",
+      "prix": 997,
+      "escales": null
+    },
+    {
+      "depart": "2027-04-08",
+      "retour": "2027-05-04",
+      "prix": 1050,
+      "escales": null
+    },
+    {
+      "depart": "2027-04-09",
+      "retour": "2027-04-16",
+      "prix": 997,
+      "escales": null
+    },
+    {
+      "depart": "2027-04-09",
+      "retour": "2027-04-19",
+      "prix": 1050,
+      "escales": null
+    },
+    {
+      "depart": "2027-04-09",
+      "retour": "2027-04-23",
+      "prix": 997,
+      "escales": null
+    },
+    {
+      "depart": "2027-04-09",
+      "retour": "2027-04-27",
+      "prix": 997,
+      "escales": null
+    },
+    {
+      "depart": "2027-04-09",
+      "retour": "2027-05-05",
+      "prix": 997,
+      "escales": null
+    },
+    {
+      "depart": "2027-04-10",
+      "retour": "2027-04-17",
+      "prix": 997,
+      "escales": null
+    },
+    {
+      "depart": "2027-04-10",
+      "retour": "2027-04-20",
+      "prix": 997,
+      "escales": null
+    },
+    {
+      "depart": "2027-04-10",
+      "retour": "2027-04-24",
+      "prix": 997,
+      "escales": null
+    },
+    {
+      "depart": "2027-04-10",
+      "retour": "2027-04-28",
+      "prix": 1050,
+      "escales": null
+    },
+    {
+      "depart": "2027-04-10",
+      "retour": "2027-05-02",
+      "prix": 1050,
+      "escales": null
+    },
+    {
+      "depart": "2027-04-10",
+      "retour": "2027-05-06",
+      "prix": 997,
+      "escales": null
+    },
+    {
+      "depart": "2027-04-11",
+      "retour": "2027-04-21",
+      "prix": 1050,
+      "escales": null
+    },
+    {
+      "depart": "2027-04-11",
+      "retour": "2027-04-25",
+      "prix": 1050,
+      "escales": null
+    },
+    {
+      "depart": "2027-04-11",
+      "retour": "2027-04-29",
+      "prix": 1043,
+      "escales": null
+    },
+    {
+      "depart": "2027-04-11",
+      "retour": "2027-05-03",
+      "prix": 1050,
+      "escales": null
+    },
+    {
+      "depart": "2027-04-11",
+      "retour": "2027-05-11",
+      "prix": 1050,
+      "escales": null
+    },
+    {
+      "depart": "2027-04-12",
+      "retour": "2027-04-19",
+      "prix": 1050,
+      "escales": null
+    },
+    {
+      "depart": "2027-04-12",
+      "retour": "2027-04-22",
+      "prix": 1050,
+      "escales": null
+    },
+    {
+      "depart": "2027-04-12",
+      "retour": "2027-04-26",
+      "prix": 1050,
+      "escales": null
+    },
+    {
+      "depart": "2027-04-12",
+      "retour": "2027-04-30",
+      "prix": 1050,
+      "escales": null
+    },
+    {
+      "depart": "2027-04-12",
+      "retour": "2027-05-04",
+      "prix": 1050,
+      "escales": null
+    },
+    {
+      "depart": "2027-04-12",
+      "retour": "2027-05-12",
+      "prix": 1050,
+      "escales": null
+    },
+    {
+      "depart": "2027-04-13",
+      "retour": "2027-04-20",
+      "prix": 997,
+      "escales": null
+    },
+    {
+      "depart": "2027-04-13",
+      "retour": "2027-04-23",
+      "prix": 997,
+      "escales": null
+    },
+    {
+      "depart": "2027-04-13",
+      "retour": "2027-04-27",
+      "prix": 997,
+      "escales": null
+    },
+    {
+      "depart": "2027-04-13",
+      "retour": "2027-05-05",
+      "prix": 997,
+      "escales": null
+    },
+    {
+      "depart": "2027-04-13",
+      "retour": "2027-05-13",
+      "prix": 997,
+      "escales": null
+    },
+    {
+      "depart": "2027-04-14",
+      "retour": "2027-04-21",
+      "prix": 1043,
+      "escales": null
+    },
+    {
+      "depart": "2027-04-14",
+      "retour": "2027-04-24",
+      "prix": 1043,
+      "escales": null
+    },
+    {
+      "depart": "2027-04-14",
+      "retour": "2027-04-28",
+      "prix": 1050,
+      "escales": null
+    },
+    {
+      "depart": "2027-04-14",
+      "retour": "2027-05-02",
+      "prix": 1050,
+      "escales": null
+    },
+    {
+      "depart": "2027-04-14",
+      "retour": "2027-05-06",
+      "prix": 1043,
+      "escales": null
+    },
+    {
+      "depart": "2027-04-14",
+      "retour": "2027-05-14",
+      "prix": 1043,
+      "escales": null
+    },
+    {
+      "depart": "2027-04-15",
+      "retour": "2027-04-22",
+      "prix": 1014,
+      "escales": null
+    },
+    {
+      "depart": "2027-04-15",
+      "retour": "2027-04-25",
+      "prix": 928,
+      "escales": null
+    },
+    {
+      "depart": "2027-04-15",
+      "retour": "2027-04-29",
+      "prix": 1043,
+      "escales": null
+    },
+    {
+      "depart": "2027-04-15",
+      "retour": "2027-05-03",
+      "prix": 1050,
+      "escales": null
+    },
+    {
+      "depart": "2027-04-15",
+      "retour": "2027-05-07",
+      "prix": 918,
+      "escales": null
+    },
+    {
+      "depart": "2027-04-15",
+      "retour": "2027-05-11",
+      "prix": 1050,
+      "escales": null
+    },
+    {
+      "depart": "2027-04-16",
+      "retour": "2027-04-23",
+      "prix": 1097,
+      "escales": null
+    },
+    {
+      "depart": "2027-04-16",
+      "retour": "2027-04-26",
+      "prix": 1097,
+      "escales": null
+    },
+    {
+      "depart": "2027-04-16",
+      "retour": "2027-04-30",
+      "prix": 1097,
+      "escales": null
+    },
+    {
+      "depart": "2027-04-16",
+      "retour": "2027-05-04",
+      "prix": 1097,
+      "escales": null
+    },
+    {
+      "depart": "2027-04-16",
+      "retour": "2027-05-12",
+      "prix": 1097,
+      "escales": null
+    },
+    {
+      "depart": "2027-04-17",
+      "retour": "2027-04-24",
+      "prix": 997,
+      "escales": null
+    },
+    {
+      "depart": "2027-04-17",
+      "retour": "2027-04-27",
+      "prix": 997,
+      "escales": null
+    },
+    {
+      "depart": "2027-04-17",
+      "retour": "2027-05-05",
+      "prix": 997,
+      "escales": null
+    },
+    {
+      "depart": "2027-04-17",
+      "retour": "2027-05-13",
+      "prix": 997,
+      "escales": null
+    },
+    {
+      "depart": "2027-04-18",
+      "retour": "2027-04-25",
+      "prix": 1050,
+      "escales": null
+    },
+    {
+      "depart": "2027-04-18",
+      "retour": "2027-04-28",
+      "prix": 1050,
+      "escales": null
+    },
+    {
+      "depart": "2027-04-18",
+      "retour": "2027-05-02",
+      "prix": 1050,
+      "escales": null
+    },
+    {
+      "depart": "2027-04-18",
+      "retour": "2027-05-06",
+      "prix": 997,
+      "escales": null
+    },
+    {
+      "depart": "2027-04-18",
+      "retour": "2027-05-14",
+      "prix": 997,
+      "escales": null
+    },
+    {
+      "depart": "2027-04-18",
+      "retour": "2027-05-18",
+      "prix": 1050,
+      "escales": null
+    },
+    {
+      "depart": "2027-04-19",
+      "retour": "2027-04-26",
+      "prix": 1050,
+      "escales": null
+    },
+    {
+      "depart": "2027-04-19",
+      "retour": "2027-04-29",
+      "prix": 997,
+      "escales": null
+    },
+    {
+      "depart": "2027-04-19",
+      "retour": "2027-05-03",
+      "prix": 1050,
+      "escales": null
+    },
+    {
+      "depart": "2027-04-19",
+      "retour": "2027-05-11",
+      "prix": 1050,
+      "escales": null
+    },
+    {
+      "depart": "2027-04-19",
+      "retour": "2027-05-19",
+      "prix": 1128,
+      "escales": null
+    },
+    {
+      "depart": "2027-04-20",
+      "retour": "2027-04-27",
+      "prix": 997,
+      "escales": null
+    },
+    {
+      "depart": "2027-04-20",
+      "retour": "2027-04-30",
+      "prix": 997,
+      "escales": null
+    },
+    {
+      "depart": "2027-04-20",
+      "retour": "2027-05-04",
+      "prix": 1050,
+      "escales": null
+    },
+    {
+      "depart": "2027-04-20",
+      "retour": "2027-05-12",
+      "prix": 997,
+      "escales": null
+    },
+    {
+      "depart": "2027-04-20",
+      "retour": "2027-05-20",
+      "prix": 1128,
+      "escales": null
+    },
+    {
+      "depart": "2027-04-21",
+      "retour": "2027-04-28",
+      "prix": 1050,
+      "escales": null
+    },
+    {
+      "depart": "2027-04-21",
+      "retour": "2027-05-05",
+      "prix": 997,
+      "escales": null
+    },
+    {
+      "depart": "2027-04-21",
+      "retour": "2027-05-13",
+      "prix": 997,
+      "escales": null
+    },
+    {
+      "depart": "2027-04-21",
+      "retour": "2027-05-21",
+      "prix": 1128,
+      "escales": null
+    },
+    {
+      "depart": "2027-04-22",
+      "retour": "2027-04-29",
+      "prix": 1043,
+      "escales": null
+    },
+    {
+      "depart": "2027-04-22",
+      "retour": "2027-05-02",
+      "prix": 1091,
+      "escales": null
+    },
+    {
+      "depart": "2027-04-22",
+      "retour": "2027-05-06",
+      "prix": 1043,
+      "escales": null
+    },
+    {
+      "depart": "2027-04-22",
+      "retour": "2027-05-14",
+      "prix": 918,
+      "escales": null
+    },
+    {
+      "depart": "2027-04-22",
+      "retour": "2027-05-18",
+      "prix": 1097,
+      "escales": null
+    },
+    {
+      "depart": "2027-04-23",
+      "retour": "2027-04-30",
+      "prix": 1097,
+      "escales": null
+    },
+    {
+      "depart": "2027-04-23",
+      "retour": "2027-05-03",
+      "prix": 1097,
+      "escales": null
+    },
+    {
+      "depart": "2027-04-23",
+      "retour": "2027-05-11",
+      "prix": 1097,
+      "escales": null
+    },
+    {
+      "depart": "2027-04-23",
+      "retour": "2027-05-19",
+      "prix": 1097,
+      "escales": null
+    },
+    {
+      "depart": "2027-04-23",
+      "retour": "2027-05-23",
+      "prix": 1097,
+      "escales": null
+    },
+    {
+      "depart": "2027-04-24",
+      "retour": "2027-05-04",
+      "prix": 1050,
+      "escales": null
+    },
+    {
+      "depart": "2027-04-24",
+      "retour": "2027-05-12",
+      "prix": 1050,
+      "escales": null
+    },
+    {
+      "depart": "2027-04-24",
+      "retour": "2027-05-20",
+      "prix": 1128,
+      "escales": null
+    },
+    {
+      "depart": "2027-04-24",
+      "retour": "2027-05-24",
+      "prix": 1050,
+      "escales": null
+    },
+    {
+      "depart": "2027-04-25",
+      "retour": "2027-05-02",
+      "prix": 1050,
+      "escales": null
+    },
+    {
+      "depart": "2027-04-25",
+      "retour": "2027-05-05",
+      "prix": 1050,
+      "escales": null
+    },
+    {
+      "depart": "2027-04-25",
+      "retour": "2027-05-13",
+      "prix": 1050,
+      "escales": null
+    },
+    {
+      "depart": "2027-04-25",
+      "retour": "2027-05-21",
+      "prix": 1128,
+      "escales": null
+    },
+    {
+      "depart": "2027-04-25",
+      "retour": "2027-05-25",
+      "prix": 1050,
+      "escales": null
+    },
+    {
+      "depart": "2027-04-26",
+      "retour": "2027-05-03",
+      "prix": 1050,
+      "escales": null
+    },
+    {
+      "depart": "2027-04-26",
+      "retour": "2027-05-06",
+      "prix": 1050,
+      "escales": null
+    },
+    {
+      "depart": "2027-04-26",
+      "retour": "2027-05-14",
+      "prix": 1050,
+      "escales": null
+    },
+    {
+      "depart": "2027-04-26",
+      "retour": "2027-05-18",
+      "prix": 1050,
+      "escales": null
+    },
+    {
+      "depart": "2027-04-26",
+      "retour": "2027-05-26",
+      "prix": 1050,
+      "escales": null
+    },
+    {
+      "depart": "2027-04-27",
+      "retour": "2027-05-04",
+      "prix": 1050,
+      "escales": null
+    },
+    {
+      "depart": "2027-04-27",
+      "retour": "2027-05-07",
+      "prix": 953,
+      "escales": null
+    },
+    {
+      "depart": "2027-04-27",
+      "retour": "2027-05-11",
+      "prix": 1050,
+      "escales": null
+    },
+    {
+      "depart": "2027-04-27",
+      "retour": "2027-05-19",
+      "prix": 1128,
+      "escales": null
+    },
+    {
+      "depart": "2027-04-27",
+      "retour": "2027-05-23",
+      "prix": 1050,
+      "escales": null
+    },
+    {
+      "depart": "2027-04-27",
+      "retour": "2027-05-27",
+      "prix": 1050,
+      "escales": null
+    },
+    {
+      "depart": "2027-04-28",
+      "retour": "2027-05-05",
+      "prix": 1050,
+      "escales": null
+    },
+    {
+      "depart": "2027-04-28",
+      "retour": "2027-05-12",
+      "prix": 1043,
+      "escales": null
+    },
+    {
+      "depart": "2027-04-28",
+      "retour": "2027-05-20",
+      "prix": 1128,
+      "escales": null
+    },
+    {
+      "depart": "2027-04-28",
+      "retour": "2027-05-24",
+      "prix": 1050,
+      "escales": null
+    },
+    {
+      "depart": "2027-04-28",
+      "retour": "2027-05-28",
+      "prix": 1128,
+      "escales": null
+    },
+    {
+      "depart": "2027-04-29",
+      "retour": "2027-05-06",
+      "prix": 1050,
+      "escales": null
+    },
+    {
+      "depart": "2027-04-29",
+      "retour": "2027-05-13",
+      "prix": 1050,
+      "escales": null
+    },
+    {
+      "depart": "2027-04-29",
+      "retour": "2027-05-21",
+      "prix": 918,
+      "escales": null
+    },
+    {
+      "depart": "2027-04-29",
+      "retour": "2027-05-25",
+      "prix": 1050,
+      "escales": null
+    },
+    {
+      "depart": "2027-04-29",
+      "retour": "2027-05-29",
+      "prix": 1128,
+      "escales": null
+    },
+    {
+      "depart": "2027-04-30",
+      "retour": "2027-05-14",
+      "prix": 1050,
+      "escales": null
+    },
+    {
+      "depart": "2027-04-30",
+      "retour": "2027-05-18",
+      "prix": 1050,
+      "escales": null
+    },
+    {
+      "depart": "2027-04-30",
+      "retour": "2027-05-26",
+      "prix": 1050,
+      "escales": null
+    },
+    {
+      "depart": "2027-04-30",
+      "retour": "2027-05-30",
+      "prix": 1128,
+      "escales": null
+    },
+    {
+      "depart": "2027-05-01",
+      "retour": "2027-05-11",
+      "prix": 1050,
+      "escales": null
+    },
+    {
+      "depart": "2027-05-01",
+      "retour": "2027-05-19",
+      "prix": 1050,
+      "escales": null
+    },
+    {
+      "depart": "2027-05-01",
+      "retour": "2027-05-23",
+      "prix": 1050,
+      "escales": null
+    },
+    {
+      "depart": "2027-05-01",
+      "retour": "2027-05-27",
+      "prix": 1050,
       "escales": null
     },
     {
       "depart": "2027-05-02",
-      "retour": "2027-05-11",
-      "prix": 1020,
+      "retour": "2027-05-12",
+      "prix": 997,
+      "escales": null
+    },
+    {
+      "depart": "2027-05-02",
+      "retour": "2027-05-20",
+      "prix": 1128,
+      "escales": null
+    },
+    {
+      "depart": "2027-05-02",
+      "retour": "2027-05-24",
+      "prix": 1050,
+      "escales": null
+    },
+    {
+      "depart": "2027-05-02",
+      "retour": "2027-05-28",
+      "prix": 1075,
+      "escales": null
+    },
+    {
+      "depart": "2027-05-02",
+      "retour": "2027-06-01",
+      "prix": 1075,
       "escales": null
     },
     {
       "depart": "2027-05-03",
-      "retour": "2027-05-12",
-      "prix": 966,
+      "retour": "2027-05-13",
+      "prix": 997,
+      "escales": null
+    },
+    {
+      "depart": "2027-05-03",
+      "retour": "2027-05-21",
+      "prix": 1128,
+      "escales": null
+    },
+    {
+      "depart": "2027-05-03",
+      "retour": "2027-05-25",
+      "prix": 997,
+      "escales": null
+    },
+    {
+      "depart": "2027-05-03",
+      "retour": "2027-05-29",
+      "prix": 1128,
+      "escales": null
+    },
+    {
+      "depart": "2027-05-03",
+      "retour": "2027-06-02",
+      "prix": 1075,
       "escales": null
     },
     {
       "depart": "2027-05-04",
-      "retour": "2027-05-13",
-      "prix": 966,
+      "retour": "2027-05-11",
+      "prix": 1050,
+      "escales": null
+    },
+    {
+      "depart": "2027-05-04",
+      "retour": "2027-05-14",
+      "prix": 997,
+      "escales": null
+    },
+    {
+      "depart": "2027-05-04",
+      "retour": "2027-05-18",
+      "prix": 1050,
+      "escales": null
+    },
+    {
+      "depart": "2027-05-04",
+      "retour": "2027-05-26",
+      "prix": 1050,
+      "escales": null
+    },
+    {
+      "depart": "2027-05-04",
+      "retour": "2027-05-30",
+      "prix": 1075,
+      "escales": null
+    },
+    {
+      "depart": "2027-05-04",
+      "retour": "2027-06-03",
+      "prix": 1075,
       "escales": null
     },
     {
       "depart": "2027-05-05",
+      "retour": "2027-05-12",
+      "prix": 1050,
+      "escales": null
+    },
+    {
+      "depart": "2027-05-05",
+      "retour": "2027-05-19",
+      "prix": 1050,
+      "escales": null
+    },
+    {
+      "depart": "2027-05-05",
+      "retour": "2027-05-23",
+      "prix": 1050,
+      "escales": null
+    },
+    {
+      "depart": "2027-05-05",
+      "retour": "2027-05-27",
+      "prix": 1050,
+      "escales": null
+    },
+    {
+      "depart": "2027-05-05",
+      "retour": "2027-06-04",
+      "prix": 1128,
+      "escales": null
+    },
+    {
+      "depart": "2027-05-06",
+      "retour": "2027-05-13",
+      "prix": 997,
+      "escales": null
+    },
+    {
+      "depart": "2027-05-06",
+      "retour": "2027-05-20",
+      "prix": 1128,
+      "escales": null
+    },
+    {
+      "depart": "2027-05-06",
+      "retour": "2027-05-24",
+      "prix": 1050,
+      "escales": null
+    },
+    {
+      "depart": "2027-05-06",
+      "retour": "2027-05-28",
+      "prix": 1075,
+      "escales": null
+    },
+    {
+      "depart": "2027-05-06",
+      "retour": "2027-06-01",
+      "prix": 1075,
+      "escales": null
+    },
+    {
+      "depart": "2027-05-06",
+      "retour": "2027-06-05",
+      "prix": 1075,
+      "escales": null
+    },
+    {
+      "depart": "2027-05-07",
       "retour": "2027-05-14",
-      "prix": 1020,
+      "prix": 1050,
+      "escales": null
+    },
+    {
+      "depart": "2027-05-07",
+      "retour": "2027-05-21",
+      "prix": 1128,
+      "escales": null
+    },
+    {
+      "depart": "2027-05-07",
+      "retour": "2027-05-25",
+      "prix": 1050,
+      "escales": null
+    },
+    {
+      "depart": "2027-05-07",
+      "retour": "2027-05-29",
+      "prix": 1128,
+      "escales": null
+    },
+    {
+      "depart": "2027-05-07",
+      "retour": "2027-06-02",
+      "prix": 1128,
+      "escales": null
+    },
+    {
+      "depart": "2027-05-07",
+      "retour": "2027-06-06",
+      "prix": 1128,
+      "escales": null
+    },
+    {
+      "depart": "2027-05-08",
+      "retour": "2027-05-18",
+      "prix": 1050,
+      "escales": null
+    },
+    {
+      "depart": "2027-05-08",
+      "retour": "2027-05-26",
+      "prix": 1050,
+      "escales": null
+    },
+    {
+      "depart": "2027-05-08",
+      "retour": "2027-05-30",
+      "prix": 1075,
+      "escales": null
+    },
+    {
+      "depart": "2027-05-08",
+      "retour": "2027-06-03",
+      "prix": 1075,
+      "escales": null
+    },
+    {
+      "depart": "2027-05-08",
+      "retour": "2027-06-07",
+      "prix": 1075,
       "escales": null
     },
     {
       "depart": "2027-05-09",
-      "retour": "2027-05-18",
-      "prix": 1020,
+      "retour": "2027-05-19",
+      "prix": 1050,
+      "escales": null
+    },
+    {
+      "depart": "2027-05-09",
+      "retour": "2027-05-23",
+      "prix": 1050,
+      "escales": null
+    },
+    {
+      "depart": "2027-05-09",
+      "retour": "2027-05-27",
+      "prix": 1050,
+      "escales": null
+    },
+    {
+      "depart": "2027-05-09",
+      "retour": "2027-06-04",
+      "prix": 1128,
+      "escales": null
+    },
+    {
+      "depart": "2027-05-09",
+      "retour": "2027-06-08",
+      "prix": 1128,
       "escales": null
     },
     {
       "depart": "2027-05-10",
-      "retour": "2027-05-19",
-      "prix": 1113,
+      "retour": "2027-05-20",
+      "prix": 1128,
+      "escales": null
+    },
+    {
+      "depart": "2027-05-10",
+      "retour": "2027-05-24",
+      "prix": 1050,
+      "escales": null
+    },
+    {
+      "depart": "2027-05-10",
+      "retour": "2027-05-28",
+      "prix": 1128,
+      "escales": null
+    },
+    {
+      "depart": "2027-05-10",
+      "retour": "2027-06-01",
+      "prix": 1128,
+      "escales": null
+    },
+    {
+      "depart": "2027-05-10",
+      "retour": "2027-06-05",
+      "prix": 1128,
+      "escales": null
+    },
+    {
+      "depart": "2027-05-10",
+      "retour": "2027-06-09",
+      "prix": 1128,
       "escales": null
     },
     {
       "depart": "2027-05-11",
+      "retour": "2027-05-18",
+      "prix": 1050,
+      "escales": null
+    },
+    {
+      "depart": "2027-05-11",
+      "retour": "2027-05-21",
+      "prix": 1128,
+      "escales": null
+    },
+    {
+      "depart": "2027-05-11",
+      "retour": "2027-05-25",
+      "prix": 1050,
+      "escales": null
+    },
+    {
+      "depart": "2027-05-11",
+      "retour": "2027-05-29",
+      "prix": 1128,
+      "escales": null
+    },
+    {
+      "depart": "2027-05-11",
+      "retour": "2027-06-02",
+      "prix": 1128,
+      "escales": null
+    },
+    {
+      "depart": "2027-05-11",
+      "retour": "2027-06-06",
+      "prix": 1128,
+      "escales": null
+    },
+    {
+      "depart": "2027-05-11",
+      "retour": "2027-06-10",
+      "prix": 1128,
+      "escales": null
+    },
+    {
+      "depart": "2027-05-12",
+      "retour": "2027-05-19",
+      "prix": 997,
+      "escales": null
+    },
+    {
+      "depart": "2027-05-12",
+      "retour": "2027-05-26",
+      "prix": 1050,
+      "escales": null
+    },
+    {
+      "depart": "2027-05-12",
+      "retour": "2027-05-30",
+      "prix": 1075,
+      "escales": null
+    },
+    {
+      "depart": "2027-05-12",
+      "retour": "2027-06-03",
+      "prix": 1075,
+      "escales": null
+    },
+    {
+      "depart": "2027-05-12",
+      "retour": "2027-06-07",
+      "prix": 1075,
+      "escales": null
+    },
+    {
+      "depart": "2027-05-12",
+      "retour": "2027-06-11",
+      "prix": 1075,
+      "escales": null
+    },
+    {
+      "depart": "2027-05-13",
       "retour": "2027-05-20",
-      "prix": 1113,
+      "prix": 1128,
+      "escales": null
+    },
+    {
+      "depart": "2027-05-13",
+      "retour": "2027-05-23",
+      "prix": 1050,
+      "escales": null
+    },
+    {
+      "depart": "2027-05-13",
+      "retour": "2027-05-27",
+      "prix": 997,
+      "escales": null
+    },
+    {
+      "depart": "2027-05-13",
+      "retour": "2027-06-04",
+      "prix": 1075,
+      "escales": null
+    },
+    {
+      "depart": "2027-05-13",
+      "retour": "2027-06-08",
+      "prix": 1128,
+      "escales": null
+    },
+    {
+      "depart": "2027-05-13",
+      "retour": "2027-06-12",
+      "prix": 1075,
       "escales": null
     },
     {
       "depart": "2027-05-14",
-      "retour": "2027-05-23",
-      "prix": 1020,
+      "retour": "2027-05-21",
+      "prix": 1128,
+      "escales": null
+    },
+    {
+      "depart": "2027-05-14",
+      "retour": "2027-05-24",
+      "prix": 1050,
+      "escales": null
+    },
+    {
+      "depart": "2027-05-14",
+      "retour": "2027-05-28",
+      "prix": 1128,
+      "escales": null
+    },
+    {
+      "depart": "2027-05-14",
+      "retour": "2027-06-01",
+      "prix": 1128,
+      "escales": null
+    },
+    {
+      "depart": "2027-05-14",
+      "retour": "2027-06-05",
+      "prix": 1128,
+      "escales": null
+    },
+    {
+      "depart": "2027-05-14",
+      "retour": "2027-06-09",
+      "prix": 1128,
+      "escales": null
+    },
+    {
+      "depart": "2027-05-14",
+      "retour": "2027-06-13",
+      "prix": 1128,
       "escales": null
     },
     {
       "depart": "2027-05-15",
-      "retour": "2027-05-24",
-      "prix": 1020,
+      "retour": "2027-05-25",
+      "prix": 997,
+      "escales": null
+    },
+    {
+      "depart": "2027-05-15",
+      "retour": "2027-05-29",
+      "prix": 1128,
+      "escales": null
+    },
+    {
+      "depart": "2027-05-15",
+      "retour": "2027-06-02",
+      "prix": 1075,
+      "escales": null
+    },
+    {
+      "depart": "2027-05-15",
+      "retour": "2027-06-06",
+      "prix": 1075,
+      "escales": null
+    },
+    {
+      "depart": "2027-05-15",
+      "retour": "2027-06-10",
+      "prix": 1075,
+      "escales": null
+    },
+    {
+      "depart": "2027-05-15",
+      "retour": "2027-06-14",
+      "prix": 1075,
       "escales": null
     },
     {
       "depart": "2027-05-16",
-      "retour": "2027-05-25",
-      "prix": 966,
+      "retour": "2027-05-23",
+      "prix": 1050,
+      "escales": null
+    },
+    {
+      "depart": "2027-05-16",
+      "retour": "2027-05-26",
+      "prix": 1050,
+      "escales": null
+    },
+    {
+      "depart": "2027-05-16",
+      "retour": "2027-05-30",
+      "prix": 1075,
+      "escales": null
+    },
+    {
+      "depart": "2027-05-16",
+      "retour": "2027-06-03",
+      "prix": 1075,
+      "escales": null
+    },
+    {
+      "depart": "2027-05-16",
+      "retour": "2027-06-07",
+      "prix": 1075,
+      "escales": null
+    },
+    {
+      "depart": "2027-05-16",
+      "retour": "2027-06-11",
+      "prix": 1075,
+      "escales": null
+    },
+    {
+      "depart": "2027-05-16",
+      "retour": "2027-06-15",
+      "prix": 1075,
       "escales": null
     },
     {
       "depart": "2027-05-17",
-      "retour": "2027-05-26",
-      "prix": 1020,
+      "retour": "2027-05-24",
+      "prix": 1050,
+      "escales": null
+    },
+    {
+      "depart": "2027-05-17",
+      "retour": "2027-05-27",
+      "prix": 1043,
+      "escales": null
+    },
+    {
+      "depart": "2027-05-17",
+      "retour": "2027-06-04",
+      "prix": 1121,
+      "escales": null
+    },
+    {
+      "depart": "2027-05-17",
+      "retour": "2027-06-08",
+      "prix": 1128,
+      "escales": null
+    },
+    {
+      "depart": "2027-05-17",
+      "retour": "2027-06-12",
+      "prix": 1121,
+      "escales": null
+    },
+    {
+      "depart": "2027-05-17",
+      "retour": "2027-06-16",
+      "prix": 1121,
       "escales": null
     },
     {
       "depart": "2027-05-18",
-      "retour": "2027-05-27",
-      "prix": 966,
+      "retour": "2027-05-25",
+      "prix": 1043,
+      "escales": null
+    },
+    {
+      "depart": "2027-05-18",
+      "retour": "2027-05-28",
+      "prix": 1121,
+      "escales": null
+    },
+    {
+      "depart": "2027-05-18",
+      "retour": "2027-06-01",
+      "prix": 1121,
+      "escales": null
+    },
+    {
+      "depart": "2027-05-18",
+      "retour": "2027-06-05",
+      "prix": 1121,
+      "escales": null
+    },
+    {
+      "depart": "2027-05-18",
+      "retour": "2027-06-09",
+      "prix": 1128,
+      "escales": null
+    },
+    {
+      "depart": "2027-05-18",
+      "retour": "2027-06-13",
+      "prix": 1128,
+      "escales": null
+    },
+    {
+      "depart": "2027-05-18",
+      "retour": "2027-06-17",
+      "prix": 1121,
       "escales": null
     },
     {
       "depart": "2027-05-19",
-      "retour": "2027-05-28",
-      "prix": 1151,
+      "retour": "2027-05-26",
+      "prix": 1128,
+      "escales": null
+    },
+    {
+      "depart": "2027-05-19",
+      "retour": "2027-06-02",
+      "prix": 1152,
+      "escales": null
+    },
+    {
+      "depart": "2027-05-19",
+      "retour": "2027-06-06",
+      "prix": 1153,
+      "escales": null
+    },
+    {
+      "depart": "2027-05-19",
+      "retour": "2027-06-10",
+      "prix": 1153,
+      "escales": null
+    },
+    {
+      "depart": "2027-05-19",
+      "retour": "2027-06-14",
+      "prix": 1153,
+      "escales": null
+    },
+    {
+      "depart": "2027-05-19",
+      "retour": "2027-06-18",
+      "prix": 1153,
+      "escales": null
+    },
+    {
+      "depart": "2027-05-20",
+      "retour": "2027-05-27",
+      "prix": 1075,
+      "escales": null
+    },
+    {
+      "depart": "2027-05-20",
+      "retour": "2027-05-30",
+      "prix": 1152,
+      "escales": null
+    },
+    {
+      "depart": "2027-05-20",
+      "retour": "2027-06-03",
+      "prix": 1152,
+      "escales": null
+    },
+    {
+      "depart": "2027-05-20",
+      "retour": "2027-06-11",
+      "prix": 968,
+      "escales": null
+    },
+    {
+      "depart": "2027-05-22",
+      "retour": "2027-06-01",
+      "prix": 1152,
+      "escales": null
+    },
+    {
+      "depart": "2027-05-22",
+      "retour": "2027-06-05",
+      "prix": 1152,
+      "escales": null
+    },
+    {
+      "depart": "2027-05-22",
+      "retour": "2027-06-13",
+      "prix": 1153,
+      "escales": null
+    },
+    {
+      "depart": "2027-05-22",
+      "retour": "2027-06-17",
+      "prix": 1153,
+      "escales": null
+    },
+    {
+      "depart": "2027-05-22",
+      "retour": "2027-06-21",
+      "prix": 1153,
       "escales": null
     },
     {
       "depart": "2027-05-23",
-      "retour": "2027-06-01",
+      "retour": "2027-05-30",
+      "prix": 1152,
+      "escales": null
+    },
+    {
+      "depart": "2027-05-23",
+      "retour": "2027-06-02",
+      "prix": 1152,
+      "escales": null
+    },
+    {
+      "depart": "2027-05-23",
+      "retour": "2027-06-06",
+      "prix": 1152,
+      "escales": null
+    },
+    {
+      "depart": "2027-05-23",
+      "retour": "2027-06-10",
       "prix": 1153,
       "escales": null
+    },
+    {
+      "depart": "2027-05-23",
+      "retour": "2027-06-14",
+      "prix": 1153,
+      "escales": null
+    },
+    {
+      "depart": "2027-05-23",
+      "retour": "2027-06-18",
+      "prix": 1153,
+      "escales": null
+    },
+    {
+      "depart": "2027-05-23",
+      "retour": "2027-06-22",
+      "prix": 1153,
+      "escales": null
+    },
+    {
+      "depart": "2027-05-27",
+      "retour": "2027-06-18",
+      "prix": 1122,
+      "escales": null
     }
-  ]
+  ],
+  "prix_courant": 1162,
+  "prix_courant_source": "historique Google Flights (environ 60 jours)"
 }
